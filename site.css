@@ -1,0 +1,32 @@
+:root{--bg:#f4f1ec;--ink:#2b2b2b;--sub:#6b6b6b;--line:#2b2b2b;--hl:#ffd84d;--pk:#ff8fab}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"맑은 고딕","Malgun Gothic",sans-serif;line-height:1.6}
+a{color:inherit}
+.wrap{max-width:560px;margin:0 auto;padding:16px}
+header.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
+.logo{font-weight:800;font-size:18px;text-decoration:none;letter-spacing:-.5px}
+.logo small{display:block;font-size:11px;font-weight:400;color:var(--sub)}
+nav.menu{display:flex;gap:6px;margin:12px 0 18px;flex-wrap:wrap}
+nav.menu a{border:2px solid var(--line);border-radius:99px;padding:5px 13px;font-size:13px;text-decoration:none;background:#fff;font-weight:700}
+nav.menu a.on{background:var(--ink);color:#fff}
+.hero{background:var(--hl);border:2px solid var(--line);border-radius:16px;padding:20px;margin-bottom:16px}
+.hero h1{margin:0 0 6px;font-size:24px;line-height:1.3;letter-spacing:-.5px}
+.hero p{margin:0;font-size:14px}
+.card{background:#fff;border:2px solid var(--line);border-radius:14px;padding:16px;margin-bottom:14px}
+.card h2{margin:0 0 8px;font-size:17px}
+.tag{display:inline-block;font-size:11px;background:#efe9df;border-radius:99px;padding:2px 9px;color:var(--sub);margin-bottom:8px}
+.btn{display:block;text-align:center;text-decoration:none;background:var(--ink);color:#fff;border-radius:12px;padding:12px;font-weight:700;margin-top:10px}
+.btn.alt{background:#fff;color:var(--ink);border:2px solid var(--line)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.item{background:#fff;border:2px solid var(--line);border-radius:14px;padding:12px}
+.item .em{font-size:34px;line-height:1;margin-bottom:6px}
+.item b{display:block;font-size:14px}
+.item p{margin:4px 0 6px;font-size:12px;color:var(--sub)}
+.item .st{font-size:11px;background:#fff1c9;border-radius:6px;padding:2px 6px;display:inline-block}
+.note{font-size:11px;color:var(--sub);text-align:center;margin:18px 0 6px}
+.cats{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.cats span{font-size:12px;border:1.5px solid var(--line);border-radius:99px;padding:3px 10px;background:#fff}
+.story h2{font-size:18px}
+.story .meta{font-size:12px;color:var(--sub);margin-bottom:8px}
+.story p{margin:0 0 10px;font-size:14px}
+footer{margin-top:24px}
