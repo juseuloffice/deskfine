@@ -8,7 +8,7 @@
 :root{--bg:#f4f1ec;--card:#fff;--ink:#2b2b2b;--sub:#6b6b6b;--line:#e3ded6;--hp:#d9534f;--rep:#3f7cc4;--money:#3a9d5d;--accent:#2b2b2b}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:"맑은 고딕","Malgun Gothic",sans-serif;line-height:1.55}
-.wrap{max-width:520px;margin:0 auto;padding:20px 16px 40px}
+.wrap{max-width:620px;margin:0 auto;padding:20px 16px 40px}
 h1{font-size:24px;margin:8px 0 4px}
 .sub{color:var(--sub);font-size:14px;margin:0 0 16px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;margin-bottom:14px}
@@ -68,7 +68,7 @@ button{font-family:inherit;font-size:15px;cursor:pointer}
 .ptype .ax{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;font-size:12px;color:#555}
 .ptype .ax span{border:1px solid #bbb;border-radius:12px;padding:2px 8px}
 .ptype small{display:block;margin-top:6px;color:#888;font-size:11px}
-.gnav{display:flex;gap:14px;max-width:520px;margin:0 auto;padding:10px 16px 0;font-size:13px}.gnav a{color:#6b6b6b;text-decoration:none}
+.gnav{display:flex;gap:14px;max-width:620px;margin:0 auto;padding:10px 16px 0;font-size:13px}.gnav a{color:#6b6b6b;text-decoration:none}
 </style>
 </head>
 <body>
@@ -450,16 +450,16 @@ async function shareResult(){
     if(navigator.canShare&&navigator.canShare({files:[file]})){
       await navigator.share({files:[file],title:"직장인 생존기",text:"나의 직장인 성향은? 직장인 생존기 결과예요!"});
     }else{
-      let dl=null;try{if(typeof claude!=="undefined")dl=await claude.use("downloads")}catch(e){}
+      let dl=null;try{dl=await claude.use("downloads")}catch(e){}
       if(dl){try{await dl.save({filename:"직장인생존기_결과.png",data:blob});}catch(e){btn.textContent="저장이 취소됐어요";setTimeout(()=>btn.textContent=old,2000);return}}
-      else{const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="직장인생존기_결과.png";document.body.appendChild(a);a.click();a.remove()}
+      else{btn.textContent="이 화면에서는 저장이 안 돼요. 스크린샷으로 공유해 주세요";setTimeout(()=>btn.textContent=old,3500);return}
       btn.textContent="이미지를 저장했어요";setTimeout(()=>btn.textContent=old,2000);return;
     }
   }catch(err){}
   btn.textContent=old;
 }
 async function shareGame(btn){
-  const url=(location.origin.startsWith("http")?location.origin+location.pathname.replace(/game\.html$/,""):location.href),old=btn.textContent;
+  const url="https://claude.ai/artifact/9GsGEh9pd92BEHUSNbc2pp",old=btn.textContent;
   try{
     if(navigator.share){await navigator.share({title:"직장인 생존기",text:"12번의 사건으로 보는 나의 직장인 성향! 같이 해봐요",url});return}
   }catch(err){if(err&&err.name==="AbortError")return}
