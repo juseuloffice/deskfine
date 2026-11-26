@@ -4,7 +4,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:"맑은 고딕",
 a{color:inherit}
 .wrap{max-width:1080px;margin:0 auto;padding:16px 20px 40px}
 header.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:6px 0 10px;border-bottom:2px solid var(--line);margin-bottom:18px;flex-wrap:wrap}
-.logo{font-weight:800;font-size:26px;text-decoration:none;letter-spacing:-1px}
+.logo{display:block;text-decoration:none}.logo img{display:block;height:44px;width:auto}
 .logo small{display:block;font-size:11px;font-weight:400;color:var(--sub);letter-spacing:.5px}
 nav.menu{display:flex;gap:8px;flex-wrap:wrap}
 nav.menu a{border:2px solid var(--line);border-radius:99px;padding:6px 16px;font-size:14px;text-decoration:none;background:#fff;font-weight:700}
@@ -56,5 +56,5 @@ footer{margin-top:40px;padding-top:16px;border-top:2px solid var(--line);display
 @media(max-width:860px){
  .hero{grid-template-columns:1fr;padding:22px}.hero h1{font-size:28px}.hero .art{font-size:54px}
  .cards{grid-template-columns:1fr}.grid{grid-template-columns:repeat(2,1fr)}.stories{grid-template-columns:1fr}
- .strip b{font-size:17px}.logo{font-size:22px}
+ .strip b{font-size:17px}.logo img{height:36px}
 }
