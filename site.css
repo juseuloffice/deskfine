@@ -4,7 +4,7 @@ body{margin:0;color:var(--ink);font-family:"맑은 고딕","Malgun Gothic",sans-
 a{color:inherit}
 .wrap{max-width:1080px;margin:0 auto;padding:16px 20px 40px}
 header.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:8px 16px;background:#fff;border:3px solid var(--line);border-radius:16px;box-shadow:5px 5px 0 var(--line);margin-bottom:24px;flex-wrap:wrap}
-.logo{display:block;text-decoration:none}.logo img{display:block;height:44px;width:auto}
+.logo{display:block;text-decoration:none}.logo img{display:block;height:50px;width:auto}
 nav.menu{display:flex;gap:8px;flex-wrap:wrap}
 nav.menu a{border:3px solid var(--line);border-radius:99px;padding:5px 16px;font-size:14px;text-decoration:none;background:#fff;font-weight:800;box-shadow:3px 3px 0 var(--line);transition:.12s}
 nav.menu a:nth-child(1):hover{background:var(--y)}nav.menu a:nth-child(2):hover{background:var(--pk)}nav.menu a:nth-child(3):hover{background:var(--sky)}nav.menu a:nth-child(4):hover{background:var(--mint)}
@@ -64,5 +64,5 @@ footer{margin-top:44px;padding:14px 18px;background:#fff;border:3px solid var(--
 @media(max-width:860px){
  .hero{grid-template-columns:1fr;padding:24px}.hero h1{font-size:30px}.hero .art{font-size:50px;margin:16px 0}.hero .pow{display:none}
  .cards{grid-template-columns:1fr}.grid{grid-template-columns:repeat(2,1fr)}.stories{grid-template-columns:1fr}
- .strip b{font-size:18px}.logo img{height:34px}.sec h2{font-size:20px}
+ .strip b{font-size:18px}.logo img{height:40px}.sec h2{font-size:20px}
 }
