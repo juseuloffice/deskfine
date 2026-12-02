@@ -68,7 +68,7 @@ function render(){
 }
 const C=window.DESKFINE||{},ON=!!(C.SUPABASE_URL&&C.SUPABASE_KEY);
 async function rpc(fn,args){
-  const r=await fetch(C.SUPABASE_URL.replace(/\/$/,"")+"/rest/v1/rpc/"+fn,{method:"POST",headers:{"apikey":C.SUPABASE_KEY,"Authorization":"Bearer "+C.SUPABASE_KEY,"Content-Type":"application/json"},body:JSON.stringify(args||{})});
+  const r=await fetch(C.SUPABASE_URL.replace(/\/$/,"")+"/rest/v1/rpc/"+fn,{method:"POST",headers:Object.assign({"apikey":C.SUPABASE_KEY,"Content-Type":"application/json"},/^eyJ/.test(C.SUPABASE_KEY)?{"Authorization":"Bearer "+C.SUPABASE_KEY}:{}),body:JSON.stringify(args||{})});
   const t=await r.text();let j=null;try{j=t?JSON.parse(t):null}catch(e){}
   if(!r.ok){const m=(j&&(j.message||j.hint))||"error";throw new Error(m)}
   return j;
