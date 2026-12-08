@@ -1,7 +1,7 @@
 const d=JSON.parse(require('fs').readFileSync(process.argv[2],'utf8'));
-const W=['boss','dev','design','sales','new'],errs=[];
+const W=['boss','ace','dev','design','sales','marketer','new','realist','accounting','hr','overtime','freespirit'],errs=[];
 if(!/^\d{4}-\d{2}-\d{2}$/.test(d.date))errs.push('date');
-if(!Array.isArray(d.cards)||d.cards.length!==20)errs.push('cards!=20');
+if(!Array.isArray(d.cards)||d.cards.length!==32)errs.push('cards!=20');
 const titles=new Set();
 (d.cards||[]).forEach((c,i)=>{
   if(!c.t||titles.has(c.t))errs.push('title'+i);titles.add(c.t);
@@ -15,7 +15,7 @@ const net=(d.cards||[]).flatMap(c=>(c.c||[]).map(o=>o[1].reduce((a,b)=>a+b,0)));
 const avg=net.reduce((a,b)=>a+b,0)/(net.length||1);
 if(avg<-3||avg>3)errs.push('balance avg '+avg.toFixed(1));
 const cnt={};(d.cards||[]).forEach(c=>cnt[c.who]=(cnt[c.who]||0)+1);
-W.forEach(w=>{if((cnt[w]||0)<3)errs.push('who dist '+w)});
+W.forEach(w=>{if((cnt[w]||0)<2)errs.push('who dist '+w)});
 ['burnout','fired','broke','promo','calm'].forEach(k=>{const e=(d.endings||{})[k];if(!e||!e.t||!e.x||!e.i||!W.includes(e.who)||!e.line)errs.push('ending '+k);
   const f=e&&e.fortune;if(!f||!f.t||!f.tip||!f.item||!f.color||!Number.isInteger(f.num)||f.num<1||f.num>99)errs.push('fortune '+k)});
 console.log(errs.length?'FAIL '+errs.join(','):'OK avg '+avg.toFixed(1));

@@ -700,6 +700,426 @@
      "Annoying at first, easier later."
     ]
    ]
+  },
+  {
+   "t": "Immaculate Handover",
+   "x": "Derek has sent you a 29-page handover document.",
+   "who": "ace",
+   "line": "I set the format up — just give it a check!",
+   "c": [
+    [
+     "Check every page",
+     [
+      -4,
+      8,
+      0
+     ],
+     "You found the gaps, and skipped lunch."
+    ],
+    [
+     "Skim it and move on",
+     [
+      3,
+      -6,
+      0
+     ],
+     "The next day Derek quietly redid it for you."
+    ],
+    [
+     "Trust Derek with it",
+     [
+      -2,
+      5,
+      2
+     ],
+     "You handed it over and it came back perfect."
+    ]
+   ]
+  },
+  {
+   "t": "Derek's Quiet Fix",
+   "x": "Derek spotted a wrong number in your report and fixed it without a word.",
+   "who": "ace",
+   "line": "I fixed that part already. Wasn't going to bring it up...",
+   "c": [
+    [
+     "Give credit out loud",
+     [
+      0,
+      9,
+      0
+     ],
+     "Being open about it earned you trust."
+    ],
+    [
+     "Ask why he didn't say sooner",
+     [
+      3,
+      -8,
+      0
+     ],
+     "No thanks given, just pride left over."
+    ],
+    [
+     "Ask him to review from now on",
+     [
+      -3,
+      6,
+      0
+     ],
+     "Work flows better, your share shrinks."
+    ]
+   ]
+  },
+  {
+   "t": "Company Reels Cameo",
+   "x": "Someone asks you to appear in the company promo reel.",
+   "who": "marketer",
+   "line": "It's only 15 seconds! This is what works lately!",
+   "c": [
+    [
+     "Film the thing",
+     [
+      -5,
+      10,
+      0
+     ],
+     "The views blew up and people nod to you in the hall."
+    ],
+    [
+     "Politely decline",
+     [
+      4,
+      -5,
+      0
+     ],
+     "You slipped by quietly, far from the trend."
+    ],
+    [
+     "Offer a hand close-up",
+     [
+      0,
+      3,
+      0
+     ],
+     "Face hidden, but they called you clever."
+    ]
+   ]
+  },
+  {
+   "t": "This Week's Slang",
+   "x": "Tina keeps dropping slang you've never heard. Everyone laughs but you.",
+   "who": "marketer",
+   "line": "You don't know this one? Everyone says it now!",
+   "c": [
+    [
+     "Look it up and copy it",
+     [
+      -2,
+      4,
+      0
+     ],
+     "Awkward, but you blended into the room."
+    ],
+    [
+     "Say you don't know it",
+     [
+      3,
+      1,
+      0
+     ],
+     "Honesty turned out to be comfortable."
+    ],
+    [
+     "Ask to focus on the agenda",
+     [
+      -3,
+      -4,
+      0
+     ],
+     "The mood chilled, the agenda got done."
+    ]
+   ]
+  },
+  {
+   "t": "The Art of Leaving on Time",
+   "x": "At six on the dot, Harry grabs his tumbler and stands up.",
+   "who": "realist",
+   "line": "Done means done. Overtime is a habit.",
+   "c": [
+    [
+     "Stand up with him",
+     [
+      8,
+      -4,
+      0
+     ],
+     "A clean exit, plus a few looks."
+    ],
+    [
+     "Stay ten more minutes",
+     [
+      -3,
+      2,
+      0
+     ],
+     "You fell a little behind the vanishing crowd."
+    ],
+    [
+     "Talk him out of it",
+     [
+      -6,
+      -3,
+      0
+     ],
+     "The team's air went stiff."
+    ]
+   ]
+  },
+  {
+   "t": "Thirty Minutes Is Enough",
+   "x": "Harry wants to cut a one-hour meeting down to thirty.",
+   "who": "realist",
+   "line": "If we're not done, we extend. Thirty first!",
+   "c": [
+    [
+     "Back him up",
+     [
+      6,
+      5,
+      0
+     ],
+     "Meetings got shorter and the team revived."
+    ],
+    [
+     "Push back",
+     [
+      -3,
+      -6,
+      0
+     ],
+     "You sat long, and decided nothing."
+    ],
+    [
+     "Send an agenda in advance",
+     [
+      -3,
+      8,
+      0
+     ],
+     "Shortest meeting, best result."
+    ]
+   ]
+  },
+  {
+   "t": "Corporate Card Receipts",
+   "x": "Three charges this month have no receipts attached.",
+   "who": "accounting",
+   "line": "Those three — please explain by end of day.",
+   "c": [
+    [
+     "Dig up all of them",
+     [
+      -5,
+      6,
+      2
+     ],
+     "Resolved, and one whole day gone."
+    ],
+    [
+     "Say you can't remember",
+     [
+      3,
+      -9,
+      -3
+     ],
+     "It came out of your paycheck anyway."
+    ],
+    [
+     "Fake the paperwork",
+     [
+      -2,
+      -7,
+      5
+     ],
+     "It passed, and left a bad taste."
+    ]
+   ]
+  },
+  {
+   "t": "Over-Budget Dinner",
+   "x": "The team dinner ran over budget. Sue wants it sorted coldly.",
+   "who": "accounting",
+   "line": "The excess comes out of next quarter.",
+   "c": [
+    [
+     "Take it from next quarter",
+     [
+      -2,
+      3,
+      0
+     ],
+     "Clean, and the next dinner got far away."
+    ],
+    [
+     "Take it to the team lead",
+     [
+      -4,
+      -5,
+      3
+     ],
+     "Budget kept, on the lead's bad side."
+    ],
+    [
+     "Everyone chips in",
+     [
+      0,
+      -3,
+      -4
+     ],
+     "Small amounts, and everyone quietly paid."
+    ]
+   ]
+  },
+  {
+   "t": "2 A.M. Desk Lamp",
+   "x": "At 2 a.m., only Yagun's desk light is still on.",
+   "who": "overtime",
+   "line": "I'm heading out... or, want to do it together?",
+   "c": [
+    [
+     "Stay and help",
+     [
+      -14,
+      12,
+      2
+     ],
+     "It got done, and you both look wrecked."
+    ],
+    [
+     "Leave first",
+     [
+      6,
+      -5,
+      0
+     ],
+     "You slept, and kept thinking about it."
+    ],
+    [
+     "Push it to tomorrow",
+     [
+      3,
+      4,
+      0
+     ],
+     "Both of you left and focused better the next day."
+    ]
+   ]
+  },
+  {
+   "t": "One Can of Energy Drink",
+   "x": "Yagun hands you a can and asks about this week's schedule.",
+   "who": "overtime",
+   "line": "Three more hours in a can. Another weekend gone?",
+   "c": [
+    [
+     "Drink it and push on",
+     [
+      -12,
+      8,
+      3
+     ],
+     "You held on, and your heart is racing."
+    ],
+    [
+     "Tell him to go home",
+     [
+      8,
+      -3,
+      0
+     ],
+     "Body rested, work still waiting."
+    ],
+    [
+     "Rebuild the schedule",
+     [
+      -2,
+      7,
+      2
+     ],
+     "Sorting priorities cut the overtime."
+    ]
+   ]
+  },
+  {
+   "t": "Lunchtime Run",
+   "x": "At lunch, Fay puts in her earbuds and asks you to run with her.",
+   "who": "freespirit",
+   "line": "Thirty minutes and the afternoon is yours! Coming?",
+   "c": [
+    [
+     "Run along",
+     [
+      10,
+      -4,
+      0
+     ],
+     "A bright afternoon, plus sweat and stares."
+    ],
+    [
+     "Lunch comes first",
+     [
+      2,
+      2,
+      -2
+     ],
+     "Nice and full, a little sleepy."
+    ],
+    [
+     "Check the lead's face",
+     [
+      -6,
+      -2,
+      0
+     ],
+     "You both went back to your desks."
+    ]
+   ]
+  },
+  {
+   "t": "Sudden Half-Day",
+   "x": "Fay takes an afternoon off and packs up. The lead looks up.",
+   "who": "freespirit",
+   "line": "Just a clinic run. That much is allowed, right?",
+   "c": [
+    [
+     "Stay behind",
+     [
+      -6,
+      4,
+      0
+     ],
+     "You worked quietly, feeling heavy."
+    ],
+    [
+     "Take a half-day too",
+     [
+      8,
+      -7,
+      0
+     ],
+     "Lovely, and the lead's face stayed with you."
+    ],
+    [
+     "Hand over the work cleanly",
+     [
+      -3,
+      6,
+      0
+     ],
+     "Clean handover, smiles on both sides."
+    ]
+   ]
   }
  ],
  "endings": {

@@ -69,9 +69,10 @@ button{font-family:inherit;font-size:15px;cursor:pointer}
 @keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-6px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(4px)}}
 @keyframes bounce{0%,100%{transform:translateY(0)}40%{transform:translateY(-10px)}70%{transform:translateY(0)}85%{transform:translateY(-4px)}}
 @keyframes droop{to{transform:translateY(4px) rotate(-2deg)}}
-.castrow{display:flex;gap:8px;margin:0 0 14px}
-.castrow div{flex:1;text-align:center;font-size:11px;color:var(--sub)}
+.castrow{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin:0 0 14px}
+.castrow div{text-align:center;font-size:11px;line-height:1.25;color:var(--sub);min-width:0}
 .castrow img{width:100%;aspect-ratio:200/204;object-fit:cover;object-position:top;border-radius:10px;border:2px solid #2b2b2b;background:#fff;display:block;margin-bottom:3px}
+@media(max-width:520px){.castrow{grid-template-columns:repeat(4,1fr);gap:6px}.castrow div{font-size:10.5px}.castrow img{border-radius:8px}}
 .fortune{text-align:left;background:#fffaf0;border:2px dashed #2b2b2b;border-radius:14px;padding:14px;margin:6px 0 14px}
 .fortune h3{margin:0 0 2px;font-size:17px}
 .fortune .date{font-size:12px;color:var(--sub);margin-bottom:10px}
@@ -236,7 +237,7 @@ const ENDINGS={
 };
 const KEYS=["burnout","fired","broke","promo","calm"];
 const EXT={};
-const WHO={hr:["Harper An","HR"],boss:["Mr. Kim","Team Lead"],dev:["Cody Lee","Developer"],design:["Dana Park","Designer"],sales:["Sal Choi","Sales & Marketing"],new:["Nina Jung","New Hire"]};
+const WHO={boss:["Mr. Kim","Old-School Lead"],ace:["Derek Lee","Hotshot Associate"],dev:["Cody Lee","Developer"],design:["Dana Park","Designer"],sales:["Sal Choi","Sales Ace"],marketer:["Tina Kang","Marketer"],new:["Nina Jung","Eager Rookie"],realist:["Harry Han","Pragmatic Senior"],accounting:["Sue Seo","Accountant"],hr:["Harper An","HR"],overtime:["Yagun","Chronic Overtimer"],freespirit:["Fay Yu","Free Spirit"]};
 const ENDART={
  burnout:["new","Senior!! Are you okay?! Stay with me!","💤"],
  fired:["boss","I'm sorry... HR is calling for you.",""],
