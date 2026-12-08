@@ -1,7 +1,7 @@
 const d=JSON.parse(require('fs').readFileSync(process.argv[2],'utf8'));
 const W=['boss','ace','dev','design','sales','marketer','new','realist','accounting','hr','overtime','freespirit'],errs=[];
 if(!/^\d{4}-\d{2}-\d{2}$/.test(d.date))errs.push('date');
-if(!Array.isArray(d.cards)||d.cards.length!==32)errs.push('cards!=20');
+if(!Array.isArray(d.cards)||d.cards.length!==32)errs.push('cards!=32');
 const titles=new Set();
 (d.cards||[]).forEach((c,i)=>{
   if(!c.t||titles.has(c.t))errs.push('title'+i);titles.add(c.t);
