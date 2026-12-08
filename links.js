@@ -8,7 +8,7 @@
       var st=it.querySelector(".st");
       var cat=st?st.textContent.split("·")[0].trim():"";
       var a=document.createElement("a");
-      a.className="buy";a.href=u;a.target="_blank";a.rel="noopener nofollow";
+      a.className="buy";a.href=u;a.target="_blank";a.rel="noopener nofollow sponsored";
       a.textContent="구매하러 가기 →";
       if(st){st.textContent=cat;st.after(a);}else{it.appendChild(a);}
     });

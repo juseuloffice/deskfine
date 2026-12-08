@@ -59,6 +59,7 @@ nav.menu a.on{background:var(--ink);color:#fff;box-shadow:3px 3px 0 var(--pk)}
 .quote{position:relative;background:var(--navy);color:#fff;border:3px solid var(--line);border-radius:18px;padding:28px 32px;font-size:22px;font-weight:900;margin:34px 0 10px;letter-spacing:-.5px;box-shadow:6px 6px 0 var(--pk)}
 .quote small{display:block;font-size:12px;font-weight:600;color:var(--y);margin-top:6px}
 .note{font-size:12px;color:var(--sub);margin:6px 0;font-weight:600}
+.disc{margin:14px 0 0;padding:8px 12px;background:#fff;border:2px solid var(--line);border-radius:8px;font-size:13px;font-weight:800;color:var(--ink)}
 footer{margin-top:44px;padding:14px 18px;background:#fff;border:3px solid var(--line);border-radius:14px;box-shadow:5px 5px 0 var(--line);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:12px;color:var(--sub);font-weight:600}
 @media(max-width:860px){
  .hero{grid-template-columns:1fr;padding:24px}.hero h1{font-size:30px}.hero .art{margin:16px 0}.hero .art img{max-width:300px}.hero .pow{display:none}
