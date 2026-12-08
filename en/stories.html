@@ -17,31 +17,33 @@
 <meta name="twitter:title" content="Stories · deskfine">
 <meta name="twitter:description" content="Short office stories to read on the way home.">
 <meta name="twitter:image" content="https://www.deskfine.com/og-cover.png"><style>
-.nb{position:relative;display:grid;grid-template-columns:1fr;max-width:860px;margin:0 auto 10px}
-.cover{position:relative;background:#1c4054;border:3px solid #111;border-radius:10px 18px 18px 10px;padding:20px 20px 20px 74px;box-shadow:8px 8px 0 #111}
-.cover::before{content:"";position:absolute;left:0;top:0;bottom:0;width:48px;background:#111;border-radius:7px 0 0 7px}
-.cover::after{content:"";position:absolute;left:14px;top:18px;bottom:18px;width:20px;background:radial-gradient(circle at 10px 10px,#fffaf0 0 6px,transparent 7px) 0 0/20px 38px repeat-y}
-.band{position:absolute;right:46px;top:-3px;bottom:-3px;width:14px;background:#d8504d;border-left:3px solid #111;border-right:3px solid #111}
-.label{display:inline-block;background:#fffaf0;border:3px solid #111;border-radius:6px;padding:2px 12px;font-weight:900;font-size:13px;letter-spacing:1px;transform:rotate(-2deg);margin-bottom:12px}
-.paper{position:relative;background:#fffdf5;border:3px solid #111;border-radius:6px;padding:0 24px 0 56px;min-height:420px;margin-right:48px;background-image:repeating-linear-gradient(to bottom,transparent 0,transparent 31px,#c9dcee 31px,#c9dcee 32px)}
-.paper::before{content:"";position:absolute;left:44px;top:0;bottom:0;width:2px;background:#e8908c}
-.paper::after{content:"";position:absolute;right:-14px;bottom:-14px;width:0;height:0;border-style:solid;border-width:0 0 36px 36px;border-color:transparent transparent #eadfc6 transparent;filter:drop-shadow(-2px -2px 0 #111)}
-.en1{padding-top:0}
-.en1 .top{display:flex;justify-content:space-between;align-items:center;height:32px;font-size:12px;font-weight:800;color:#666;padding-top:2px}
-.en1 .top b{border:2px solid #111;border-radius:4px;padding:0 8px;background:#fff;color:#111;line-height:20px}
-.en1 h3{margin:0;font-size:22px;line-height:32px;font-weight:900;color:#12384e}
-.en1 p{margin:0;font-size:15px;line-height:32px;color:#222}
-.en1 .sig{text-align:right;font-size:12px;color:#888;line-height:32px}
-.en1 .gap{height:32px}
-.en1+.en1{border-top:0}
-.empty{line-height:32px;padding:32px 0;color:#888}
-.pager{display:flex;justify-content:center;align-items:center;gap:6px;margin:16px 48px 0 0;flex-wrap:wrap}
-.pager button{font:inherit;font-weight:900;font-size:13px;min-width:36px;height:36px;border:3px solid #111;border-radius:99px;background:#fff;padding:0 12px;cursor:pointer;box-shadow:2px 2px 0 #111}
+.nb{max-width:900px;margin:0 auto 10px}
+.nbhead{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:0 2px 14px}
+.label{display:inline-block;background:#fff;border:2.5px solid #18181b;border-radius:99px;padding:2px 14px;font-weight:900;font-size:12px;letter-spacing:1.2px;transform:rotate(-1.5deg);box-shadow:3px 3px 0 #18181b}
+.count{color:#4a4a52;font-size:12.5px;font-weight:800;margin:0}
+.paper{display:grid;gap:16px}
+.en1{background:#FFF7D6;border:2.5px solid #18181b;border-radius:8px;box-shadow:4px 4px 0 #18181b;padding:18px 22px 14px}
+.paper .en1:nth-child(5n+2){background:#E6F8F0}
+.paper .en1:nth-child(5n+3){background:#FFEBF1}
+.paper .en1:nth-child(5n+4){background:#E6F3FF}
+.paper .en1:nth-child(5n+5){background:#F3ECFF}
+.en1 .top{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:12px;font-weight:800;color:#54545c;margin-bottom:8px}
+.en1 .top b{border:2px solid #18181b;border-radius:99px;padding:1px 10px;background:#fff;color:#18181b;font-size:11.5px;letter-spacing:.3px;white-space:nowrap}
+.en1 h3{margin:0 0 8px;font-size:22px;line-height:1.35;font-weight:900;color:#18181b;letter-spacing:-.4px;word-break:keep-all}
+.en1 p{margin:0;font-size:15.5px;line-height:1.7;color:#26262c;word-break:break-word}
+.en1 .sig{margin-top:10px;text-align:right;font-size:12.5px;font-weight:700;color:#5b5b64}
+.en1 .act{display:flex;justify-content:flex-end;align-items:center;gap:8px;flex-wrap:wrap;margin-top:6px}
+.en1 .act button{font:inherit;font-size:12px;font-weight:800;border:2px solid #18181b;border-radius:99px;padding:2px 10px;background:#fff;color:#18181b;cursor:pointer}
+.en1 .act input{font:inherit;font-size:12px;border:2px solid #18181b;border-radius:8px;padding:3px 8px;width:120px}
+.en1 .act .ok{background:#18181b;color:#fff}
+.en1 .gap{display:none}
+.empty{text-align:center;padding:34px 0;color:#5b5b64;font-weight:700}
+.pager{display:flex;justify-content:center;align-items:center;gap:8px;margin:20px 0 0;flex-wrap:wrap}
+.pager button{font:inherit;font-weight:900;font-size:13px;min-width:38px;height:38px;border:2.5px solid #18181b;border-radius:99px;background:#fff;padding:0 12px;cursor:pointer;box-shadow:3px 3px 0 #18181b}
 .pager button.on{background:#eccf56}
 .pager button:disabled{opacity:.35;cursor:default;box-shadow:none}
-.pager .dots{color:#fff;font-weight:900;padding:0 4px}
-.count{color:#cfe0ea;font-size:12px;font-weight:700;margin:0 0 10px;padding-right:48px;text-align:right}
-.write{max-width:860px;margin:26px auto 0;background:#fffaf0;border:3px solid #111;border-radius:18px;padding:22px 24px;box-shadow:6px 6px 0 #f075a8}
+.pager .dots{color:#18181b;font-weight:900;padding:0 4px}
+.write{max-width:900px;margin:26px auto 0;background:#fffaf0;border:3px solid #111;border-radius:18px;padding:22px 24px;box-shadow:6px 6px 0 #f075a8}
 .write h2{margin:0 0 4px;font-size:22px}.write .sub{margin:0 0 14px;font-size:13px;color:#555}
 .write label{display:block;font-weight:800;font-size:13px;margin:10px 0 4px}
 .write input,.write textarea{width:100%;box-sizing:border-box;font:inherit;border:3px solid #111;border-radius:10px;padding:10px 12px;background:#fff}
@@ -53,12 +55,8 @@
 .write button.go{font:inherit;font-weight:900;border:3px solid #111;border-radius:99px;background:#eccf56;padding:10px 22px;cursor:pointer;box-shadow:3px 3px 0 #111}
 .write button.go:disabled{opacity:.5;cursor:default}
 .write .msg{margin-top:10px;font-weight:800;font-size:14px;min-height:20px}
-.en1 .act{text-align:right;line-height:32px;font-size:12px}
-.en1 .act button{font:inherit;font-size:12px;font-weight:700;border:0;background:none;color:#777;cursor:pointer;text-decoration:underline;padding:0 4px}
-.en1 .act input{font:inherit;font-size:12px;border:2px solid #111;border-radius:6px;padding:2px 6px;width:110px}
-.en1 .act .ok{border:2px solid #111;border-radius:6px;background:#fff;text-decoration:none;color:#111;font-weight:800}
 @media(max-width:700px){.write .row{grid-template-columns:1fr}}
-@media(max-width:700px){.cover{padding:16px 12px 16px 58px}.paper{padding:0 14px 0 44px;margin-right:16px}.paper::before{left:32px}.cover::before{width:38px}.cover::after{left:9px}.band{right:24px}.en1 h3{font-size:19px}.pager{margin-right:16px}.count{padding-right:16px}}
+@media(max-width:700px){.en1{padding:16px 16px 12px;box-shadow:3px 3px 0 #18181b}.en1 h3{font-size:19.5px}.en1 p{font-size:15px}.en1 .top{font-size:11.5px}.pager button{min-width:34px;height:34px;padding:0 10px}.label{font-size:11.5px;padding:2px 12px}}
 </style><!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-6Q23JJHGC8"></script>
 <script>
@@ -70,9 +68,9 @@
 </script>
 </head><body><div class="wrap">
 <header class="top"><a class="logo" href="index.html"><img src="../logo.png" alt="deskfine" height="44"></a><nav class="menu"><a href="index.html">Home</a><a href="game.html">Office Survival</a><a href="stories.html" class=on>Stories</a></nav><div class="lang" role="group" aria-label="Language"><a href="../stories.html" hreflang="ko" title="한국어">KO</a><a class="on" aria-current="true">EN</a></div></header>
-<div class="hero sm mint"><h1>Life at the Desk</h1><p>Open the notebook and read page by page. Leave a page of your own, too.</p></div>
+<div class="hero sm mint"><h1>Life at the Desk</h1><p>Read one sticky note at a time. Leave one of your own, too.</p></div>
 <div style="height:26px"></div>
-<div class="nb"><div class="cover"><div class="band"></div><span class="label">DESKFINE NOTE</span><div class="count" id="count"></div><div class="paper" id="paper"></div><div class="pager" id="pager"></div></div></div>
+<div class="nb"><div class="nbhead"><span class="label">DESKFINE NOTE</span><div class="count" id="count"></div></div><div class="paper" id="paper"></div><div class="pager" id="pager"></div></div>
 <section class="write" id="write"><h2>Leave your story</h2><p class="sub">No sign-up needed: just a nickname and an entry password. You need the password to delete your entry, so remember it.</p>
 <form id="wf" autocomplete="off"><div class="row"><div><label for="wn">Nickname (up to 20 characters)</label><input id="wn" maxlength="20" required></div><div><label for="wp">Entry password (4–30 characters)</label><input id="wp" type="password" minlength="4" maxlength="30" required></div></div>
 <label for="wb">Your story (5–500 characters)</label><textarea id="wb" maxlength="500" required placeholder="A line from the commute home, lunch gossip, how payday feels... anything goes."></textarea>
