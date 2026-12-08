@@ -24,11 +24,13 @@
 <div class="cards"><div class="card soon"><span class="tag">COMING SOON</span><h3>New characters</h3><p>A new coworker will join the event cards every two weeks.</p></div></div>
 <footer><span>© deskfine · Work in progress</span><span>Made by one person, one desk at a time.</span></footer>
 </div><script>
-(async function(){try{
+(function(){
+function put(t){if(typeof t==="string"&&t){document.getElementById("ol").textContent=t;return true}return false}
+fetch("oneliner.json",{cache:"no-store"}).then(function(r){return r.ok?r.json():Promise.reject()}).then(function(d){if(!put(d&&d.text))return Promise.reject()}).catch(async function(){try{
 if(!window.claude||!claude.use)return;
 var db=await claude.use("db");if(!db)return;
 var snap=await db.collection("oneliners_en").orderBy("date","desc").limit(1).get();
-if(snap.empty)return;var d=snap.docs[0].data();
-if(d&&typeof d.text==="string"&&d.text){document.getElementById("ol").textContent=d.text;}
-}catch(e){}})();
+if(snap.empty)return;put(snap.docs[0].data().text);
+}catch(e){}});
+})();
 </script></body></html>

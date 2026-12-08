@@ -26,14 +26,14 @@
 <div class="cards"><div class="card soon"><span class="tag">COMING SOON</span><h3>점심 맛집 로드</h3><p>점심시간 1시간, 어디 갈지 고민 끝. 가 본 곳 위주로 맛집 길을 하나씩 이어 가요.</p></div><div class="card soon"><span class="tag">COMING SOON</span><h3>새 캐릭터</h3><p>2주에 한 명씩 새로운 동료가 사건 카드에 등장할 예정이에요.</p></div><div class="card soon"><span class="tag">COMING SOON</span><h3>오늘의 데스크 추천</h3><p>매일 하나씩 골라 드리는 소소한 책상 아이템.</p></div></div>
 <footer><span>© deskfine · 준비 중인 사이트예요</span><span>상품 소개에 제휴 링크가 포함되면 해당 상품에 안내 문구가 표시돼요.</span></footer>
 </div><script>
-(async function(){try{
+(function(){
+function put(t){if(typeof t==="string"&&t){document.getElementById("ol").textContent=t;return true}return false}
+fetch("oneliner.json",{cache:"no-store"}).then(function(r){return r.ok?r.json():Promise.reject()}).then(function(d){if(!put(d&&d.text))return Promise.reject()}).catch(async function(){try{
 if(!window.claude||!claude.use)return;
 var db=await claude.use("db");if(!db)return;
-var t=setTimeout(function(){},10000);
-var snap=await db.collection("oneliners").orderBy("date","desc").limit(1).get();clearTimeout(t);
-if(snap.empty)return;var d=snap.docs[0].data();
-if(d&&typeof d.text==="string"&&d.text){document.getElementById("ol").textContent=d.text;
-}
-}catch(e){}})();
+var snap=await db.collection("oneliners").orderBy("date","desc").limit(1).get();
+if(snap.empty)return;put(snap.docs[0].data().text);
+}catch(e){}});
+})();
 </script>
 <script src="links.js"></script></body></html>
