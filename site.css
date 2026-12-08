@@ -75,7 +75,7 @@ header.top nav.menu{margin-left:auto}
 .lang a+a{border-left:3px solid var(--line)}
 .lang a.on{background:var(--ink);color:#fff}
 .lang a[href]:hover{background:var(--y)}
-@media(max-width:640px){header.top{padding:8px 12px;gap:10px}header.top .logo{order:1}header.top .logo img{height:38px}header.top .lang{order:2;margin-left:auto}.lang{font-size:12.5px}.lang a{padding:4px 10px}header.top nav.menu{order:3;width:100%;margin-left:0;gap:6px}nav.menu a{padding:4px 12px;font-size:13px;box-shadow:2px 2px 0 var(--line)}}
+@media(max-width:640px){header.top{padding:8px 12px;gap:10px}header.top .logo{order:1}header.top .logo img{height:38px}header.top .lang{order:2;margin-left:auto}.lang{font-size:12.5px}.lang a{padding:4px 10px}header.top nav.menu{order:3;width:100%;margin-left:0;gap:6px}nav.menu a{padding:4px 12px;font-size:13px;box-shadow:2px 2px 0 var(--line);flex:1 1 40%;text-align:center}}
 
 footer .fl{display:flex;gap:14px;flex-wrap:wrap}footer .fl a{color:var(--ink);font-weight:800;text-decoration:underline}
 .doc{background:#fff;border:3px solid var(--line);border-radius:18px;box-shadow:6px 6px 0 var(--line);padding:8px 28px 22px;margin-top:20px;line-height:1.75;font-size:15px;font-weight:500}
