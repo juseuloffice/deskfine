@@ -6,7 +6,7 @@ const titles=new Set();
 (d.cards||[]).forEach((c,i)=>{
   if(!c.t||titles.has(c.t))errs.push('title'+i);titles.add(c.t);
   if(!c.x)errs.push('x'+i);
-  if(!W.includes(c.who))errs.push('who'+i);
+  if(!W.concat(['hr']).includes(c.who))errs.push('who'+i);
   if(!c.line||c.line.length>28)errs.push('line'+i);
   if(!Array.isArray(c.c)||c.c.length!==3)errs.push('choices'+i);
   else c.c.forEach((o,j)=>{if(!(o[0]&&Array.isArray(o[1])&&o[1].length===3&&o[1].every(v=>Number.isInteger(v)&&Math.abs(v)<=16)&&o[2]))errs.push('opt'+i+'_'+j)});
