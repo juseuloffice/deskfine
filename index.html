@@ -43,7 +43,7 @@
 <p class="note" style="margin-top:14px">이번 주 데스크템의 상품 링크는 쿠팡 파트너스 제휴 링크예요.</p>
 <p class="disc">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
 <div class="sec"><h2>최근 이야기</h2><a href="stories.html">전체 보기 →</a></div>
-<div class="stories"><div class="story"><h3>겨울 책상 세팅, 온도부터</h3><div class="meta">데스크 팁</div><p>사무실 온도는 늘 두 계절이 같이 산다. 히터 아래는 여름, 창가 자리는 한겨울. 12월이 되면 나는 책상 위에 작은 온도 지도를 그린다.</p></div><div class="story"><h3>모니터 밝기와 눈의 거리</h3><div class="meta">데스크 팁</div><p>하루 여덟 시간 모니터를 보면서 눈이 하나도 안 아프면 그게 더 이상한 일이다. 내가 바꾼 것은 세 가지다.</p></div></div>
+<div class="stories" id="homestories"><div class="story"><h3>겨울 책상 세팅, 온도부터</h3><div class="meta">데스크 팁 · 2026.12.08</div><p>사무실 온도는 늘 두 계절이 같이 산다. 히터 아래는 여름, 창가 자리는 한겨울. 12월이 되면 나는 책상 위에 작은 온도 지도를 그린다.</p></div><div class="story"><h3>모니터 밝기와 눈의 거리</h3><div class="meta">데스크 팁 · 2026.12.08</div><p>하루 여덟 시간 모니터를 보면서 눈이 하나도 안 아프면 그게 더 이상한 일이다. 내가 바꾼 것은 세 가지다.</p></div></div>
 <footer><span>© deskfine</span><span class="fl"><a href="privacy.html">개인정보 처리방침</a><a href="mailto:deskfinehelp@gmail.com">제휴·문의 deskfinehelp@gmail.com</a></span><span>상품 링크는 쿠팡 파트너스 제휴 링크이며, 구매 시 일정액의 수수료를 제공받습니다.</span></footer>
 </div><script>
 (function(){
@@ -56,4 +56,20 @@ if(snap.empty)return;put(snap.docs[0].data().text);
 }catch(e){}});
 })();
 </script>
-<script src="links.js"></script></body></html>
+<script src="links.js"></script><script>
+(function(){
+function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function fmt(d){if(typeof d==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(d))return d.replace(/-/g,".");var t=new Date(d);if(isNaN(t))return "";return t.getFullYear()+"."+("0"+(t.getMonth()+1)).slice(-2)+"."+("0"+t.getDate()).slice(-2)}
+function ts(s){var t=new Date(s&&s.date||0);return isNaN(t)?0:t.getTime()}
+fetch("stories.json",{cache:"no-store"}).then(function(r){return r.ok?r.json():Promise.reject()}).then(function(d){
+  if(!Array.isArray(d)||!d.length)return;
+  var box=document.getElementById("homestories");if(!box)return;
+  var top=d.slice().sort(function(a,b){return ts(b)-ts(a)}).slice(0,2);
+  box.innerHTML=top.map(function(s){
+    var meta=[s.tag,s.date?fmt(s.date):""].filter(Boolean).join(" · ");
+    var p=String(s.body||"");if(p.length>80)p=p.slice(0,80)+"…";
+    return '<div class="story"><h3>'+esc(s.title)+'</h3><div class="meta">'+esc(meta)+'</div><p>'+esc(p)+'</p></div>';
+  }).join("");
+}).catch(function(){});
+})();
+</script></body></html>

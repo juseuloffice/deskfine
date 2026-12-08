@@ -86,7 +86,7 @@ function render(){
   const total=Math.max(1,Math.ceil(ST.length/PER));cur=Math.max(1,Math.min(total,cur));
   const from=(cur-1)*PER,list=ST.slice(from,from+PER);
   document.getElementById("count").textContent=ST.length?`${ST.length} entries · page ${cur} / ${total}`:"";
-  document.getElementById("paper").innerHTML=list.length?list.map((s,i)=>`<div class="en1"><div class="top"><span>No.${String(from+i+1).padStart(2,"0")}${s.day?" · "+esc(s.day):""}</span>${s.tag?"<b>"+esc(s.tag)+"</b>":s.id?"<b>Visitor</b>":""}</div>${s.title?`<h3>${esc(s.title)}</h3>`:""}<p>${esc(s.body)}</p><div class="sig">- ${s.id?esc(s.nick):esc(s.sig||"deskfine office diary")}</div>${s.id?`<div class="act" data-id="${esc(s.id)}"><button data-a="del">Delete</button><button data-a="rep">Report</button></div>`:""}<div class="gap"></div></div>`).join(""):'<div class="empty">No entries yet.</div>';
+  document.getElementById("paper").innerHTML=list.length?list.map((s,i)=>`<div class="en1"><div class="top"><span>No.${String(from+i+1).padStart(2,"0")}${s.date?" · "+esc(fmt(s.date)):""}${s.day?" · "+esc(s.day):""}</span>${s.tag?"<b>"+esc(s.tag)+"</b>":s.id?"<b>Visitor</b>":""}</div>${s.title?`<h3>${esc(s.title)}</h3>`:""}<p>${esc(s.body)}</p><div class="sig">- ${s.id?esc(s.nick):esc(s.sig||"deskfine office diary")}</div>${s.id?`<div class="act" data-id="${esc(s.id)}"><button data-a="del">Delete</button><button data-a="rep">Report</button></div>`:""}<div class="gap"></div></div>`).join(""):'<div class="empty">No entries yet.</div>';
   const nums=[];const add=n=>{if(nums[nums.length-1]!==n)nums.push(n)};
   for(let p=1;p<=total;p++){if(p===1||p===total||Math.abs(p-cur)<=1)add(p);else add("…")}
   const pg=document.getElementById("pager");
@@ -103,11 +103,12 @@ async function rpc(fn,args){
 const ERR={too_many:"Please try again in a moment. (Too many posts at once)",bad_nick:"Please enter a nickname of 1–20 characters.",bad_body:"Please write 5–500 characters.",bad_pw:"Please use a password of 4–30 characters."};
 const errMsg=e=>{const m=String(e&&e.message||"");for(const k in ERR)if(m.includes(k))return ERR[k];return "Something went wrong. Please try again in a moment."};
 let SAMPLES=[],POSTS=[];
-const fmt=d=>{const t=new Date(d);return isNaN(t)?"":`${t.getMonth()+1}/${t.getDate()}`};
-function merge(){ST=POSTS.concat(SAMPLES);render()}
+const fmt=d=>{if(typeof d==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(d))return d.replace(/-/g,".");const t=new Date(d);return isNaN(t)?"":`${t.getFullYear()}.${String(t.getMonth()+1).padStart(2,"0")}.${String(t.getDate()).padStart(2,"0")}`};
+const ts=s=>{const t=new Date(s&&s.date||0);return isNaN(t)?0:t.getTime()};
+function merge(){ST=POSTS.concat(SAMPLES).sort((a,b)=>ts(b)-ts(a));render()}
 async function loadPosts(){
   if(!ON)return;
-  try{const d=await rpc("list_posts",{p_limit:100,p_lang:"en"});POSTS=(d||[]).map(p=>({id:p.id,nick:p.nick,body:p.body,day:fmt(p.created_at)}))}catch(e){POSTS=[]}
+  try{const d=await rpc("list_posts",{p_limit:100,p_lang:"en"});POSTS=(d||[]).map(p=>({id:p.id,nick:p.nick,body:p.body,date:p.created_at}))}catch(e){POSTS=[]}
 }
 const wm=document.getElementById("wm"),wgo=document.getElementById("wgo");
 if(!ON){wgo.disabled=true;wm.textContent="Posting will open when the site goes live."}

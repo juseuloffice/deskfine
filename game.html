@@ -526,7 +526,7 @@ fetch("data.json",{cache:"no-store"}).then(r=>r.ok?r.json():Promise.reject()).th
   if(!d||!Array.isArray(d.cards)||d.cards.length<12)return;
   CARDS=d.cards;SCN={};d.cards.forEach(c=>{SCN[c.t]=[c.who,c.line]});
   KEYS.forEach(k=>{const e=d.endings&&d.endings[k];if(e){ENDINGS[k]={i:e.i,t:e.t,x:e.x,fortune:e.fortune};ENDART[k]=[e.who,e.line,e.mark||""]}});
-  if(d.date)$("today").textContent="오늘의 사건 · "+d.date;
+  if(d.date&&d.date===new Date(Date.now()+9*3600e3).toISOString().slice(0,10))$("today").textContent="오늘의 사건 · "+d.date;
   renderBook();
 }).catch(()=>{});
 </script>

@@ -37,7 +37,7 @@
 </div>
 <div class="quote"><span id="ol">"I'm fine" usually means they are not.</span><small>One-liner of the day</small></div>
 <div class="sec"><h2>Recent stories</h2><a href="stories.html">See all →</a></div>
-<div class="stories"><div class="story"><h3>A Winter Desk, Mapped By Temperature</h3><div class="meta">Desk tip</div><p>An office holds two seasons at once. Under the heater it is summer; by the window it is January. Every December I draw a small temperature map of my desk.</p></div><div class="story"><h3>Screen Brightness and the Distance to Your Eyes</h3><div class="meta">Desk tip</div><p>Eight hours at a monitor with no sore eyes would be stranger than the soreness. Three changes did most of the work.</p></div></div>
+<div class="stories" id="homestories"><div class="story"><h3>A Winter Desk, Mapped By Temperature</h3><div class="meta">Desk tip · 2026.12.08</div><p>An office holds two seasons at once. Under the heater it is summer; by the window it is January. Every December I draw a small temperature map of my desk.</p></div><div class="story"><h3>Screen Brightness and the Distance to Your Eyes</h3><div class="meta">Desk tip · 2026.12.08</div><p>Eight hours at a monitor with no sore eyes would be stranger than the soreness. Three changes did most of the work.</p></div></div>
 <footer><span>© deskfine</span><span class="fl"><a href="privacy.html">Privacy Policy</a><a href="mailto:deskfinehelp@gmail.com">Contact: deskfinehelp@gmail.com</a></span><span>Made by one person, one desk at a time.</span></footer>
 </div><script>
 (function(){
@@ -48,5 +48,21 @@ var db=await claude.use("db");if(!db)return;
 var snap=await db.collection("oneliners_en").orderBy("date","desc").limit(1).get();
 if(snap.empty)return;put(snap.docs[0].data().text);
 }catch(e){}});
+})();
+</script><script>
+(function(){
+function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function fmt(d){if(typeof d==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(d))return d.replace(/-/g,".");var t=new Date(d);if(isNaN(t))return "";return t.getFullYear()+"."+("0"+(t.getMonth()+1)).slice(-2)+"."+("0"+t.getDate()).slice(-2)}
+function ts(s){var t=new Date(s&&s.date||0);return isNaN(t)?0:t.getTime()}
+fetch("stories.json",{cache:"no-store"}).then(function(r){return r.ok?r.json():Promise.reject()}).then(function(d){
+  if(!Array.isArray(d)||!d.length)return;
+  var box=document.getElementById("homestories");if(!box)return;
+  var top=d.slice().sort(function(a,b){return ts(b)-ts(a)}).slice(0,2);
+  box.innerHTML=top.map(function(s){
+    var meta=[s.tag,s.date?fmt(s.date):""].filter(Boolean).join(" · ");
+    var p=String(s.body||"");if(p.length>80)p=p.slice(0,80)+"…";
+    return '<div class="story"><h3>'+esc(s.title)+'</h3><div class="meta">'+esc(meta)+'</div><p>'+esc(p)+'</p></div>';
+  }).join("");
+}).catch(function(){});
 })();
 </script></body></html>

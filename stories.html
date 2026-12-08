@@ -86,7 +86,7 @@ function render(){
   const total=Math.max(1,Math.ceil(ST.length/PER));cur=Math.max(1,Math.min(total,cur));
   const from=(cur-1)*PER,list=ST.slice(from,from+PER);
   document.getElementById("count").textContent=ST.length?`전체 ${ST.length}편 · ${cur} / ${total} 페이지`:"";
-  document.getElementById("paper").innerHTML=list.length?list.map((s,i)=>`<div class="en1"><div class="top"><span>No.${String(from+i+1).padStart(2,"0")}${s.day?" · "+esc(s.day):""}</span>${s.tag?"<b>"+esc(s.tag)+"</b>":s.id?"<b>방문자</b>":""}</div>${s.title?`<h3>${esc(s.title)}</h3>`:""}<p>${esc(s.body)}</p><div class="sig">- ${s.id?esc(s.nick):esc(s.sig||"deskfine 직장인 일기")}</div>${s.id?`<div class="act" data-id="${esc(s.id)}"><button data-a="del">삭제</button><button data-a="rep">신고</button></div>`:""}<div class="gap"></div></div>`).join(""):'<div class="empty">아직 글이 없어요.</div>';
+  document.getElementById("paper").innerHTML=list.length?list.map((s,i)=>`<div class="en1"><div class="top"><span>No.${String(from+i+1).padStart(2,"0")}${s.date?" · "+esc(fmt(s.date)):""}${s.day?" · "+esc(s.day):""}</span>${s.tag?"<b>"+esc(s.tag)+"</b>":s.id?"<b>방문자</b>":""}</div>${s.title?`<h3>${esc(s.title)}</h3>`:""}<p>${esc(s.body)}</p><div class="sig">- ${s.id?esc(s.nick):esc(s.sig||"deskfine 직장인 일기")}</div>${s.id?`<div class="act" data-id="${esc(s.id)}"><button data-a="del">삭제</button><button data-a="rep">신고</button></div>`:""}<div class="gap"></div></div>`).join(""):'<div class="empty">아직 글이 없어요.</div>';
   const nums=[];const add=n=>{if(nums[nums.length-1]!==n)nums.push(n)};
   for(let p=1;p<=total;p++){if(p===1||p===total||Math.abs(p-cur)<=1)add(p);else add("…")}
   const pg=document.getElementById("pager");
@@ -103,11 +103,12 @@ async function rpc(fn,args){
 const ERR={too_many:"잠시 후에 다시 시도해 주세요. (글이 한꺼번에 몰렸어요)",bad_nick:"닉네임을 1~20자로 적어 주세요.",bad_body:"글은 5~500자로 적어 주세요.",bad_pw:"비밀번호는 4~30자로 적어 주세요."};
 const errMsg=e=>{const m=String(e&&e.message||"");for(const k in ERR)if(m.includes(k))return ERR[k];return "지금은 처리할 수 없어요. 잠시 뒤에 다시 시도해 주세요."};
 let SAMPLES=[],POSTS=[];
-const fmt=d=>{const t=new Date(d);return isNaN(t)?"":`${t.getMonth()+1}/${t.getDate()}`};
-function merge(){ST=POSTS.concat(SAMPLES);render()}
+const fmt=d=>{if(typeof d==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(d))return d.replace(/-/g,".");const t=new Date(d);return isNaN(t)?"":`${t.getFullYear()}.${String(t.getMonth()+1).padStart(2,"0")}.${String(t.getDate()).padStart(2,"0")}`};
+const ts=s=>{const t=new Date(s&&s.date||0);return isNaN(t)?0:t.getTime()};
+function merge(){ST=POSTS.concat(SAMPLES).sort((a,b)=>ts(b)-ts(a));render()}
 async function loadPosts(){
   if(!ON)return;
-  try{const d=await rpc("list_posts",{p_limit:100});POSTS=(d||[]).map(p=>({id:p.id,nick:p.nick,body:p.body,day:fmt(p.created_at)}))}catch(e){POSTS=[]}
+  try{const d=await rpc("list_posts",{p_limit:100});POSTS=(d||[]).map(p=>({id:p.id,nick:p.nick,body:p.body,date:p.created_at}))}catch(e){POSTS=[]}
 }
 const wm=document.getElementById("wm"),wgo=document.getElementById("wgo");
 if(!ON){wgo.disabled=true;wm.textContent="글쓰기는 사이트가 열리면 함께 열려요."}
