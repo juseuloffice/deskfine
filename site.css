@@ -6,7 +6,7 @@ a{color:inherit}
 header.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:8px 16px;background:#fff;border:3px solid var(--line);border-radius:16px;box-shadow:5px 5px 0 var(--line);margin-bottom:24px;flex-wrap:wrap}
 .logo{display:block;text-decoration:none}.logo img{display:block;height:50px;width:auto}
 nav.menu{display:flex;gap:8px;flex-wrap:wrap}
-nav.menu a{border:3px solid var(--line);border-radius:99px;padding:5px 16px;font-size:14px;text-decoration:none;background:#fff;font-weight:800;box-shadow:3px 3px 0 var(--line);transition:.12s}
+nav.menu a{border:3px solid var(--line);border-radius:99px;padding:5px 16px;font-size:14px;text-decoration:none;background:#fff;font-weight:800;box-shadow:3px 3px 0 var(--line);transition:.12s;white-space:nowrap}
 nav.menu a:nth-child(1):hover{background:var(--y)}nav.menu a:nth-child(2):hover{background:var(--pk)}nav.menu a:nth-child(3):hover{background:var(--sky)}nav.menu a:nth-child(4):hover{background:var(--mint)}
 nav.menu a:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--line)}
 nav.menu a.on{background:var(--ink);color:#fff;box-shadow:3px 3px 0 var(--pk)}
@@ -71,11 +71,11 @@ footer{margin-top:44px;padding:14px 18px;background:#fff;border:3px solid var(--
 
 header.top nav.menu{margin-left:auto}
 .lang{display:inline-flex;border:3px solid var(--line);border-radius:99px;overflow:hidden;background:#fff;box-shadow:3px 3px 0 var(--line);font-size:13px;font-weight:900;flex:none}
-.lang a{padding:5px 12px;text-decoration:none;color:var(--ink)}
+.lang a{padding:5px 12px;text-decoration:none;color:var(--ink);white-space:nowrap}
 .lang a+a{border-left:3px solid var(--line)}
 .lang a.on{background:var(--ink);color:#fff}
 .lang a[href]:hover{background:var(--y)}
-@media(max-width:640px){header.top .logo{order:1}header.top .lang{order:2;margin-left:auto}header.top nav.menu{order:3;width:100%;margin-left:0}}
+@media(max-width:640px){header.top{padding:8px 12px;gap:10px}header.top .logo{order:1}header.top .logo img{height:38px}header.top .lang{order:2;margin-left:auto}.lang{font-size:12.5px}.lang a{padding:4px 10px}header.top nav.menu{order:3;width:100%;margin-left:0;gap:6px}nav.menu a{padding:4px 12px;font-size:13px;box-shadow:2px 2px 0 var(--line)}}
 
 footer .fl{display:flex;gap:14px;flex-wrap:wrap}footer .fl a{color:var(--ink);font-weight:800;text-decoration:underline}
 .doc{background:#fff;border:3px solid var(--line);border-radius:18px;box-shadow:6px 6px 0 var(--line);padding:8px 28px 22px;margin-top:20px;line-height:1.75;font-size:15px;font-weight:500}

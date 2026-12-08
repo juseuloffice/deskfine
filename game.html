@@ -68,7 +68,22 @@ button{font-family:inherit;font-size:15px;cursor:pointer}
 .ptype .ax{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;font-size:12px;color:#555}
 .ptype .ax span{border:1px solid #bbb;border-radius:12px;padding:2px 8px}
 .ptype small{display:block;margin-top:6px;color:#888;font-size:11px}
-.gnav{display:flex;gap:14px;max-width:620px;margin:0 auto;padding:10px 16px 0;font-size:13px}.gnav a{color:#6b6b6b;text-decoration:none}.gfoot{max-width:620px;margin:28px auto 24px;padding:0 16px;text-align:center;font-size:12px;color:#6b6b6b}.gfoot a{color:#6b6b6b;text-decoration:underline}.gnav .lang{display:inline-flex;border:2px solid #1d1d1f;border-radius:99px;overflow:hidden;font-weight:800;font-size:12px;line-height:1}.gnav .lang a{padding:4px 9px;color:#1d1d1f}.gnav .lang a.on{background:#1d1d1f;color:#fff}
+.gfoot{max-width:620px;margin:28px auto 24px;padding:0 16px;text-align:center;font-size:12px;color:#6b6b6b}.gfoot a{color:#6b6b6b;text-decoration:underline}
+/* shared pop-art header (same as site.css) */
+header.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:8px 16px;background:#fff;border:3px solid #1d1d1f;border-radius:16px;box-shadow:5px 5px 0 #1d1d1f;margin-bottom:24px;flex-wrap:wrap}
+header.top .logo{display:block;text-decoration:none}
+header.top .logo img{display:block;height:50px;width:auto}
+header.top nav.menu{display:flex;gap:8px;flex-wrap:wrap;margin-left:auto}
+header.top nav.menu a{border:3px solid #1d1d1f;border-radius:99px;padding:5px 16px;font-size:14px;text-decoration:none;background:#fff;font-weight:800;box-shadow:3px 3px 0 #1d1d1f;transition:.12s;white-space:nowrap}
+header.top nav.menu a:nth-child(1):hover{background:#eccf56}header.top nav.menu a:nth-child(2):hover{background:#f075a8}header.top nav.menu a:nth-child(3):hover{background:#63c3e1}header.top nav.menu a:nth-child(4):hover{background:#72ddcd}
+header.top nav.menu a:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 #1d1d1f}
+header.top nav.menu a.on{background:#1d1d1f;color:#fff;box-shadow:3px 3px 0 #f075a8}
+header.top .lang{display:inline-flex;border:3px solid #1d1d1f;border-radius:99px;overflow:hidden;background:#fff;box-shadow:3px 3px 0 #1d1d1f;font-size:13px;font-weight:900;flex:none}
+header.top .lang a{padding:5px 12px;text-decoration:none;color:#1d1d1f;white-space:nowrap}
+header.top .lang a+a{border-left:3px solid #1d1d1f}
+header.top .lang a.on{background:#1d1d1f;color:#fff}
+header.top .lang a[href]:hover{background:#eccf56}
+@media(max-width:640px){header.top{padding:8px 12px;gap:10px}header.top .logo{order:1}header.top .logo img{height:38px}header.top .lang{order:2;margin-left:auto;font-size:12.5px}header.top .lang a{padding:4px 10px}header.top nav.menu{order:3;width:100%;margin-left:0;gap:6px}header.top nav.menu a{padding:4px 12px;font-size:13px;box-shadow:2px 2px 0 #1d1d1f}}
 
 /* pop-art override */
 :root{--bg:#fffaf0}
@@ -94,8 +109,8 @@ body{background-color:#fffaf0;background-image:radial-gradient(rgba(255,95,162,.
 </script>
 </head>
 <body>
-<nav class="gnav"><a href="index.html" style="margin-right:auto"><img src="logo.png" alt="deskfine" height="26" style="display:block"></a><a href="index.html">홈</a><a href="shop.html">데스크 상점</a><a href="stories.html">살아가는 이야기</a><div class="lang" role="group" aria-label="Language"><a class="on" aria-current="true">KO</a><a href="en/game.html" hreflang="en" title="English">EN</a></div></nav>
 <div class="wrap">
+<header class="top"><a class="logo" href="index.html"><img src="logo.png" alt="deskfine" height="44"></a><nav class="menu"><a href="index.html">홈</a><a href="game.html" class=on>직장인 생존기</a><a href="shop.html">데스크 상점</a><a href="stories.html">살아가는 이야기</a></nav><div class="lang" role="group" aria-label="Language"><a class="on" aria-current="true">KO</a><a href="en/game.html" hreflang="en" title="English">EN</a></div></header>
   <h1>직장인 생존기</h1>
   <p class="sub">12번의 선택으로 회사에서 살아남으세요.</p>
   <p class="sub" id="today" style="margin-top:-10px"></p>
