@@ -1,0 +1,783 @@
+{
+ "date": "2026-12-08",
+ "cards": [
+  {
+   "t": "Year-End Paperwork Nag",
+   "x": "HR has posted the third reminder to submit your year-end tax documents.",
+   "who": "hr",
+   "line": "Sorry to nag, but I need those forms today!",
+   "c": [
+    [
+     "Sort receipts all night",
+     [
+      -8,
+      6,
+      6
+     ],
+     "The refund is decent. Your eyes are not."
+    ],
+    [
+     "Submit only the basics",
+     [
+      2,
+      -3,
+      2
+     ],
+     "Fast, but you missed a few deductions."
+    ],
+    [
+     "Put it off till next week",
+     [
+      4,
+      -8,
+      -2
+     ],
+     "The reminders now arrive in your private DMs."
+    ]
+   ]
+  },
+  {
+   "t": "Holiday Party Vote",
+   "x": "The group chat is on fire over the holiday party venue: BBQ or izakaya?",
+   "who": "sales",
+   "line": "I made a shortlist! Everyone vote first, okay?",
+   "c": [
+    [
+     "Back the BBQ place",
+     [
+      -3,
+      5,
+      -6
+     ],
+     "Everyone's happy. The bill is not small."
+    ],
+    [
+     "Suggest somewhere quiet",
+     [
+      4,
+      -5,
+      0
+     ],
+     "You're comfy, but you get the party-pooper look."
+    ],
+    [
+     "Offer to book it yourself",
+     [
+      -6,
+      9,
+      0
+     ],
+     "You got thanked, then spent hours on the phone."
+    ]
+   ]
+  },
+  {
+   "t": "First Snow Commute",
+   "x": "First snow of the year. The roads are ice and you're about to be late.",
+   "who": "new",
+   "line": "Senior, the roads are a disaster out there!",
+   "c": [
+    [
+     "Leave early, take the subway",
+     [
+      -4,
+      4,
+      0
+     ],
+     "On time, but squashed by the crowd."
+    ],
+    [
+     "Take a taxi",
+     [
+      5,
+      0,
+      -9
+     ],
+     "Cozy ride. The fare piled up like snow."
+    ],
+    [
+     "Ask about working from home",
+     [
+      6,
+      -6,
+      0
+     ],
+     "You rested, but the reply was lukewarm."
+    ]
+   ]
+  },
+  {
+   "t": "Black Friday Cart",
+   "x": "The thing in your cart is on sale for today only.",
+   "who": "design",
+   "line": "I already checked out... want to look together?",
+   "c": [
+    [
+     "Buy it right now",
+     [
+      8,
+      0,
+      -14
+     ],
+     "Mood: great. The card bill is tomorrow's problem."
+    ],
+    [
+     "Empty the cart",
+     [
+      -2,
+      0,
+      8
+     ],
+     "Proud of yourself, but it stings a bit."
+    ],
+    [
+     "Pick just one thing",
+     [
+      4,
+      0,
+      -5
+     ],
+     "A reasonable amount of joy."
+    ]
+   ]
+  },
+  {
+   "t": "Month-End Deploy",
+   "x": "The monthly release must go out before the deadline. Testing isn't done.",
+   "who": "dev",
+   "line": "We can deploy today, but the tests are... iffy.",
+   "c": [
+    [
+     "Stay late and ship together",
+     [
+      -12,
+      10,
+      2
+     ],
+     "It went out safely. The night got long."
+    ],
+    [
+     "Push it to next month",
+     [
+      6,
+      -8,
+      0
+     ],
+     "You rested, but a delay report awaits."
+    ],
+    [
+     "Just plan a hotfix",
+     [
+      -4,
+      -2,
+      4
+     ],
+     "A so-so way to dodge the issue."
+    ]
+   ]
+  },
+  {
+   "t": "Next Year's Goals",
+   "x": "Your draft of next year's team KPIs is due this week.",
+   "who": "boss",
+   "line": "Next year's goals draft, by Friday!",
+   "c": [
+    [
+     "Aim high",
+     [
+      -8,
+      8,
+      3
+     ],
+     "Praised for ambition, now carrying the pressure."
+    ],
+    [
+     "Play it safe",
+     [
+      3,
+      -5,
+      0
+     ],
+     "Peaceful, but you're called unambitious."
+    ],
+    [
+     "Ask the boss first",
+     [
+      0,
+      -2,
+      2
+     ],
+     "Safe, but you've faded into the background."
+    ]
+   ]
+  },
+  {
+   "t": "Client Gift Season",
+   "x": "It's the time of year to send gifts to clients.",
+   "who": "sales",
+   "line": "We need to hand out client gifts. Come along!",
+   "c": [
+    [
+     "Deliver them in person",
+     [
+      -9,
+      10,
+      -2
+     ],
+     "Sincerity worked and relationships got warmer."
+    ],
+    [
+     "Send by courier",
+     [
+      2,
+      -3,
+      -3
+     ],
+     "Easy, but it looks a little thin."
+    ],
+    [
+     "Send a thank-you email only",
+     [
+      2,
+      -2,
+      3
+     ],
+     "Saved money, lost presence."
+    ]
+   ]
+  },
+  {
+   "t": "Talent Show Pick",
+   "x": "You've been nominated to lead the newbie act at the holiday talent show.",
+   "who": "new",
+   "line": "Senior... they picked me for the talent show...",
+   "c": [
+    [
+     "Practice together",
+     [
+      -10,
+      10,
+      0
+     ],
+     "The show was a hit and the applause was shared."
+    ],
+    [
+     "Say they're sick and skip",
+     [
+      5,
+      -8,
+      0
+     ],
+     "The newbie is safe. The side-eye comes to you."
+    ],
+    [
+     "Suggest a video instead",
+     [
+      -4,
+      5,
+      -3
+     ],
+     "All-nighter editing, but people loved it."
+    ]
+   ]
+  },
+  {
+   "t": "Revision Number Eleven",
+   "x": "The client says \"The first version was better\" after ten revisions.",
+   "who": "design",
+   "line": "This is revision eleven, you know...",
+   "c": [
+    [
+     "Redo it again",
+     [
+      -8,
+      6,
+      0
+     ],
+     "Diligence noted. Health not."
+    ],
+    [
+     "Resend the first version",
+     [
+      3,
+      -8,
+      0
+     ],
+     "Fast, but called half-hearted."
+    ],
+    [
+     "Call a meeting to settle it",
+     [
+      -3,
+      5,
+      2
+     ],
+     "The direction is final. You can breathe."
+    ]
+   ]
+  },
+  {
+   "t": "The 20-Minute Reboot",
+   "x": "A forced update starts rebooting your PC. The deadline is in an hour.",
+   "who": "dev",
+   "line": "My computer is rebooting all by itself...",
+   "c": [
+    [
+     "Wait with a coffee",
+     [
+      4,
+      0,
+      -3
+     ],
+     "A little breathing room, but time is tight."
+    ],
+    [
+     "Switch to your laptop",
+     [
+      -4,
+      3,
+      0
+     ],
+     "Crisis dodged, setup was sweaty."
+    ],
+    [
+     "Borrow a coworker's PC",
+     [
+      -6,
+      4,
+      0
+     ],
+     "Work done, awkwardness included."
+    ]
+   ]
+  },
+  {
+   "t": "Dawn Group Chat Notice",
+   "x": "At 6 a.m., Mr. Kim posted a very long notice in the team chat.",
+   "who": "boss",
+   "line": "Everyone saw the notice, right?",
+   "c": [
+    [
+     "Reply right away",
+     [
+      -5,
+      6,
+      0
+     ],
+     "Praised for diligence, lost your morning sleep."
+    ],
+    [
+     "Reply in the morning",
+     [
+      3,
+      -3,
+      0
+     ],
+     "Slept well, but the \"seen\" mark nags."
+    ],
+    [
+     "Send only an emoji",
+     [
+      1,
+      1,
+      0
+     ],
+     "Smoothly handled."
+    ]
+   ]
+  },
+  {
+   "t": "80% of Target",
+   "x": "This month's sales missed the target. Report time is near.",
+   "who": "sales",
+   "line": "What do we do about this month's numbers...",
+   "c": [
+    [
+     "Report the numbers as they are",
+     [
+      -3,
+      3,
+      0
+     ],
+     "Honesty paid off."
+    ],
+    [
+     "Spin the wins",
+     [
+      -2,
+      6,
+      0
+     ],
+     "A convincing report was born."
+    ],
+    [
+     "Promise to catch up next month",
+     [
+      -8,
+      5,
+      3
+     ],
+     "Appreciated, but now it's heavier."
+    ]
+   ]
+  },
+  {
+   "t": "The Office Is Freezing",
+   "x": "The heating is weak and the office temperature has plummeted.",
+   "who": "new",
+   "line": "Senior, it's so cold in here...",
+   "c": [
+    [
+     "Order hand warmers for everyone",
+     [
+      3,
+      0,
+      -3
+     ],
+     "Everyone's warm and the mood is, too."
+    ],
+    [
+     "Ask facilities to turn it up",
+     [
+      2,
+      -4,
+      0
+     ],
+     "Warmer, but you're called picky."
+    ],
+    [
+     "Stay in your puffer jacket",
+     [
+      -3,
+      2,
+      0
+     ],
+     "Shivering, but no complaints."
+    ]
+   ]
+  },
+  {
+   "t": "Vacation Day Clash",
+   "x": "The Friday off you wanted overlaps with a teammate's.",
+   "who": "hr",
+   "line": "If your days clash, HR will mediate. File yours first!",
+   "c": [
+    [
+     "Give way",
+     [
+      -4,
+      6,
+      0
+     ],
+     "Word spreads that you're kind."
+    ],
+    [
+     "Settle it with rock-paper-scissors",
+     [
+      5,
+      -3,
+      0
+     ],
+     "You won, but the air is awkward."
+    ],
+    [
+     "Insist you filed first",
+     [
+      6,
+      -10,
+      0
+     ],
+     "You rested, but the gossip didn't."
+    ]
+   ]
+  },
+  {
+   "t": "A Little Brighter",
+   "x": "The client said \"make it a bit brighter\" and vanished.",
+   "who": "design",
+   "line": "Do you know what \"brighter\" means...?",
+   "c": [
+    [
+     "Just brighten it",
+     [
+      -5,
+      4,
+      0
+     ],
+     "Right direction, another revision request."
+    ],
+    [
+     "Ask for concrete references",
+     [
+      -6,
+      8,
+      0
+     ],
+     "Clear communication earned trust."
+    ],
+    [
+     "Offer two options",
+     [
+      -4,
+      5,
+      3
+     ],
+     "Choices made things move faster."
+    ]
+   ]
+  },
+  {
+   "t": "Code Review Storm",
+   "x": "Twenty review comments landed on your code.",
+   "who": "dev",
+   "line": "I left a few... okay, a lot of comments...",
+   "c": [
+    [
+     "Accept humbly",
+     [
+      -3,
+      5,
+      0
+     ],
+     "The code is cleaner now."
+    ],
+    [
+     "Rebut them one by one",
+     [
+      -5,
+      2,
+      0
+     ],
+     "You won the logic, lost the warmth."
+    ],
+    [
+     "Say you'll handle it later",
+     [
+      2,
+      -3,
+      0
+     ],
+     "Breathing room, but the reviews pile up."
+    ]
+   ]
+  },
+  {
+   "t": "Bonus Rumor",
+   "x": "Lunchtime rumor: a year-end bonus might actually happen.",
+   "who": "hr",
+   "line": "The bonus isn't confirmed... a rumor is just a rumor!",
+   "c": [
+    [
+     "Plan to put it in savings",
+     [
+      -3,
+      0,
+      10
+     ],
+     "Excited, but calmly prepared."
+    ],
+    [
+     "Just hope and keep working",
+     [
+      2,
+      0,
+      0
+     ],
+     "Hoping the rumor is true."
+    ],
+    [
+     "Splurge in advance",
+     [
+      8,
+      0,
+      -14
+     ],
+     "Hopefully the rumor isn't false."
+    ]
+   ]
+  },
+  {
+   "t": "Toast Duty",
+   "x": "At the holiday dinner, Mr. Kim suddenly calls on you for a toast.",
+   "who": "boss",
+   "line": "You give us a toast!",
+   "c": [
+    [
+     "Give a touching speech",
+     [
+      -6,
+      10,
+      0
+     ],
+     "Applause, and heavier shoulders."
+    ],
+    [
+     "Just shout \"Cheers!\"",
+     [
+      2,
+      -3,
+      0
+     ],
+     "Safe, but no impact."
+    ],
+    [
+     "Escape to the restroom",
+     [
+      3,
+      -9,
+      0
+     ],
+     "Dodged it, but eyes follow you."
+    ]
+   ]
+  },
+  {
+   "t": "Flu Season",
+   "x": "The flu is spreading around the office, and your throat is scratchy.",
+   "who": "new",
+   "line": "Scratchy throat since yesterday... I'm fine, right?",
+   "c": [
+    [
+     "Take sick leave",
+     [
+      8,
+      -6,
+      -3
+     ],
+     "Well rested, work piled up."
+    ],
+    [
+     "Take meds and come in",
+     [
+      -10,
+      7,
+      -2
+     ],
+     "Responsible, but running on empty."
+    ],
+    [
+     "Switch to working from home",
+     [
+      4,
+      -2,
+      0
+     ],
+     "A balanced choice."
+    ]
+   ]
+  },
+  {
+   "t": "The Sticky-Note Password",
+   "x": "Security audit week. Your monitor's sticky note has been spotted.",
+   "who": "dev",
+   "line": "They're checking password sticky notes this week...",
+   "c": [
+    [
+     "Clean them all up",
+     [
+      -4,
+      5,
+      0
+     ],
+     "Passed the audit safely."
+    ],
+    [
+     "Ask them to overlook it today",
+     [
+      0,
+      -5,
+      0
+     ],
+     "The auditor's eyes are sharp."
+    ],
+    [
+     "Adopt a password manager",
+     [
+      -3,
+      3,
+      3
+     ],
+     "Annoying at first, easier later."
+    ]
+   ]
+  }
+ ],
+ "endings": {
+  "burnout": {
+   "i": "🪫",
+   "t": "Out of Battery",
+   "x": "Even in the holiday glow, your body gave out. You resign, rest, and slowly find the next path.",
+   "who": "dev",
+   "line": "Senior... please really rest this time...",
+   "mark": "💤",
+   "fortune": {
+    "t": "Recharging comes first today. Cancel the stretch plans and go to bed early; luck follows.",
+    "tip": "A warm cup of tea on the way home",
+    "item": "Hand warmer",
+    "color": "Pale sky blue",
+    "num": 7
+   }
+  },
+  "fired": {
+   "i": "🧳",
+   "t": "Year-End Cleanup",
+   "x": "Your reputation crumbled and your name landed on the year-end list. You pack up and leave quietly.",
+   "who": "boss",
+   "line": "Sorry, this year is the last one...",
+   "mark": "",
+   "fortune": {
+    "t": "When one door closes, a window opens. Tidy your resume and portfolio and a surprise message may arrive.",
+    "tip": "Write down today's work in three lines",
+    "item": "Small notebook",
+    "color": "Navy",
+    "num": 12
+   }
+  },
+  "broke": {
+   "i": "🧾",
+   "t": "Zero Balance Season",
+   "x": "Holiday dues and card bills emptied your account. The new year starts with a budget app.",
+   "who": "design",
+   "line": "My wallet is empty this month too...",
+   "mark": "",
+   "fortune": {
+    "t": "Light wallet, heavy ideas. Cutting one small expense changes the flow.",
+    "tip": "Sleep on a purchase for a day",
+    "item": "Receipt wallet",
+    "color": "Light green",
+    "num": 3
+   }
+  },
+  "promo": {
+   "i": "🎁",
+   "t": "Surprise Promotion",
+   "x": "Your staying power and reputation paid off and the promotion is confirmed. The next toast is yours.",
+   "who": "sales",
+   "line": "Congrats! You're buying the holiday dinner!",
+   "mark": "✨",
+   "fortune": {
+    "t": "Good news you've waited for arrives. At the celebration, humility keeps your luck around longer.",
+    "tip": "Greet the people who helped you first",
+    "item": "Fountain pen",
+    "color": "Golden yellow",
+    "num": 21
+   }
+  },
+  "calm": {
+   "i": "☕",
+   "t": "An Easy Year-End",
+   "x": "You didn't soar, but you didn't fall either. You close out the year with a warm coffee.",
+   "who": "new",
+   "line": "Senior, please keep taking care of me next year too!",
+   "mark": "✨",
+   "fortune": {
+    "t": "A quiet day is a blessing. Finish familiar tasks calmly instead of trying something new.",
+    "tip": "Take a relaxed lunch at your usual place",
+    "item": "Mug",
+    "color": "Beige",
+    "num": 8
+   }
+  }
+ },
+ "characterRequests": []
+}

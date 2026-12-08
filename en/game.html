@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="../favicon.png"><title>Office Survival · deskfine</title>
+<link rel="alternate" hreflang="ko" href="https://www.deskfine.com/game.html">
+<link rel="alternate" hreflang="en" href="https://www.deskfine.com/en/game.html">
+<link rel="alternate" hreflang="x-default" href="https://www.deskfine.com/game.html">
+<style>
+:root{--bg:#f4f1ec;--card:#fff;--ink:#2b2b2b;--sub:#6b6b6b;--line:#e3ded6;--hp:#d9534f;--rep:#3f7cc4;--money:#3a9d5d;--accent:#2b2b2b}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI","Malgun Gothic",system-ui,-apple-system,sans-serif;line-height:1.55}
+.wrap{max-width:620px;margin:0 auto;padding:20px 16px 40px}
+h1{font-size:24px;margin:8px 0 4px}
+.sub{color:var(--sub);font-size:14px;margin:0 0 16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;margin-bottom:14px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px}
+.stat .n{font-size:12px;color:var(--sub);display:flex;justify-content:space-between}
+.bar{height:8px;background:#eee;border-radius:99px;margin-top:6px;overflow:hidden}
+.bar i{display:block;height:100%;width:50%;transition:width .4s}
+.stat.hp i{background:var(--hp)}.stat.rep i{background:var(--rep)}.stat.money i{background:var(--money)}
+.tag{display:inline-block;font-size:12px;background:#efe9df;border-radius:99px;padding:3px 10px;color:var(--sub);margin-bottom:10px}
+.title{font-size:18px;font-weight:700;margin:0 0 6px}
+.text{margin:0 0 14px}
+button{font-family:inherit;font-size:15px;cursor:pointer}
+.choice{display:block;width:100%;text-align:left;background:#faf8f4;border:1px solid var(--line);border-radius:12px;padding:13px 14px;margin-bottom:8px;color:var(--ink)}
+.choice:hover,.choice:focus{border-color:var(--accent);outline:none}
+.primary{background:var(--accent);color:#fff;border:0;border-radius:12px;padding:13px 18px;width:100%}
+.ghost{background:transparent;color:var(--sub);border:1px solid var(--line);border-radius:12px;padding:11px 16px;width:100%;margin-top:8px}
+.fx{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 14px;font-size:13px}
+.fx span{padding:3px 9px;border-radius:99px;background:#f1eee8}
+.up{color:#1f7a3f}.down{color:#b3342f}
+.book{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:10px}
+.book div{font-size:11px;text-align:center;border:1px dashed var(--line);border-radius:10px;padding:8px 2px;color:#aaa}
+.book div.on{border-style:solid;color:var(--ink);background:#fff}
+.hide{display:none}
+.big{font-size:42px;margin:0}
+.end{text-align:center}
+.stage{display:flex;gap:12px;align-items:flex-end;background:#fff6e8;border:2px solid #2b2b2b;border-radius:14px;padding:12px;margin-bottom:14px;text-align:left}
+.pic{position:relative;flex:none}
+.pic img{width:118px;aspect-ratio:200/204;object-fit:cover;object-position:top;display:block;border-radius:12px;border:2px solid #2b2b2b;background:#fff}
+.mark{position:absolute;right:-6px;top:-10px;font-size:24px}
+.who{font-size:12px;color:var(--sub);margin-bottom:5px}
+.bubble{position:relative;background:#fff;border:2px solid #2b2b2b;border-radius:14px;padding:11px 13px;font-weight:700;font-size:15px;line-height:1.5}
+.bubble:before{content:"";position:absolute;left:-9px;bottom:16px;width:14px;height:14px;background:#fff;border-left:2px solid #2b2b2b;border-bottom:2px solid #2b2b2b;transform:rotate(45deg)}
+.shake img{animation:shake .45s}
+.bounce img{animation:bounce .6s}
+.droop img{filter:saturate(.5) brightness(.95);animation:droop .6s forwards}
+@keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-6px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(4px)}}
+@keyframes bounce{0%,100%{transform:translateY(0)}40%{transform:translateY(-10px)}70%{transform:translateY(0)}85%{transform:translateY(-4px)}}
+@keyframes droop{to{transform:translateY(4px) rotate(-2deg)}}
+.castrow{display:flex;gap:8px;margin:0 0 14px}
+.castrow div{flex:1;text-align:center;font-size:11px;color:var(--sub)}
+.castrow img{width:100%;aspect-ratio:200/204;object-fit:cover;object-position:top;border-radius:10px;border:2px solid #2b2b2b;background:#fff;display:block;margin-bottom:3px}
+.fortune{text-align:left;background:#fffaf0;border:2px dashed #2b2b2b;border-radius:14px;padding:14px;margin:6px 0 14px}
+.fortune h3{margin:0 0 2px;font-size:17px}
+.fortune .date{font-size:12px;color:var(--sub);margin-bottom:10px}
+.fortune .row{display:flex;justify-content:space-between;font-size:14px;padding:3px 0;border-bottom:1px solid var(--line)}
+.fortune .st{color:#c8891a;letter-spacing:1px}
+.fortune p{margin:10px 0 8px;font-size:14px}
+.fortune .lucky{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+.fortune .lucky span{font-size:12px;background:#f1eee8;border-radius:99px;padding:3px 10px}
+.fortune .note{font-size:11px;color:var(--sub);margin-top:6px}
+.art svg{display:block;width:100%;height:auto;border-radius:12px;border:2.5px solid #2b2b2b;margin-bottom:14px}
+.ptype{margin:14px 0;padding:14px;border:1.5px solid #222;border-radius:10px;background:#fff;text-align:center}
+.ptype .code{font-size:30px;font-weight:800;letter-spacing:6px;margin:2px 0}
+.ptype .nm{font-size:17px;font-weight:700;margin-bottom:6px}
+.ptype .ds{font-size:14px;line-height:1.55;margin:0 0 8px;color:#333}
+.ptype .ax{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;font-size:12px;color:#555}
+.ptype .ax span{border:1px solid #bbb;border-radius:12px;padding:2px 8px}
+.ptype small{display:block;margin-top:6px;color:#888;font-size:11px}
+.gnav{display:flex;gap:14px;max-width:620px;margin:0 auto;padding:10px 16px 0;font-size:13px}.gnav a{color:#6b6b6b;text-decoration:none}
+
+/* pop-art override */
+:root{--bg:#fffaf0}
+body{background-color:#fffaf0;background-image:radial-gradient(rgba(255,95,162,.08) 1.6px,transparent 1.8px);background-size:18px 18px}
+.card,.stage,.ptype,.fortune{border:3px solid #1d1d1f!important;box-shadow:6px 6px 0 #1d1d1f}
+.stage{background:#eccf56!important}
+.ptype{background:#72ddcd!important}
+.fortune{background:#fff!important}
+.primary{border:3px solid #1d1d1f;box-shadow:4px 4px 0 #f075a8;font-weight:900}
+.choice{border:3px solid #1d1d1f!important;box-shadow:3px 3px 0 #1d1d1f;font-weight:700}
+.choice:hover{background:#eccf56!important}
+.ghost{border:3px solid #1d1d1f;box-shadow:3px 3px 0 #1d1d1f;font-weight:800}
+.bubble{border:3px solid #1d1d1f!important}
+.gnav .lang{border:2px solid #1d1d1f;border-radius:99px;padding:0 10px;font-weight:800;color:#1d1d1f}
+
+</style>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-6Q23JJHGC8"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-6Q23JJHGC8');
+</script>
+</head>
+<body>
+<nav class="gnav"><a href="index.html" style="margin-right:auto"><img src="../logo.png" alt="deskfine" height="26" style="display:block"></a><a href="index.html">Home</a><a href="stories.html">Stories</a><a class="lang" href="../game.html" hreflang="ko">한국어</a></nav>
+<div class="wrap">
+  <h1 id="h1"></h1>
+  <p class="sub" id="sub"></p>
+  <p class="sub" id="today" style="margin-top:-10px"></p>
+
+  <div id="intro" class="card">
+    <p class="text" id="introtext"></p>
+    <div class="castrow" id="cast"></div><button class="primary" id="start"></button><button class="ghost" id="sharegame0"></button>
+    <div style="margin-top:16px;font-size:13px;color:var(--sub)"><span id="collected"></span> <span id="count">0</span> / 5</div>
+    <div class="book" id="book"></div>
+  </div>
+
+  <div id="game" class="hide">
+    <div class="stats">
+      <div class="stat hp"><div class="n"><span id="nhp"></span><b id="vhp"></b></div><div class="bar"><i id="bhp"></i></div></div>
+      <div class="stat rep"><div class="n"><span id="nrep"></span><b id="vrep"></b></div><div class="bar"><i id="brep"></i></div></div>
+      <div class="stat money"><div class="n"><span id="nmoney"></span><b id="vmoney"></b></div><div class="bar"><i id="bmoney"></i></div></div>
+    </div>
+    <div class="card" id="scene"></div>
+  </div>
+
+  <div id="ending" class="card end hide">
+    <div class="art" id="eart"></div><p class="big hide" id="eicon"></p>
+    <p class="title" id="etitle"></p>
+    <p class="text" id="etext"></p>
+    <div class="fx" id="efinal" style="justify-content:center"></div>
+    <div id="ptype" class="ptype"></div><div id="fortune" class="fortune"></div><button class="primary" id="shareimg"></button><button class="ghost" id="sharegame"></button>
+    <button class="ghost" id="again"></button>
+    <div style="margin-top:16px;font-size:13px;color:var(--sub)"><span id="collected2"></span> <span id="count2">0</span> / 5</div>
+    <div class="book" id="book2"></div>
+  </div>
+</div>
+
+<script src="../img.js"></script>
+<script>
+/* ============ All visible text lives in STR (easy to translate/maintain) ============ */
+const STR={
+ title:"Office Survival",
+ sub:"Make 12 choices and survive the office.",
+ intro:"If your Health, Reputation or Savings hits zero, it's over. From rookie to senior, get through 12 events.",
+ start:"Clock in",share:"Share",shareImg:"Share my result",again:"Clock in again",
+ collected:"Endings collected",locked:"Locked",
+ nameHp:"Health",nameRep:"Reputation",nameMoney:"Savings",
+ stages:["Rookie","Mid-level","Senior"],
+ next:"Next event",result:"See result",
+ todayCases:"Today's cases · ",
+ loadFail:"Today's cards couldn't be loaded. Please try again later.",
+ myType:"My office type",
+ typeNote:"A just-for-fun type based on your choices. (",typeNote2:" types in total)",
+ specialType:"Special type",bonusType:"Bonus type",
+ fortuneTitle:"🔮 Today's Fortune",fortuneSub:"as read from your office survival result",
+ overall:"Overall",areas:["Health","Career","Money"],
+ tipLabel:"Tip of the day",weakLabel:"Weak spot",
+ lucky:"Lucky item",luckyColor:"Lucky color",luckyNum:"Lucky number",
+ funNote:"Fortune is just for fun.",
+ tips:{"Health":"Body first. A glass of water and a stretch bring luck.","Career":"A greeting you offer first protects your reputation.","Money":"Let impulse buys sit in the cart for a day."},
+ imgMaking:"Making image...",imgNoSave:"Can't save here. Please take a screenshot to share",imgSaved:"Image saved",imgCancel:"Save cancelled",
+ linkCopied:"Link copied",
+ shareText:"What's your office type? Try Office Survival!",shareGameText:"Find your office type in 12 events! Try it with me",
+ canvasTitle:"Office Survival",canvasType:"My office type",canvasFoot:"What kind of coworker are you? Find out in Office Survival",
+ fileName:"office-survival-result.png",
+ fx:["Health","Rep","Savings"]
+};
+const URL_GAME="https://www.deskfine.com/en/game.html";
+const AX=[["S","Self-care","A","Achiever"],["M","Money-smart","B","Big-hearted"],["R","Risk-taker","C","Cautious"],["G","Gain-seeker","D","Devoted"]];
+const TYPES={
+SMRG:["Sharp Strategist","Protects body and wallet while still making bold moves. Never takes a losing bet."],
+SMRD:["Solid Fixer","Guards health and savings, but jumps in personally when the team is in trouble."],
+SMCG:["Ironclad Survivor","Steadily stacks up small wins without overdoing it. Least likely to quit."],
+SMCD:["Quiet Homemaker","Keeps their own condition and wallet safe while quietly doing the team's chores."],
+SBRG:["Loyal Adventurer","Looks after others yet plays big. Surprisingly good at coming out ahead."],
+SBRD:["Passionate Ally","Protects their health but throws themselves into people and projects. Prime dinner organizer."],
+SBCG:["Gentle Social Star","Gives steadily and builds reputation. Easy to be around anywhere."],
+SBCD:["Big-Hearted Shield","Doesn't overdo it, yet happily takes a loss for others' sake."],
+AMRG:["Ambitious Contender","Aims for results and gains at once. Front runner in the promotion race."],
+AMRD:["Bulldozer Ace","Charges toward results while guarding savings. Just watch out for burnout."],
+AMCG:["Quick-Calc Strategist","Steadily secures results and gains. Even one line of a report is strategic."],
+AMCD:["Diligent Worker","Quietly delivers, but rewards come late. Time to claim your share."],
+ABRG:["Charismatic Leader","Leads results and people, betting boldly. The team follows."],
+ABRD:["Self-Sacrificing Ace","Throws body and wallet in for the team. Look after yourself sometimes."],
+ABCG:["Reliable Middle Manager","Balances results and people. Loved by both above and below."],
+ABCD:["Devoted Pillar","Holds on for the team for a long time. Needs real rest after work."],
+TANK:["Stamina Monster","Steel stamina that shrugs off overtime. Will outlast everyone at the company."],
+STAR:["Reputation Star","The name that comes up in every team. Star of the office rumor mill."],
+RICH:["Frugal Investor","Has a rare eye for protecting the paycheck. Even lunch money gets calculated."]
+};
+const SPECIAL={
+BURN:["Burned-Out Flame","Burned bright until the energy ran out. Next time, use your vacation days."],
+FIRE:["Free Spirit","Not boxed in by the company. Conviction before reputation."],
+BKRT:["Master of Empty Wallets","Rich in spirit even when the account is empty. Payday is the best day."],
+PERF:["Perfect Balance Promotion","Kept all three gauges up and still got promoted. A legend of the office."],
+SAFE:["Zero-Loss Survivor","Never made a losing choice. There's a calculator in that head."],
+ONLY:["Always the Same Pick","Chose the same number from start to finish. Consistency is unmatched."]
+};
+const ENDINGS={
+ burnout:{i:"🪫",t:"Burnout Exit",x:"Your body hit its limit first. You resign, rest, and slowly look for the next path."},
+ fired:{i:"📦",t:"Let Go",x:"Your reputation collapsed and you left your desk. You carry your things out in a box."},
+ broke:{i:"💳",t:"Empty Account",x:"You couldn't survive between card bills and living costs. Time for a side hustle."},
+ promo:{i:"🏆",t:"Promoted to Lead",x:"Your staying power and reputation paid off, and you became a team lead. Now you worry about everyone's overtime."},
+ calm:{i:"🌱",t:"Quiet Stability",x:"You didn't rise much, but you didn't fall either. You still have time for yourself after work."}
+};
+const KEYS=["burnout","fired","broke","promo","calm"];
+const EXT={hr:1};
+const WHO={hr:["Harper An","HR"],boss:["Mr. Kim","Team Lead"],dev:["Cody Lee","Developer"],design:["Dana Park","Designer"],sales:["Sal Choi","Sales & Marketing"],new:["Nina Jung","New Hire"]};
+const ENDART={
+ burnout:["new","Senior!! Are you okay?! Stay with me!","💤"],
+ fired:["boss","I'm sorry... HR is calling for you.",""],
+ broke:["sales","Your account is empty? Try a side gig!",""],
+ promo:["boss","As of today, you're our team lead!","✨"],
+ calm:["design","Want to grab a drink after work?","✨"]
+};
+const FORT_DEFAULT={
+ burnout:{t:"Recharging comes first today. Cancel the stretch plans and go to bed early.",tip:"A warm cup of tea on the way home",item:"Hand warmer",color:"Pale sky blue",num:7},
+ fired:{t:"When one door closes, a window opens. Tidy your resume and portfolio.",tip:"Write down today's work in three lines",item:"Small notebook",color:"Navy",num:12},
+ broke:{t:"Light wallet, heavy ideas. Cutting one small expense changes the flow.",tip:"Sleep on a purchase for a day",item:"Receipt wallet",color:"Light green",num:3},
+ promo:{t:"Good news you've waited for arrives. Humility keeps your luck around longer.",tip:"Greet the people who helped you first",item:"Fountain pen",color:"Golden yellow",num:21},
+ calm:{t:"A quiet day is a blessing. Finish familiar tasks calmly.",tip:"Take a relaxed lunch at your usual place",item:"Mug",color:"Beige",num:8}
+};
+const REACT={shock:"Whoa...! I did not see that coming!",tired:"Are you okay...? You look really rough.",happy:"Oh~ great choice!",sweat:"Hmm... I see... okay.",calm:"Okay, got it!"};
+const CLS={shock:"shake",tired:"droop",happy:"bounce",sweat:"shake",calm:""};
+const MARK={shock:"❗",tired:"💤",happy:"✨",sweat:"💦",calm:""};
+/* ============ game logic ============ */
+let CARDS=[],SCN={};
+const TURNS=12;
+let s,deck,turn,locked,picks=[],pickIdx=[],lastK=null;
+const $=id=>document.getElementById(id);
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function imgSrc(k){return EXT[k]?"../img/"+k+".png":IMG[k]}
+function cast(k,line,cls,mark){
+  return `<div class="stage"><div class="pic ${cls||""}"><img src="${imgSrc(k)}" onerror="this.onerror=null;this.src=IMG['${k}']" alt="${esc(WHO[k][0])}">${mark?`<span class="mark">${mark}</span>`:""}</div><div style="flex:1;min-width:0"><div class="who">${esc(WHO[k][0])} · ${esc(WHO[k][1])}</div><div class="bubble">${esc(line)}</div></div></div>`;
+}
+function drawArt(title,mm){const sc=SCN[title];return mm?cast(sc[0],REACT[mm],CLS[mm],MARK[mm]):cast(sc[0],sc[1],"","")}
+function endArt(k){const e=ENDART[k];return cast(e[0],e[1],"bounce",e[2])}
+function reactMood(f){
+  if(f[1]<=-8)return"shock";if(f[0]<=-8)return"tired";
+  const sum=f[0]+f[1]+f[2];return sum>=8?"happy":(sum<0?"sweat":"calm");
+}
+function starsOf(v){const n=Math.max(1,Math.min(5,Math.round(v/20)));return "★".repeat(n)+"☆".repeat(5-n)}
+function fortuneHtml(k){
+  const f=(ENDINGS[k]&&ENDINGS[k].fortune)||FORT_DEFAULT[k];
+  const hp=s[0],rep=s[1],mo=s[2],avg=Math.round((hp+rep+mo)/3);
+  const A=STR.areas,areas=[[A[0],hp],[A[1],rep],[A[2],mo]];
+  const low=areas.slice().sort((a,b)=>a[1]-b[1])[0][0];
+  const today=new Date().toLocaleDateString("en-US",{month:"long",day:"numeric",weekday:"short"});
+  return `<h3>${STR.fortuneTitle}</h3><div class="date">${today} · ${STR.fortuneSub}</div>
+  <div class="row"><b>${STR.overall}</b><span class="st">${starsOf(avg)}</span></div>
+  ${areas.map(a=>`<div class="row"><span>${a[0]}</span><span class="st">${starsOf(a[1])}</span></div>`).join("")}
+  <p>${esc(f.t)}</p>
+  <p><b>${STR.tipLabel}</b> · ${esc(f.tip)}<br><b>${STR.weakLabel}</b> · ${low} — ${STR.tips[low]}</p>
+  <div class="lucky"><span>${STR.lucky}: ${esc(f.item)}</span><span>${STR.luckyColor}: ${esc(f.color)}</span><span>${STR.luckyNum}: ${esc(f.num)}</span></div>
+  <div class="note">${STR.funNote}</div>`;
+}
+function store(){try{return JSON.parse(localStorage.getItem("oe_book_en")||"[]")}catch(e){return[]}}
+function save(k){try{const b=store();if(!b.includes(k)){b.push(k);localStorage.setItem("oe_book_en",JSON.stringify(b))}}catch(e){}}
+function renderBook(){
+  const got=new Set(store());
+  const h=KEYS.map(k=>`<div class="${got.has(k)?"on":""}">${got.has(k)?ENDINGS[k].i+"<br>"+esc(ENDINGS[k].t):"?<br>"+STR.locked}</div>`).join("");
+  $("book").innerHTML=h;$("book2").innerHTML=h;$("count").textContent=got.size;$("count2").textContent=got.size;
+}
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function clamp(v){return Math.max(0,Math.min(100,v))}
+function stage(n){return n<4?STR.stages[0]:n<8?STR.stages[1]:STR.stages[2]}
+function renderStats(){[["hp",0],["rep",1],["money",2]].forEach(([k,i])=>{const v=s[i];$("v"+k).textContent=v;$("b"+k).style.width=v+"%"})}
+function fxHtml(f){return f.map((v,i)=>v?`<span class="${v>0?"up":"down"}">${STR.fx[i]} ${v>0?"+":""}${v}</span>`:"").join("")}
+function show(id){["intro","game","ending"].forEach(x=>$(x).classList.toggle("hide",x!==id))}
+function calcType(k){
+  const all=[];CARDS.forEach(c=>c.c.forEach(o=>all.push(o)));
+  const N=all.length||1;
+  const thr=all.reduce((x,o)=>x+o[1].reduce((a,v)=>a+Math.abs(v),0),0)/N;
+  const bm=all.reduce((x,o)=>x+o[1][2],0)/N,bn=all.reduce((x,o)=>x+o[1][0]+o[1][1]+o[1][2],0)/N,bh=all.reduce((x,o)=>x+o[1][0]-o[1][1],0)/N;
+  const n=picks.length||1;
+  const hp=picks.reduce((a,f)=>a+f[0],0),rep=picks.reduce((a,f)=>a+f[1],0),mo=picks.reduce((a,f)=>a+f[2],0);
+  const mag=picks.reduce((a,f)=>a+f.reduce((x,v)=>x+Math.abs(v),0),0)/n;
+  const net=hp+rep+mo;
+  const sp=c=>({code:c,special:true,t:SPECIAL[c]});
+  if(k==="burnout")return sp("BURN");
+  if(k==="fired")return sp("FIRE");
+  if(k==="broke")return sp("BKRT");
+  if(k==="promo"&&Math.min(...s)>=50)return sp("PERF");
+  if(picks.length>=8&&picks.every(f=>f[0]+f[1]+f[2]>=0))return sp("SAFE");
+  if(pickIdx.length>=8&&pickIdx.every(i=>i===pickIdx[0]))return sp("ONLY");
+  const ex=c=>({code:c,special:false,extra:true,t:TYPES[c]});
+  if(s[0]>=85)return ex("TANK");if(s[1]>=85)return ex("STAR");if(s[2]>=85)return ex("RICH");
+  const L=[hp-rep>=bh*n?0:1,mo>=bm*n?0:1,mag>=thr?0:1,net>=bn*n?0:1];
+  const code=L.map((v,i)=>AX[i][v*2]).join("");
+  return{code,L,t:TYPES[code]};
+}
+function typeHtml(k){
+  if(!picks.length)return"";
+  const r=calcType(k);
+  const ax=r.L?`<div class="ax">${r.L.map((v,i)=>`<span>${AX[i][v*2]} ${AX[i][v*2+1]}</span>`).join("")}</div>`:`<div class="ax"><span>${r.special?STR.specialType:STR.bonusType}</span></div>`;
+  return `<small style="margin:0 0 4px">${STR.myType}</small><div class="code">${r.code}</div><div class="nm">${r.t[0]}</div><p class="ds">${r.t[1]}</p>${ax}<small>${STR.typeNote}${Object.keys(TYPES).length+Object.keys(SPECIAL).length}${STR.typeNote2}</small>`;
+}
+function begin(){s=[60,50,50];picks=[];pickIdx=[];deck=shuffle(CARDS).slice(0,TURNS);turn=0;locked=false;show("game");renderStats();scene()}
+function scene(){
+  const c=deck[turn];
+  $("scene").innerHTML=`<span class="tag">${stage(turn)} · ${turn+1} / ${TURNS}</span>${drawArt(c.t)}<p class="title">${esc(c.t)}</p><p class="text">${esc(c.x)}</p>`+
+  c.c.map((o,i)=>`<button class="choice" data-i="${i}">${esc(o[0])}</button>`).join("");
+  document.querySelectorAll(".choice").forEach(b=>b.onclick=()=>pick(+b.dataset.i));
+  locked=false;
+}
+function pick(i){
+  if(locked)return;locked=true;
+  const o=deck[turn].c[i];picks.push(o[1]);pickIdx.push(i);
+  s=s.map((v,k)=>clamp(v+o[1][k]));renderStats();
+  const last=turn===TURNS-1;
+  $("scene").innerHTML=`<span class="tag">${stage(turn)} · ${turn+1} / ${TURNS}</span>${drawArt(deck[turn].t,reactMood(o[1]))}<p class="title">${esc(o[0])}</p><p class="text">${esc(o[2])}</p><div class="fx">${fxHtml(o[1])}</div><button class="primary" id="next">${last?STR.result:STR.next}</button>`;
+  $("next").onclick=()=>{const k=check(last);if(k)finish(k);else{turn++;scene()}};
+}
+function check(last){
+  if(s[0]<=0)return"burnout";if(s[1]<=0)return"fired";if(s[2]<=0)return"broke";
+  if(last)return s[1]>=70?"promo":"calm";return null;
+}
+function finish(k){
+  save(k);renderBook();const e=ENDINGS[k];
+  $("eart").innerHTML=endArt(k);$("ptype").innerHTML=typeHtml(k);$("fortune").innerHTML=fortuneHtml(k);
+  $("eicon").textContent=e.i;$("etitle").textContent=e.t;$("etext").textContent=e.x;
+  $("efinal").innerHTML=`<span>${STR.fx[0]} ${s[0]}</span><span>${STR.fx[1]} ${s[1]}</span><span>${STR.fx[2]} ${s[2]}</span>`;
+  lastK=k;show("ending");
+}
+/* ============ share ============ */
+function rr(c,x,y,w,hh,r){c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+hh,r);c.arcTo(x+w,y+hh,x,y+hh,r);c.arcTo(x,y+hh,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath()}
+function wrap(c,t,x,y,mw,lh){let line="";for(const w of String(t).split(" ")){const tt=line?line+" "+w:w;if(c.measureText(tt).width>mw&&line){c.fillText(line,x,y);y+=lh;line=w}else line=tt}c.fillText(line,x,y);return y+lh}
+function loadImg(src){return new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src=src})}
+async function resultCanvas(){
+  const k=lastK,e=ENDINGS[k],ea=ENDART[k],ty=calcType(k);
+  const avg=Math.round((s[0]+s[1]+s[2])/3);
+  const W=720,H=1100,c=document.createElement("canvas");c.width=W;c.height=H;const g=c.getContext("2d");
+  const F='"Segoe UI","Malgun Gothic",Arial,sans-serif';
+  g.fillStyle="#f4f1ec";g.fillRect(0,0,W,H);
+  g.fillStyle="#fff";rr(g,30,30,W-60,H-60,24);g.fill();g.lineWidth=3;g.strokeStyle="#2b2b2b";g.stroke();
+  g.textAlign="center";g.fillStyle="#6b6b6b";g.font=`700 24px ${F}`;g.fillText(STR.canvasTitle,W/2,86);
+  const pic=await loadImg(imgSrc(ea[0])).then(i=>i||loadImg(IMG[ea[0]]));
+  if(pic){g.save();rr(g,W/2-130,110,260,265,18);g.clip();g.drawImage(pic,W/2-130,110,260,265);g.restore();g.lineWidth=3;rr(g,W/2-130,110,260,265,18);g.stroke()}
+  g.fillStyle="#2b2b2b";g.font=`800 40px ${F}`;g.fillText(`${e.i} ${e.t}`,W/2,432);
+  g.font=`400 22px ${F}`;g.fillStyle="#444";
+  let y=wrap(g,e.x,W/2,478,W-150,32);
+  g.font=`700 24px ${F}`;g.fillStyle="#2b2b2b";g.fillText(`${STR.fx[0]} ${s[0]}   ${STR.fx[1]} ${s[1]}   ${STR.fx[2]} ${s[2]}`,W/2,y+16);
+  y+=50;
+  g.fillStyle="#fff6e8";rr(g,70,y,W-140,200,16);g.fill();g.lineWidth=2;g.stroke();
+  g.fillStyle="#888";g.font=`400 18px ${F}`;g.fillText(STR.canvasType,W/2,y+34);
+  g.fillStyle="#2b2b2b";g.font=`800 52px ${F}`;g.fillText(ty.code.split("").join(" "),W/2,y+92);
+  g.font=`700 26px ${F}`;g.fillText(ty.t[0],W/2,y+130);
+  g.font=`400 17px ${F}`;g.fillStyle="#555";wrap(g,ty.t[1],W/2,y+158,W-190,24);
+  y+=230;
+  g.fillStyle="#fff6e8";rr(g,70,y,W-140,150,16);g.fill();g.strokeStyle="#2b2b2b";g.stroke();
+  g.fillStyle="#2b2b2b";g.font=`700 24px ${F}`;g.fillText(STR.fortuneTitle,W/2,y+38);
+  g.font=`400 26px ${F}`;g.fillStyle="#c9902b";g.fillText(`${STR.overall} ${starsOf(avg)}`,W/2,y+82);
+  g.font=`400 18px ${F}`;g.fillStyle="#555";
+  g.fillText(`${STR.areas[0]} ${starsOf(s[0])}  ${STR.areas[1]} ${starsOf(s[1])}  ${STR.areas[2]} ${starsOf(s[2])}`,W/2,y+120);
+  g.fillStyle="#999";g.font=`400 17px ${F}`;g.fillText(STR.canvasFoot,W/2,H-62);
+  return c;
+}
+async function shareResult(){
+  const btn=$("shareimg");const old=btn.textContent;btn.textContent=STR.imgMaking;
+  try{
+    const c=await resultCanvas();
+    const blob=await new Promise(r=>c.toBlob(r,"image/png"));
+    const file=new File([blob],STR.fileName,{type:"image/png"});
+    if(navigator.canShare&&navigator.canShare({files:[file]})){
+      await navigator.share({files:[file],title:STR.title,text:STR.shareText});
+    }else{
+      let dl=null;try{dl=await claude.use("downloads")}catch(e){}
+      if(dl){try{await dl.save({filename:STR.fileName,data:blob})}catch(e){btn.textContent=STR.imgCancel;setTimeout(()=>btn.textContent=old,2000);return}}
+      else{btn.textContent=STR.imgNoSave;setTimeout(()=>btn.textContent=old,3500);return}
+      btn.textContent=STR.imgSaved;setTimeout(()=>btn.textContent=old,2000);return;
+    }
+  }catch(err){}
+  btn.textContent=old;
+}
+async function shareGame(btn){
+  const old=btn.textContent;
+  try{if(navigator.share){await navigator.share({title:STR.title,text:STR.shareGameText,url:URL_GAME});return}}catch(err){if(err&&err.name==="AbortError")return}
+  try{await navigator.clipboard.writeText(URL_GAME);btn.textContent=STR.linkCopied}catch(err){btn.textContent=URL_GAME}
+  setTimeout(()=>{btn.textContent=old},2500);
+}
+/* ============ init ============ */
+document.title=STR.title+" · deskfine";
+$("h1").textContent=STR.title;$("sub").textContent=STR.sub;$("introtext").textContent=STR.intro;
+$("start").textContent=STR.start;$("sharegame0").textContent=STR.share;$("sharegame").textContent=STR.share;
+$("shareimg").textContent=STR.shareImg;$("again").textContent=STR.again;
+$("collected").textContent=STR.collected;$("collected2").textContent=STR.collected;
+$("nhp").textContent=STR.nameHp;$("nrep").textContent=STR.nameRep;$("nmoney").textContent=STR.nameMoney;
+$("shareimg").onclick=shareResult;
+$("sharegame").onclick=e=>shareGame(e.currentTarget);
+$("sharegame0").onclick=e=>shareGame(e.currentTarget);
+$("start").onclick=begin;$("again").onclick=begin;
+renderBook();
+$("cast").innerHTML=Object.keys(WHO).map(k=>`<div><img src="${imgSrc(k)}" onerror="this.onerror=null;this.src=IMG['${k}']" alt="">${esc(WHO[k][0])}</div>`).join("");
+$("start").disabled=true;
+fetch("data.json",{cache:"no-store"}).then(r=>r.ok?r.json():Promise.reject()).then(d=>{
+  if(!d||!Array.isArray(d.cards)||d.cards.length<12)return Promise.reject();
+  CARDS=d.cards;SCN={};d.cards.forEach(c=>{SCN[c.t]=[c.who,c.line]});
+  KEYS.forEach(k=>{const e=d.endings&&d.endings[k];if(e){ENDINGS[k]={i:e.i,t:e.t,x:e.x,fortune:e.fortune};ENDART[k]=[e.who,e.line,e.mark||""]}});
+  if(d.date)$("today").textContent=STR.todayCases+d.date;
+  renderBook();$("start").disabled=false;
+}).catch(()=>{$("today").textContent=STR.loadFail});
+</script>
+</body>
+</html>

@@ -1,0 +1,34 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>deskfine</title><link rel="icon" href="../favicon.png"><link rel="stylesheet" href="../site.css">
+<link rel="alternate" hreflang="ko" href="https://www.deskfine.com/index.html"><link rel="alternate" hreflang="en" href="https://www.deskfine.com/en/index.html"><link rel="alternate" hreflang="x-default" href="https://www.deskfine.com/index.html"><!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-6Q23JJHGC8"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-6Q23JJHGC8');
+</script>
+</head><body><div class="wrap">
+<header class="top"><a class="logo" href="index.html"><img src="../logo.png" alt="deskfine" height="44"></a><nav class="menu"><a href="index.html" class=on>Home</a><a href="game.html">Office Survival</a><a href="stories.html">Stories</a><a href="../index.html" hreflang="ko">한국어</a></nav></header>
+<div class="hero"><div><h1>Mondays may be ordinary,<br>but my desk is <em>anything but</em></h1><p>Play a round of Office Survival, read a few stories to get you through the day, and hang out in a playground for people who refuse to be ordinary at work.</p><div class="cta"><a class="btn" href="game.html">Clock in</a><a class="btn alt" href="stories.html">Read stories</a></div></div><div class="art"><span>🖥️☕<br>🧴🎧</span></div><div class="pow">NO NORMAL!</div></div>
+<div class="strip"><div><b>12 turns</b><span>events per run</span></div><div><b>25 types</b><span>office personalities</span></div><div><b>Daily</b><span>fresh event cards</span></div></div>
+<div class="sec"><h2>What you can play with now</h2></div>
+<div class="cards">
+<div class="card"><span class="tag">GAME</span><h3>Office Survival</h3><p>Twelve events reveal your office type and today's fortune. Share your result as an image.</p><a class="btn" href="game.html">Clock in</a></div>
+<div class="card"><span class="tag">STORY</span><h3>Life at the Desk</h3><p>A line from the commute home, lunch gossip, how payday feels. Quick reads, and you can leave your own.</p><a class="btn alt" href="stories.html">Read stories</a></div>
+</div>
+<div class="quote"><span id="ol">"I'm fine" usually means they are not.</span><small>One-liner of the day</small></div>
+<div class="sec"><h2>Recent stories</h2><a href="stories.html">See all →</a></div>
+<div class="stories"><div class="story"><h3>Monday, 8:52 a.m.</h3><div class="meta">Office diary · sample</div><p>Four hundred meters from the subway exit to the office. I realize this is the quietest stretch of my whole day.</p></div><div class="story"><h3>The Politics of Choosing Lunch</h3><div class="meta">Office diary · sample</div><p>"Anything is fine" is actually the hardest order to fill. We walked to the same place as yesterday.</p></div></div>
+<div class="sec"><h2>Coming soon</h2></div>
+<div class="cards"><div class="card soon"><span class="tag">COMING SOON</span><h3>New characters</h3><p>A new coworker will join the event cards every two weeks.</p></div></div>
+<footer><span>© deskfine · Work in progress</span><span>Made by one person, one desk at a time.</span></footer>
+</div><script>
+(async function(){try{
+if(!window.claude||!claude.use)return;
+var db=await claude.use("db");if(!db)return;
+var snap=await db.collection("oneliners_en").orderBy("date","desc").limit(1).get();
+if(snap.empty)return;var d=snap.docs[0].data();
+if(d&&typeof d.text==="string"&&d.text){document.getElementById("ol").textContent=d.text;}
+}catch(e){}})();
+</script></body></html>
