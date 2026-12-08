@@ -983,7 +983,7 @@
   },
   {
    "t": "2 A.M. Desk Lamp",
-   "x": "At 2 a.m., only Yagun's desk light is still on.",
+   "x": "At 2 a.m., only Yagun Park's desk light is still on.",
    "who": "overtime",
    "line": "I'm heading out... or, want to do it together?",
    "c": [
@@ -1018,7 +1018,7 @@
   },
   {
    "t": "One Can of Energy Drink",
-   "x": "Yagun hands you a can and asks about this week's schedule.",
+   "x": "Yagun Park hands you a can and asks about this week's schedule.",
    "who": "overtime",
    "line": "Three more hours in a can. Another weekend gone?",
    "c": [
