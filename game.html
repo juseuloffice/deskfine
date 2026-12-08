@@ -68,7 +68,7 @@ button{font-family:inherit;font-size:15px;cursor:pointer}
 .ptype .ax{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;font-size:12px;color:#555}
 .ptype .ax span{border:1px solid #bbb;border-radius:12px;padding:2px 8px}
 .ptype small{display:block;margin-top:6px;color:#888;font-size:11px}
-.gnav{display:flex;gap:14px;max-width:620px;margin:0 auto;padding:10px 16px 0;font-size:13px}.gnav a{color:#6b6b6b;text-decoration:none}
+.gnav{display:flex;gap:14px;max-width:620px;margin:0 auto;padding:10px 16px 0;font-size:13px}.gnav a{color:#6b6b6b;text-decoration:none}.gnav .lang{display:inline-flex;border:2px solid #1d1d1f;border-radius:99px;overflow:hidden;font-weight:800;font-size:12px;line-height:1}.gnav .lang a{padding:4px 9px;color:#1d1d1f}.gnav .lang a.on{background:#1d1d1f;color:#fff}
 
 /* pop-art override */
 :root{--bg:#fffaf0}
@@ -94,7 +94,7 @@ body{background-color:#fffaf0;background-image:radial-gradient(rgba(255,95,162,.
 </script>
 </head>
 <body>
-<nav class="gnav"><a href="index.html" style="margin-right:auto"><img src="logo.png" alt="deskfine" height="26" style="display:block"></a><a href="index.html">홈</a><a href="shop.html">데스크 상점</a><a href="stories.html">살아가는 이야기</a><a href="en/game.html" hreflang="en" style="border:2px solid #1d1d1f;border-radius:99px;padding:0 10px;font-weight:800;color:#1d1d1f">English</a></nav>
+<nav class="gnav"><a href="index.html" style="margin-right:auto"><img src="logo.png" alt="deskfine" height="26" style="display:block"></a><a href="index.html">홈</a><a href="shop.html">데스크 상점</a><a href="stories.html">살아가는 이야기</a><div class="lang" role="group" aria-label="Language"><a class="on" aria-current="true">KO</a><a href="en/game.html" hreflang="en" title="English">EN</a></div></nav>
 <div class="wrap">
   <h1>직장인 생존기</h1>
   <p class="sub">12번의 선택으로 회사에서 살아남으세요.</p>

@@ -68,3 +68,11 @@ footer{margin-top:44px;padding:14px 18px;background:#fff;border:3px solid var(--
 }
 .item .buy{display:inline-block;margin-left:6px;font-size:11px;font-weight:900;background:var(--pk);color:#fff;border:2px solid var(--line);border-radius:6px;padding:0 8px;text-decoration:none}
 .item .buy:hover{filter:brightness(1.05)}
+
+header.top nav.menu{margin-left:auto}
+.lang{display:inline-flex;border:3px solid var(--line);border-radius:99px;overflow:hidden;background:#fff;box-shadow:3px 3px 0 var(--line);font-size:13px;font-weight:900;flex:none}
+.lang a{padding:5px 12px;text-decoration:none;color:var(--ink)}
+.lang a+a{border-left:3px solid var(--line)}
+.lang a.on{background:var(--ink);color:#fff}
+.lang a[href]:hover{background:var(--y)}
+@media(max-width:640px){header.top .logo{order:1}header.top .lang{order:2;margin-left:auto}header.top nav.menu{order:3;width:100%;margin-left:0}}
