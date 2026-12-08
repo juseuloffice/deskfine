@@ -77,7 +77,7 @@
 <label for="wb">Your story (5–500 characters)</label><textarea id="wb" maxlength="500" required placeholder="A line from the commute home, lunch gossip, how payday feels... anything goes."></textarea>
 <input class="hp" id="wh" tabindex="-1" aria-hidden="true" autocomplete="off">
 <div class="foot"><span class="rule">Please don't post real names, workplaces, contact details, insults or ads. Entries with enough reports get hidden.</span><button class="go" id="wgo" type="submit">Post</button></div><div class="msg" id="wm" role="status"></div></form></section>
-<footer><span>© deskfine · Work in progress</span><span class="fl"><a href="privacy.html">Privacy Policy</a><a href="mailto:deskfinehelp@gmail.com">Contact: deskfinehelp@gmail.com</a></span><span>Stories from visitors are not reviewed in advance. Please report anything inappropriate.</span></footer>
+<footer><span>© deskfine</span><span class="fl"><a href="privacy.html">Privacy Policy</a><a href="mailto:deskfinehelp@gmail.com">Contact: deskfinehelp@gmail.com</a></span><span>Stories from visitors are not reviewed in advance. Please report anything inappropriate.</span></footer>
 </div><script src="../config.js"></script><script>
 const PER=5;let ST=[],cur=1;
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -85,7 +85,7 @@ function render(){
   const total=Math.max(1,Math.ceil(ST.length/PER));cur=Math.max(1,Math.min(total,cur));
   const from=(cur-1)*PER,list=ST.slice(from,from+PER);
   document.getElementById("count").textContent=ST.length?`${ST.length} entries · page ${cur} / ${total}`:"";
-  document.getElementById("paper").innerHTML=list.length?list.map((s,i)=>`<div class="en1"><div class="top"><span>No.${String(from+i+1).padStart(2,"0")}${s.day?" · "+esc(s.day):""}</span>${s.sample?"<b>Sample</b>":s.id?"<b>Visitor</b>":""}</div>${s.title?`<h3>${esc(s.title)}</h3>`:""}<p>${esc(s.body)}</p><div class="sig">- ${s.id?esc(s.nick):"deskfine office diary"}</div>${s.id?`<div class="act" data-id="${esc(s.id)}"><button data-a="del">Delete</button><button data-a="rep">Report</button></div>`:""}<div class="gap"></div></div>`).join(""):'<div class="empty">No entries yet.</div>';
+  document.getElementById("paper").innerHTML=list.length?list.map((s,i)=>`<div class="en1"><div class="top"><span>No.${String(from+i+1).padStart(2,"0")}${s.day?" · "+esc(s.day):""}</span>${s.tag?"<b>"+esc(s.tag)+"</b>":s.id?"<b>Visitor</b>":""}</div>${s.title?`<h3>${esc(s.title)}</h3>`:""}<p>${esc(s.body)}</p><div class="sig">- ${s.id?esc(s.nick):esc(s.sig||"deskfine office diary")}</div>${s.id?`<div class="act" data-id="${esc(s.id)}"><button data-a="del">Delete</button><button data-a="rep">Report</button></div>`:""}<div class="gap"></div></div>`).join(""):'<div class="empty">No entries yet.</div>';
   const nums=[];const add=n=>{if(nums[nums.length-1]!==n)nums.push(n)};
   for(let p=1;p<=total;p++){if(p===1||p===total||Math.abs(p-cur)<=1)add(p);else add("…")}
   const pg=document.getElementById("pager");
