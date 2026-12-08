@@ -76,3 +76,9 @@ header.top nav.menu{margin-left:auto}
 .lang a.on{background:var(--ink);color:#fff}
 .lang a[href]:hover{background:var(--y)}
 @media(max-width:640px){header.top .logo{order:1}header.top .lang{order:2;margin-left:auto}header.top nav.menu{order:3;width:100%;margin-left:0}}
+
+footer .fl{display:flex;gap:14px;flex-wrap:wrap}footer .fl a{color:var(--ink);font-weight:800;text-decoration:underline}
+.doc{background:#fff;border:3px solid var(--line);border-radius:18px;box-shadow:6px 6px 0 var(--line);padding:8px 28px 22px;margin-top:20px;line-height:1.75;font-size:15px;font-weight:500}
+.doc h2{font-size:18px;margin:26px 0 6px;font-weight:900}.doc p,.doc ul{margin:6px 0}.doc ul{padding-left:20px}.doc a{color:var(--navy);font-weight:800}
+.doc table{width:100%;border-collapse:collapse;margin:10px 0;font-size:14px}.doc th,.doc td{border:2px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}.doc th{background:var(--y);font-weight:900}
+@media(max-width:640px){.doc{padding:4px 16px 18px}.doc table,.doc tbody,.doc tr,.doc td,.doc th{font-size:13px}}

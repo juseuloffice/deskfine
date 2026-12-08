@@ -68,7 +68,7 @@ button{font-family:inherit;font-size:15px;cursor:pointer}
 .ptype .ax{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;font-size:12px;color:#555}
 .ptype .ax span{border:1px solid #bbb;border-radius:12px;padding:2px 8px}
 .ptype small{display:block;margin-top:6px;color:#888;font-size:11px}
-.gnav{display:flex;gap:14px;max-width:620px;margin:0 auto;padding:10px 16px 0;font-size:13px}.gnav a{color:#6b6b6b;text-decoration:none}.gnav .lang{display:inline-flex;border:2px solid #1d1d1f;border-radius:99px;overflow:hidden;font-weight:800;font-size:12px;line-height:1}.gnav .lang a{padding:4px 9px;color:#1d1d1f}.gnav .lang a.on{background:#1d1d1f;color:#fff}
+.gnav{display:flex;gap:14px;max-width:620px;margin:0 auto;padding:10px 16px 0;font-size:13px}.gnav a{color:#6b6b6b;text-decoration:none}.gfoot{max-width:620px;margin:28px auto 24px;padding:0 16px;text-align:center;font-size:12px;color:#6b6b6b}.gfoot a{color:#6b6b6b;text-decoration:underline}.gnav .lang{display:inline-flex;border:2px solid #1d1d1f;border-radius:99px;overflow:hidden;font-weight:800;font-size:12px;line-height:1}.gnav .lang a{padding:4px 9px;color:#1d1d1f}.gnav .lang a.on{background:#1d1d1f;color:#fff}
 
 /* pop-art override */
 :root{--bg:#fffaf0}
@@ -503,5 +503,6 @@ fetch("data.json",{cache:"no-store"}).then(r=>r.ok?r.json():Promise.reject()).th
   renderBook();
 }).catch(()=>{});
 </script>
+<div class="gfoot"><a href="privacy.html">개인정보 처리방침</a> · <a href="mailto:deskfinehelp@gmail.com">제휴·문의 deskfinehelp@gmail.com</a></div>
 </body>
 </html>
