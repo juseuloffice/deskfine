@@ -1,1 +1,1203 @@
-{"date":"2026-12-10","cards":[{"t":"Thursday Fake-Friday","x":"It's Thursday, but the whole floor is already acting like it's Friday. Half the team is 'working from a coffee shop.'","who":"freespirit","line":"Thursday is just Friday's lobby.","c":[["Join the coffee shop crowd",[6,-5,-4],"Great oat latte. Your manager noticed the green dot was gray."],["Stay at your desk and grind",[-5,6,3],"You finish early and feel like the only adult in the building."],["Take a long walk call",[4,1,-3],"Fresh air, two decent ideas, one suspicious step count."]]},{"t":"The Holiday Party RSVP","x":"HR needs your RSVP for the holiday party by noon. There is a form, a follow-up form, and a dietary-restrictions form.","who":"hr","line":"Please RSVP. Yes, even if it's a no.","c":[["RSVP yes and bring a plus-one",[4,5,-8],"The plus-one charms everyone. Your wallet is less charmed."],["Decline politely",[3,-6,5],"You save money and an evening, but people notice an empty chair."],["Say maybe",[-3,-2,2],"Maybe is not an option on the form. HR now has a spreadsheet column for you."]]},{"t":"Year-End Review Self-Eval","x":"Your self-evaluation is due today. Mr. Kim wants 'measurable impact, in your own words, in 200 words or less.'","who":"boss","line":"Just be honest. And brief. And impressive.","c":[["Write a glowing epic",[-6,8,0],"It reads like a movie trailer. Your manager is impressed and slightly scared."],["Write it humbly",[3,-5,2],"Honest, modest, and quietly ignored."],["Ask AI to polish it",[2,4,-3],"It sounds great. It also says you 'leveraged synergies' four times."]]},{"t":"The Missing PTO Balance","x":"Sue says you still have 11 days of PTO that vanish on December 31. She's very calm about it, which is worse.","who":"accounting","line":"Use it or lose it. Calendar math is real.","c":[["Book two weeks off",[10,-6,-8],"Beach, sun, a flood of emails, and a lighter wallet."],["Take a long weekend",[6,-1,-4],"A solid reset. Your inbox grew a small forest."],["Let it expire",[-8,6,5],"Productive and slightly bitter. The days are gone."]]},{"t":"Secret Santa Overspend","x":"Nina bought a $60 gift for Secret Santa. The limit was $20. Now everyone feels the pressure.","who":"new","line":"I might have gone a little overboard!","c":[["Match her energy",[3,5,-10],"Your gift is great. Your budget is not."],["Stick to the $20 limit",[1,-4,4],"Honest and affordable. Somebody will say 'oh, cute.'"],["Gift an inside joke",[4,2,-3],"Memorable and weird in a good way. One person doesn't get it."]]},{"t":"Calendar Invite Avalanche","x":"Derek just sent a 'quick sync' invite. It's your fourth meeting in a row, and it has no agenda.","who":"ace","line":"I only need 15 minutes. Maybe 45.","c":[["Accept and attend",[-5,5,0],"You show up, you help, and you lose your lunch."],["Decline with a note",[3,-3,2],"A polite no. Derek sends a follow-up invite anyway."],["Propose an async doc",[4,4,-5],"A bold move. It takes more effort than the meeting would have."]]},{"t":"Dashboard Is Red","x":"The deployment dashboard is bright red. Cody swears it was green five minutes ago and blames 'cosmic rays.'","who":"dev","line":"It worked on my machine, I swear.","c":[["Dive in and debug",[-8,8,0],"You find a stray comma. Hero status, exhausted."],["Call a rollback",[2,2,-5],"Safe, boring, and expensive in people-hours."],["Wait and hope",[1,-7,3],"It fixes itself. Nobody trusts you with the dashboard anymore."]]},{"t":"Brand Color Crisis","x":"Dana says the logo blue is 'off by 3%' and needs a full redo before the holiday campaign.","who":"design","line":"No one sees it, but I see it.","c":[["Redo the logo files",[-4,5,-4],"Pixel-perfect. Your hours disappear into hex codes."],["Defend the current blue",[2,-5,3],"Dana sighs dramatically. The campaign stays on schedule."],["Offer a compromise shade",[1,2,-2],"Everyone is a little happy and mostly confused."]]},{"t":"Year-End Client Gift","x":"Sal wants to send clients gift baskets, and he wants you to approve the budget line today.","who":"sales","line":"Relationships close deals. Cheese closes more.","c":[["Approve the full budget",[2,6,-12],"The clients love it. Finance sends you an emoji-free email."],["Approve a smaller version",[1,2,-4],"A modest basket. A modest thank-you note."],["Skip it",[-2,-6,8],"You save money. Sal tells everyone you're 'the Grinch.'"]]},{"t":"Social Calendar Chaos","x":"Tina wants five posts scheduled between now and New Year's, plus a 'festive' meme, and she's asking you for ideas.","who":"marketer","line":"It needs more sparkle. And fewer words.","c":[["Pitch a meme idea",[3,5,-3],"It gets decent engagement. The legal team has questions."],["Hand over last year's calendar",[-2,-3,4],"Zero effort, zero sparkle, and Tina notices."],["Write all five posts",[-7,6,0],"You become the brand voice. Whether you wanted to or not."]]},{"t":"Budget Meeting Ambush","x":"The finance team's 'quick alignment' turns into a full budget review. Your department's line item has a question mark next to it.","who":"accounting","line":"Walk me through this expense, please.","c":[["Defend it with data",[-4,7,2],"Numbers win the room. Your pulse does not."],["Admit it's a rough estimate",[2,-5,-2],"Honest. The question mark gets bigger."],["Blame inflation",[1,-2,3],"A classic. Not entirely wrong, not entirely right."]]},{"t":"Overtime Hero Returns","x":"Yagun has been in the office since 7 a.m. and just announced a plan to 'knock out the backlog tonight.' He wants company.","who":"overtime","line":"I'll order pizza. Stay a little longer.","c":[["Stay and help",[-9,7,2],"The backlog shrinks. So does your will to live."],["Leave at 5:30",[6,-4,-1],"You get dinner at home. Yagun gets a martyr's glow."],["Send support remotely",[-2,3,0],"You help from the couch. It feels sneaky and smart."]]},{"t":"The Office Thermostat War","x":"Harry says the office is '68 degrees, just like the manual says.' Half the room is wearing coats. The other half is in short sleeves.","who":"realist","line":"It's a policy. Nobody is freezing.","c":[["Turn it up two degrees",[3,-4,-2],"Half the room cheers. The other half sweats quietly."],["Bring a space heater",[4,-3,-6],"Your toes thaw. Facilities sends an email about fire codes."],["Layer up and say nothing",[-3,3,2],"A silent hero. Slightly congested."]]},{"t":"Lunch Break Guilt","x":"Fay invites you to a real, sit-down lunch away from your desk. You have 14 unread messages and 3 'urgent' ones.","who":"freespirit","line":"Come on, the soup is incredible.","c":[["Go to lunch",[6,-4,-4],"The soup is incredible. The messages multiply."],["Eat at your desk",[-4,4,2],"A sad salad. A clean inbox."],["Do a walking lunch",[3,1,-2],"Half rest, half email, fully chaotic."]]},{"t":"Reply-All Regret","x":"Nina accidentally replied-all to the whole company with 'sounds great!!' on a layoff-rumor thread. Chaos ensues.","who":"new","line":"I think I just made it worse!","c":[["Send a calm clarification",[-2,5,0],"The panic drops. Nina bakes you a muffin."],["Delete and pretend",[2,-5,2],"You can't unsend. People remember."],["Make it a joke",[3,2,-3],"Some laugh, some don't. All of them quote it for weeks."]]},{"t":"Performance Calibration Rumor","x":"Rumor says calibration meetings start tomorrow, and Mr. Kim keeps closing his office door. Everyone is acting suspiciously nice.","who":"boss","line":"I'm not allowed to say anything. But, you know.","c":[["Ask him directly",[-3,4,0],"He says 'no comment' with a very loud face."],["Quietly update your achievements",[-4,6,0],"Prepared and tired. A good trade."],["Ignore the rumors",[4,-5,2],"Peace of mind, no paper trail."]]},{"t":"New Laptop Upgrade","x":"IT is finally replacing your laptop. It comes with a new OS, new shortcuts, and zero of your saved settings.","who":"dev","line":"You'll love it. Probably.","c":[["Migrate everything yourself",[-5,3,0],"A full day of setup. It looks beautiful."],["Ask IT to do it",[2,-2,-3],"Ticket queued. Seventeen days of waiting."],["Use the old one a bit longer",[2,-4,3],"A familiar friend, a frayed charger."]]},{"t":"Presentation Pixel Panic","x":"The all-hands deck is due in two hours and Dana found a misaligned logo on slide 41.","who":"design","line":"I can't present this. It's crooked.","c":[["Fix it yourself",[-5,6,0],"Clean slide, sore wrists."],["Let it go",[2,-6,2],"The logo is crooked. The CEO notices. Of course."],["Ask someone to help",[1,3,-2],"A joint effort, a small favor owed."]]},{"t":"Deal at the Finish Line","x":"Sal has a client who will sign this year only if you waive one small clause. Legal is out until January.","who":"sales","line":"It's basically a formality!","c":[["Waive the clause",[-2,6,-6],"The deal closes. Legal has a lot to say in January."],["Push back politely",[2,-4,3],"The client stalls. Sal glares."],["Offer a delayed start",[-1,3,-2],"A creative compromise that nobody fully loves."]]},{"t":"Newsletter Deadline","x":"The December newsletter needs one more story, and Tina's draft is still 'in her head.' Send is at 3 p.m.","who":"marketer","line":"I'll just need a little inspiration!","c":[["Write it for her",[-6,5,0],"Done on time. Tina sends a heart emoji."],["Reuse an old article",[2,-4,3],"Nobody notices. Except readers who remember."],["Delay the send",[3,-2,-2],"A day of grace and a tiny reputation dent."]]},{"t":"Surprise Fire Drill","x":"The fire alarm rings at 2:45 p.m. Harry insists on a full headcount. It's 28 degrees outside.","who":"realist","line":"Everyone line up. No exceptions.","c":[["Stand in the cold",[-5,4,0],"You are present and shivering. Harry nods approvingly."],["Sneak into a café",[3,-6,-3],"Coffee in hand, name on the 'missing' list."],["Chat with neighbors",[1,3,-1],"A free networking event in puffer jackets."]]},{"t":"Quiet Hours Request","x":"Yagun asks you to join a 6 p.m. call 'to finalize a few things.' It's your kid's recital night. Or gym night. Or nap night.","who":"overtime","line":"It'll only take 20 minutes. Probably.","c":[["Join the call",[-7,6,0],"Twenty minutes becomes ninety. The deck is flawless."],["Decline for personal reasons",[6,-5,0],"You keep your evening. Yagun sighs audibly through the chat."],["Offer a 9 a.m. alternative",[2,2,-2],"A reasonable plan. He'll probably call you anyway."]]},{"t":"The Quiet Resignation","x":"Derek just announced he's leaving for a competitor. He's already giving advice on how you 'should negotiate.'","who":"ace","line":"Between us, they pay way better.","c":[["Ask for details",[-2,-2,5],"Interesting numbers. Sketchy vibes."],["Stay loyal",[2,4,-3],"You feel noble. Your salary does not."],["Refer a friend",[1,3,2],"A referral bonus and a small ethical headache."]]},{"t":"Mystery Stand-Up Update","x":"Cody's standup update is 'fixed something, broke something else, no blockers.' Everyone nods like that's normal.","who":"dev","line":"It's all under control. Mostly.","c":[["Ask for details",[-3,5,0],"You find out what broke. It's your thing."],["Offer to pair",[-4,6,0],"Great teamwork. Worse lunch."],["Nod and move on",[3,-5,2],"You'll hear about it on Monday."]]},{"t":"The Feedback Sandwich","x":"Harper sets up a 'friendly chat' about last quarter's feedback. It includes the phrase 'areas for growth' three times.","who":"hr","line":"We're here to support you, always.","c":[["Take notes and thank her",[-2,5,0],"Calm, professional, quietly ruminating."],["Push back on one point",[-3,3,-2],"You make a fair case. The room cools."],["Joke your way through",[3,-5,0],"A little laugh, a little concern."]]},{"t":"Elevator Pitch to the CEO","x":"You step into an elevator with the CEO. Derek is also in there, rehearsing his 30-second pitch out loud.","who":"ace","line":"Watch and learn, my friend.","c":[["Pitch your own idea",[-3,8,-2],"Concise, confident, and slightly sweaty."],["Let Derek talk",[2,-4,2],"Derek takes the credit. You take the stairs next time."],["Small talk about the weather",[2,2,-1],"Pleasant, forgettable, and it's cold."]]},{"t":"Holiday Card Signing","x":"A giant card for the CEO is making the rounds. Nina asks what to write. Everyone before you wrote paragraphs.","who":"new","line":"Should I mention my favorite Q3 win?","c":[["Write something heartfelt",[2,5,-1],"A warm note. People remember."],["Sign your name only",[1,-4,2],"Fast, simple, and a bit cold."],["Add a pun",[3,2,-2],"A joke that lands for half the readers."]]},{"t":"Final Sprint Pizza","x":"Fay organizes a surprise 'holiday vibes' afternoon: music, lights, and a no-shop-talk rule from 3 to 5.","who":"freespirit","line":"Rules are meant to be festive.","c":[["Join in fully",[7,-4,-3],"You laugh, you sing, you forget a deadline."],["Join for a half hour",[3,1,-1],"A good compromise. A better playlist."],["Stay on task",[-5,4,3],"You finish your work. You hear the party through the wall."]]},{"t":"Hidden Expense Spike","x":"Sue found a $1,200 charge on the department card labeled 'Misc.' She is looking directly at you.","who":"accounting","line":"Anything you want to tell me?","c":[["Explain honestly",[2,4,-3],"It was the team lunch. Sue exhales."],["Blame a vendor",[1,-6,3],"She's already calling the vendor."],["Offer to reimburse",[-1,3,-7],"Noble and painful."]]},{"t":"Year-End Planning Offsite","x":"Mr. Kim announces an offsite to plan next year, in a conference room, on a Saturday, with a whiteboard marker 'for each person.'","who":"boss","line":"Plan big. Dream bigger. Coffee provided.","c":[["Go and contribute",[-7,8,0],"Great ideas, no weekend."],["Request a weekday instead",[2,-3,0],"He sighs and agrees. Your name goes on the list."],["Send notes ahead of time",[1,3,-1],"Smart. Half the notes become Mr. Kim's ideas."]]},{"t":"Chat Thread Spiral","x":"A harmless thread about lunch turns into a 214-message debate about whether a hot dog is a sandwich. Tina tags you.","who":"marketer","line":"We need a tiebreaker. Please.","c":[["Pick a side boldly",[3,3,-1],"You win some friends and lose others."],["Stay neutral",[1,-3,0],"Safe, boring, and mildly disappointing."],["Mute the thread",[4,-2,0],"Peace, quiet, and FOMO."]]},{"t":"Midnight Hotfix","x":"At 11:47 p.m. Yagun pings you: 'Are you up?' A client reported an error. He needs one more set of eyes.","who":"overtime","line":"I know, I know. Sorry.","c":[["Hop online and fix it",[-9,8,2],"The error was a typo. You are a hero at 12:30 a.m."],["Reply in the morning",[6,-6,0],"Sleep wins. The typo waits."],["Delegate to the on-call dev",[2,2,-3],"A fair solution. Cody is not pleased."]]}],"endings":{"burnout":{"i":"🔥","t":"Crispy Edges","x":"Your battery hit zero somewhere between the holiday party and the fourth 'quick sync.' You are now a very tired houseplant.","who":"freespirit","line":"You need a vacation. Like, yesterday.","mark":"🪫","fortune":{"t":"A slow, restful stretch is coming. Let it happen.","tip":"Block one evening this week with no plans.","item":"Warm socks","color":"Soft gray","num":7}},"fired":{"i":"📦","t":"Boxed Up","x":"After a year of bold moves, the final one landed wrong. You carry a plant and a stapler to the elevator.","who":"hr","line":"I'm sorry. The decision was final.","mark":"📦","fortune":{"t":"Doors close, windows open. Brighter days are on the way.","tip":"Update your resume with a fresh cup of tea.","item":"Notebook","color":"Sky blue","num":21}},"broke":{"i":"🪙","t":"Pennies and Pretzels","x":"Your wallet is as empty as the break-room snack drawer. The holiday season hit your bank account hard.","who":"accounting","line":"Your balance and I need to talk.","mark":"💸","fortune":{"t":"Small savings add up. A lean month can still end in laughter.","tip":"Pack lunch twice this week and enjoy it.","item":"Reusable mug","color":"Forest green","num":34}},"promo":{"i":"🏆","t":"Year-End Legend","x":"You kept your cool, your reputation, and your holiday spirit. Mr. Kim wants to see you after the new year. Good news, probably.","who":"boss","line":"Come see me in January. Wear something nice.","mark":"🏅","fortune":{"t":"Great energy is on your side. Enjoy the applause.","tip":"Thank someone who helped you this year.","item":"Good pen","color":"Gold","num":12}},"calm":{"i":"☕","t":"Steady as She Goes","x":"You survived the year-end rush without a major disaster. Not glamorous, but there's a nice cup of coffee waiting.","who":"realist","line":"Solid work. See you next quarter.","mark":"☕","fortune":{"t":"Quiet progress is still progress. A gentle week awaits.","tip":"Take a ten-minute stroll after lunch.","item":"Coffee mug","color":"Warm beige","num":48}}},"characterRequests":[]}
+{
+ "date": "2026-12-11",
+ "cards": [
+  {
+   "t": "Friday Dress-Down Rules",
+   "x": "Mr. Kim emails a 400-word policy defining exactly what 'casual Friday' means.",
+   "who": "boss",
+   "line": "Jeans yes. Holes no. Judgment, always.",
+   "c": [
+    [
+     "Wear sweats anyway",
+     [
+      5,
+      -8,
+      0
+     ],
+     "You are comfortable and quietly reported."
+    ],
+    [
+     "Buy a blazer to go with jeans",
+     [
+      -2,
+      5,
+      -6
+     ],
+     "Mr. Kim nods. Your wallet does not."
+    ],
+    [
+     "Wear plain dark jeans",
+     [
+      2,
+      2,
+      -3
+     ],
+     "Compliant, comfy, slightly invisible."
+    ]
+   ]
+  },
+  {
+   "t": "Holiday Bonus Rumors",
+   "x": "Whispers say this year's bonus is a gift card and a branded mug.",
+   "who": "sales",
+   "line": "I can neither confirm nor deny a mug.",
+   "c": [
+    [
+     "Ask management directly",
+     [
+      -2,
+      -5,
+      4
+     ],
+     "You get a straight answer and a long look."
+    ],
+    [
+     "Stay quiet and wait",
+     [
+      3,
+      2,
+      -3
+     ],
+     "Peace of mind, zero information."
+    ],
+    [
+     "Start a side-gig spreadsheet",
+     [
+      -5,
+      0,
+      8
+     ],
+     "Ambitious. Also it is midnight."
+    ]
+   ]
+  },
+  {
+   "t": "Open Enrollment Deadline",
+   "x": "Benefits enrollment closes today at 5 p.m. and you have not opened the portal.",
+   "who": "hr",
+   "line": "Final call. I will find you.",
+   "c": [
+    [
+     "Spend lunch reading every plan",
+     [
+      -6,
+      4,
+      8
+     ],
+     "You pick well and eat a sad granola bar."
+    ],
+    [
+     "Auto-renew last year's picks",
+     [
+      4,
+      -2,
+      -4
+     ],
+     "Easy now, mildly regretted in March."
+    ],
+    [
+     "Ask coworkers to explain it",
+     [
+      1,
+      -4,
+      5
+     ],
+     "Three opinions, one decent decision."
+    ]
+   ]
+  },
+  {
+   "t": "Cookie Exchange Showdown",
+   "x": "The office cookie swap has rules, a judging panel, and one suspicious store-bought batch.",
+   "who": "marketer",
+   "line": "Content calendar for cookies is ready.",
+   "c": [
+    [
+     "Bake from scratch at midnight",
+     [
+      -6,
+      10,
+      -3
+     ],
+     "Gold medal, dark circles."
+    ],
+    [
+     "Buy bakery cookies, hide the box",
+     [
+      2,
+      -6,
+      -5
+     ],
+     "Someone finds the box. Someone always does."
+    ],
+    [
+     "Bring a veggie tray",
+     [
+      3,
+      -5,
+      -2
+     ],
+     "Healthy. Lonely. Untouched."
+    ]
+   ]
+  },
+  {
+   "t": "Roadmap With 47 Priorities",
+   "x": "The 2027 roadmap lists 47 top priorities, all marked 'urgent'.",
+   "who": "dev",
+   "line": "If everything's P0, nothing's P0.",
+   "c": [
+    [
+     "Push back with data",
+     [
+      -3,
+      6,
+      0
+     ],
+     "The room goes quiet, then agrees."
+    ],
+    [
+     "Accept all of it quietly",
+     [
+      -8,
+      -3,
+      5
+     ],
+     "Your calendar now has a gravity field."
+    ],
+    [
+     "Pick three and hope",
+     [
+      2,
+      -6,
+      0
+     ],
+     "Bold. Someone will notice by January."
+    ]
+   ]
+  },
+  {
+   "t": "Snow Day Dilemma",
+   "x": "A blizzard warning hits, and the office is open 'unless advised otherwise'.",
+   "who": "new",
+   "line": "Should I come in? Is this a test?",
+   "c": [
+    [
+     "Work from home",
+     [
+      3,
+      -4,
+      2
+     ],
+     "Cozy, productive, slightly judged."
+    ],
+    [
+     "Commute through the snow",
+     [
+      -8,
+      7,
+      -3
+     ],
+     "You arrive first. Nobody else does."
+    ],
+    [
+     "Wait for an official email",
+     [
+      1,
+      -1,
+      -2
+     ],
+     "The email arrives at 8:55. Great."
+    ]
+   ]
+  },
+  {
+   "t": "Shoebox of Receipts",
+   "x": "Eleven months of expense receipts arrive on your desk in a shoebox.",
+   "who": "accounting",
+   "line": "Receipts. Dates. Categories. In that order.",
+   "c": [
+    [
+     "Sort them all this weekend",
+     [
+      -8,
+      6,
+      6
+     ],
+     "Beautiful spreadsheet, wrecked Saturday."
+    ],
+    [
+     "Submit half and pray",
+     [
+      0,
+      -4,
+      5
+     ],
+     "Half reimbursed, half haunted."
+    ],
+    [
+     "Ignore until January",
+     [
+      3,
+      -6,
+      -4
+     ],
+     "The shoebox waits. So does the finance team."
+    ]
+   ]
+  },
+  {
+   "t": "Triple-Booked at Two",
+   "x": "Three meetings land on your calendar at exactly 2 p.m.",
+   "who": "ace",
+   "line": "I'm double booked, I'll triple-book.",
+   "c": [
+    [
+     "Hop between all three",
+     [
+      -6,
+      -2,
+      2
+     ],
+     "You are present in spirit only."
+    ],
+    [
+     "Decline the weakest one",
+     [
+      2,
+      -3,
+      1
+     ],
+     "Brave and efficient."
+    ],
+    [
+     "Send a deputy to one",
+     [
+      3,
+      -5,
+      3
+     ],
+     "The deputy says something wrong. Of course."
+    ]
+   ]
+  },
+  {
+   "t": "Fourteen Rounds of Logo Tweaks",
+   "x": "The client sends feedback: 'Make it pop, but also calm.' Fourteen times.",
+   "who": "design",
+   "line": "Make it pop but also calm. Pick one.",
+   "c": [
+    [
+     "Implement every note",
+     [
+      -7,
+      3,
+      0
+     ],
+     "The logo is now a committee."
+    ],
+    [
+     "Defend your design",
+     [
+      -1,
+      -6,
+      4
+     ],
+     "Principled. The client is not charmed."
+    ],
+    [
+     "Offer an A/B test",
+     [
+      -3,
+      5,
+      1
+     ],
+     "Data ends the argument. Mostly."
+    ]
+   ]
+  },
+  {
+   "t": "Ugly Sweater Contest",
+   "x": "The holiday sweater contest is today, and the stakes are suspiciously high.",
+   "who": "freespirit",
+   "line": "Mine plays music. Obviously.",
+   "c": [
+    [
+     "Wear the light-up musical sweater",
+     [
+      3,
+      7,
+      -8
+     ],
+     "You win. Your wallet cries jingle bells."
+    ],
+    [
+     "Wear a plain sweater",
+     [
+      1,
+      -3,
+      0
+     ],
+     "Safe, forgettable, warm."
+    ],
+    [
+     "Skip it entirely",
+     [
+      2,
+      -6,
+      3
+     ],
+     "Calm. Branded a Grinch."
+    ]
+   ]
+  },
+  {
+   "t": "Closing Bell Panic",
+   "x": "One deal needs a signature before the year ends, and your bonus rides on it.",
+   "who": "sales",
+   "line": "One signature from my bonus.",
+   "c": [
+    [
+     "Offer a steep discount",
+     [
+      -1,
+      5,
+      -8
+     ],
+     "Signed. The margin is not."
+    ],
+    [
+     "Make hard-sell calls all day",
+     [
+      -8,
+      6,
+      5
+     ],
+     "You close it. You also lose your voice."
+    ],
+    [
+     "Wait until January",
+     [
+      4,
+      -6,
+      3
+     ],
+     "Rest is good. Quota is better."
+    ]
+   ]
+  },
+  {
+   "t": "Wrong Slack Channel",
+   "x": "You just vented about the boss's Monday deck in #general.",
+   "who": "realist",
+   "line": "Quick, delete it. Speed is everything.",
+   "c": [
+    [
+     "Delete it and pray",
+     [
+      -4,
+      -2,
+      0
+     ],
+     "Three people already saw it."
+    ],
+    [
+     "Own it with a joke",
+     [
+      -3,
+      4,
+      0
+     ],
+     "Awkward laughter. Surprising forgiveness."
+    ],
+    [
+     "Blame a Slack bug",
+     [
+      2,
+      -8,
+      0
+     ],
+     "Nobody believes it. Everybody respects the nerve."
+    ]
+   ]
+  },
+  {
+   "t": "Holiday Coverage Volunteer",
+   "x": "Nobody wants to cover Dec 24 to 26, and Yagun already signed you up.",
+   "who": "overtime",
+   "line": "I signed us both up. You're welcome.",
+   "c": [
+    [
+     "Cover the shifts",
+     [
+      -9,
+      8,
+      6
+     ],
+     "Hero status, holiday pay, no holiday."
+    ],
+    [
+     "Refuse politely",
+     [
+      3,
+      -6,
+      0
+     ],
+     "Rested and remembered."
+    ],
+    [
+     "Trade for extra PTO in January",
+     [
+      -1,
+      3,
+      -3
+     ],
+     "A fair deal that nobody will honor in writing."
+    ]
+   ]
+  },
+  {
+   "t": "The 87-Question Survey",
+   "x": "HR's 'anonymous' engagement survey requires your employee ID to log in.",
+   "who": "hr",
+   "line": "Be honest! (Please be nice.)",
+   "c": [
+    [
+     "Answer honestly",
+     [
+      2,
+      -6,
+      0
+     ],
+     "Refreshing. Possibly career-limiting."
+    ],
+    [
+     "Give everything a 5",
+     [
+      -2,
+      3,
+      0
+     ],
+     "Smooth sailing, zero information."
+    ],
+    [
+     "Ignore the reminders",
+     [
+      3,
+      -4,
+      0
+     ],
+     "The reminders get personal."
+    ]
+   ]
+  },
+  {
+   "t": "Printer Eats the 90-Page Deck",
+   "x": "The printer jams on the boss's 90-page deck, ten minutes before the meeting.",
+   "who": "boss",
+   "line": "Printed decks are timeless.",
+   "c": [
+    [
+     "Fix the jam yourself",
+     [
+      -3,
+      6,
+      0
+     ],
+     "Toner everywhere, hero everywhere."
+    ],
+    [
+     "Call IT",
+     [
+      2,
+      -2,
+      0
+     ],
+     "Help arrives in 40 minutes."
+    ],
+    [
+     "Email a PDF instead",
+     [
+      3,
+      -6,
+      0
+     ],
+     "Mr. Kim stares at the empty table."
+    ]
+   ]
+  },
+  {
+   "t": "Use-It-or-Lose-It Budget",
+   "x": "Leftover department budget vanishes on Dec 31 unless someone spends it.",
+   "who": "accounting",
+   "line": "Spend it or we lose it. Wisely. Fast.",
+   "c": [
+    [
+     "Buy a team lunch and expense it later",
+     [
+      -1,
+      8,
+      -9
+     ],
+     "Beloved. Reimbursement pending forever."
+    ],
+    [
+     "Pitch a training course",
+     [
+      -4,
+      4,
+      5
+     ],
+     "You learn something and look sharp."
+    ],
+    [
+     "Return the unused money",
+     [
+      3,
+      -3,
+      2
+     ],
+     "Responsible. A tiny bit boring."
+    ]
+   ]
+  },
+  {
+   "t": "Lunchtime Yoga Invite",
+   "x": "Fay is hosting yoga in the conference room at noon. Mats provided.",
+   "who": "freespirit",
+   "line": "Breathe in meetings, breathe out emails.",
+   "c": [
+    [
+     "Join the class",
+     [
+      7,
+      -3,
+      -4
+     ],
+     "Calm body, loud stomach."
+    ],
+    [
+     "Eat at your desk",
+     [
+      -5,
+      3,
+      3
+     ],
+     "Productive. Hunched."
+    ],
+    [
+     "Take a lonely walk",
+     [
+      4,
+      0,
+      -2
+     ],
+     "Fresh air and a pricey latte."
+    ]
+   ]
+  },
+  {
+   "t": "The Rookie's Big Idea",
+   "x": "Nina made a 40-slide onboarding redesign deck over the weekend.",
+   "who": "new",
+   "line": "I made a 40-slide deck! Over the weekend!",
+   "c": [
+    [
+     "Mentor her at lunch",
+     [
+      -4,
+      6,
+      2
+     ],
+     "She glows. You inherit credit and a sandwich."
+    ],
+    [
+     "Tell her to wait a year",
+     [
+      2,
+      -5,
+      0
+     ],
+     "Sensible, and a bit crushing."
+    ],
+    [
+     "Forward it as your own",
+     [
+      1,
+      -9,
+      3
+     ],
+     "Nina finds out. Nina tells everyone."
+    ]
+   ]
+  },
+  {
+   "t": "Mandatory Fun Hour",
+   "x": "Mr. Kim books a team escape room: 'Attendance is voluntary. Mandatory.'",
+   "who": "boss",
+   "line": "It builds trust. Be there at five.",
+   "c": [
+    [
+     "Attend and lead the team",
+     [
+      -4,
+      6,
+      0
+     ],
+     "You find the key. Everyone sees you."
+    ],
+    [
+     "Fake a Wi-Fi issue",
+     [
+      3,
+      -6,
+      0
+     ],
+     "Strangely, there is no Wi-Fi issue at all."
+    ],
+    [
+     "Attend and sulk",
+     [
+      -2,
+      1,
+      3
+     ],
+     "You survive. Free pizza afterward."
+    ]
+   ]
+  },
+  {
+   "t": "Surprise Cloud Bill",
+   "x": "A test cluster was left running all month, and the bill is spicy.",
+   "who": "dev",
+   "line": "Not me. Okay, maybe me.",
+   "c": [
+    [
+     "Confess immediately",
+     [
+      -2,
+      4,
+      -3
+     ],
+     "Messy, honest, and quickly fixed."
+    ],
+    [
+     "Quietly shut it down",
+     [
+      1,
+      -3,
+      2
+     ],
+     "The bill is still there. So are you."
+    ],
+    [
+     "Blame a cron job",
+     [
+      3,
+      -8,
+      0
+     ],
+     "The cron job has no lawyer."
+    ]
+   ]
+  },
+  {
+   "t": "Ghost Town Before Christmas",
+   "x": "Half the office is already gone, and the rest are pretending to work.",
+   "who": "realist",
+   "line": "I'm not here. I'm a digital ghost.",
+   "c": [
+    [
+     "Leave early too",
+     [
+      6,
+      -6,
+      -2
+     ],
+     "Great traffic, mixed optics."
+    ],
+    [
+     "Stay till five",
+     [
+      -4,
+      5,
+      1
+     ],
+     "Seen, if only by the cleaner."
+    ],
+    [
+     "Work from your couch",
+     [
+      2,
+      -2,
+      0
+     ],
+     "Online dot, offline brain."
+    ]
+   ]
+  },
+  {
+   "t": "Meeting That Could Be an Email",
+   "x": "Derek calls an hour-long meeting to read an email aloud.",
+   "who": "ace",
+   "line": "Let's circle back, in person.",
+   "c": [
+    [
+     "Suggest sending the email",
+     [
+      2,
+      -5,
+      0
+     ],
+     "You are right. You are also noticed."
+    ],
+    [
+     "Nap with camera off",
+     [
+      4,
+      -6,
+      0
+     ],
+     "Camera turns on by accident."
+    ],
+    [
+     "Take diligent notes",
+     [
+      -3,
+      4,
+      1
+     ],
+     "Notes become your leverage later."
+    ]
+   ]
+  },
+  {
+   "t": "Santa Hat on the Logo",
+   "x": "A client wants a Santa hat, snowflakes, and a bell on their brand logo.",
+   "who": "design",
+   "line": "It's festive. It's also tragic.",
+   "c": [
+    [
+     "Do it tastefully",
+     [
+      -3,
+      4,
+      3
+     ],
+     "Subtle hat, big relief."
+    ],
+    [
+     "Refuse on brand grounds",
+     [
+      1,
+      -5,
+      -3
+     ],
+     "Principled, and lonely."
+    ],
+    [
+     "Make two versions",
+     [
+      -7,
+      5,
+      5
+     ],
+     "Both are approved. Neither is loved."
+    ]
+   ]
+  },
+  {
+   "t": "Coffee Machine Outage",
+   "x": "The only coffee machine broke, and rumor says your cup did it.",
+   "who": "sales",
+   "line": "I closed deals on that machine's fuel.",
+   "c": [
+    [
+     "Buy a nice machine yourself",
+     [
+      -2,
+      8,
+      -9
+     ],
+     "You are a legend with an empty wallet."
+    ],
+    [
+     "Run to the café daily",
+     [
+      -1,
+      2,
+      -6
+     ],
+     "Fresh air, expensive habit."
+    ],
+    [
+     "Switch to tea",
+     [
+      3,
+      -3,
+      2
+     ],
+     "Calmer nerves, lower status."
+    ]
+   ]
+  },
+  {
+   "t": "Brag Doc Time",
+   "x": "Mr. Kim wants a one-page list of your achievements this year.",
+   "who": "ace",
+   "line": "I accomplished twelve things before breakfast.",
+   "c": [
+    [
+     "Write an honest list",
+     [
+      -2,
+      4,
+      0
+     ],
+     "Modest, accurate, convincing."
+    ],
+    [
+     "Embellish slightly",
+     [
+      -2,
+      8,
+      -3
+     ],
+     "Impressive. Slightly fragile."
+    ],
+    [
+     "Skip it",
+     [
+      3,
+      -8,
+      0
+     ],
+     "Your year becomes a rumor."
+    ]
+   ]
+  },
+  {
+   "t": "Flu Season Cough Choir",
+   "x": "Half the floor is coughing in harmony, and Nina hands out vitamin gummies.",
+   "who": "new",
+   "line": "I brought vitamin gummies for everyone!",
+   "c": [
+    [
+     "Work through it",
+     [
+      -8,
+      4,
+      3
+     ],
+     "Dedicated. Contagious."
+    ],
+    [
+     "Stay home and rest",
+     [
+      5,
+      -4,
+      -1
+     ],
+     "Healthy. Missed the donuts."
+    ],
+    [
+     "Mask up and carry on",
+     [
+      1,
+      0,
+      -3
+     ],
+     "A tidy compromise with a box of tissues."
+    ]
+   ]
+  },
+  {
+   "t": "Snack Drawer Shutdown",
+   "x": "Sue announces the snack drawer is a 'budget liability' effective Monday.",
+   "who": "accounting",
+   "line": "The snacks are a liability.",
+   "c": [
+    [
+     "Bring snacks to share",
+     [
+      1,
+      6,
+      -5
+     ],
+     "You become the new snack bank."
+    ],
+    [
+     "Hoard the remaining stash",
+     [
+      3,
+      -7,
+      2
+     ],
+     "Pretzels for you. Gossip about you."
+    ],
+    [
+     "Start a petition",
+     [
+      -3,
+      3,
+      0
+     ],
+     "Bold, doomed, and well-formatted."
+    ]
+   ]
+  },
+  {
+   "t": "Laundry on the Video Call",
+   "x": "Your video background reveals a mountain of laundry during the all-hands.",
+   "who": "marketer",
+   "line": "Honestly? Authentic content.",
+   "c": [
+    [
+     "Laugh it off",
+     [
+      2,
+      3,
+      -3
+     ],
+     "Everyone confesses their own laundry."
+    ],
+    [
+     "Blur the background fast",
+     [
+      0,
+      -2,
+      1
+     ],
+     "Too late. The screenshots exist."
+    ],
+    [
+     "Apologize profusely",
+     [
+      -3,
+      -3,
+      0
+     ],
+     "Awkward and now twice as visible."
+    ]
+   ]
+  },
+  {
+   "t": "Hand-Delivered Holiday Cards",
+   "x": "Mr. Kim hands you 40 handwritten cards and says, 'Personal touch.'",
+   "who": "boss",
+   "line": "Personal touch. You deliver.",
+   "c": [
+    [
+     "Deliver them all by hand",
+     [
+      -5,
+      7,
+      0
+     ],
+     "Sore feet, warm hearts."
+    ],
+    [
+     "Mail them",
+     [
+      1,
+      -2,
+      -4
+     ],
+     "Stamps are not free, you discover."
+    ],
+    [
+     "Hand them to Nina",
+     [
+      2,
+      -5,
+      0
+     ],
+     "Nina delivers them with a speech."
+    ]
+   ]
+  },
+  {
+   "t": "Next Year's Goals Template",
+   "x": "HR wants goals for next year, due before the holiday break.",
+   "who": "realist",
+   "line": "Write 'maintain sanity'. They'll love it.",
+   "c": [
+    [
+     "Write bold goals",
+     [
+      -4,
+      6,
+      1
+     ],
+     "Ambitious, noted, and quoted back later."
+    ],
+    [
+     "Write safe goals",
+     [
+      2,
+      -1,
+      0
+     ],
+     "Achievable. Slightly beige."
+    ],
+    [
+     "Copy last year's",
+     [
+      3,
+      -4,
+      0
+     ],
+     "They notice the identical typo."
+    ]
+   ]
+  },
+  {
+   "t": "Holiday Code Freeze Exception",
+   "x": "A bug appears an hour before the holiday code freeze begins.",
+   "who": "dev",
+   "line": "I'm not touching prod after 3 p.m. on Friday.",
+   "c": [
+    [
+     "Fix it now",
+     [
+      -5,
+      7,
+      2
+     ],
+     "Fixed, tested, finally free."
+    ],
+    [
+     "Defer until Monday",
+     [
+      3,
+      -6,
+      0
+     ],
+     "The bug becomes a user's gift."
+    ],
+    [
+     "Hotfix and pray",
+     [
+      -5,
+      -2,
+      6
+     ],
+     "It works. Nobody knows how."
+    ]
+   ]
+  },
+  {
+   "t": "Hot Desk Wars",
+   "x": "Your usual desk is now occupied by a very confident plant.",
+   "who": "overtime",
+   "line": "I moved in. Bring snacks.",
+   "c": [
+    [
+     "Move to the sad corner",
+     [
+      -3,
+      2,
+      0
+     ],
+     "Quiet, drafty, undisturbed."
+    ],
+    [
+     "Ask politely for the desk back",
+     [
+      -2,
+      5,
+      -1
+     ],
+     "The plant owner is flattered you asked."
+    ],
+    [
+     "Work from the kitchen",
+     [
+      1,
+      -4,
+      0
+     ],
+     "Snacks nearby, dignity optional."
+    ]
+   ]
+  }
+ ],
+ "endings": {
+  "burnout": {
+   "i": "🪫",
+   "t": "Out of Battery",
+   "x": "You ended the year running on fumes and leftover cookies. Time to power down.",
+   "who": "realist",
+   "line": "Rest is not a reward. It is maintenance.",
+   "mark": "🛌",
+   "fortune": {
+    "t": "A quiet recharge is on the way; the best gift this month is a slower pace.",
+    "tip": "Block 30 minutes of nothing on your calendar.",
+    "item": "Cozy blanket",
+    "color": "Soft lavender",
+    "num": 11
+   }
+  },
+  "fired": {
+   "i": "📦",
+   "t": "Box and a Plant",
+   "x": "Your reputation took a nosedive, and now there is a cardboard box in your future.",
+   "who": "boss",
+   "line": "It's not personal. It's policy.",
+   "mark": "🌱",
+   "fortune": {
+    "t": "Closing one door often opens a better one, usually with nicer chairs.",
+    "tip": "Update your portfolio while you have good lighting.",
+    "item": "Sturdy tote bag",
+    "color": "Forest green",
+    "num": 23
+   }
+  },
+  "broke": {
+   "i": "🪙",
+   "t": "Empty Wallet Era",
+   "x": "The holiday season won, and your savings lost. Ramen is back on the menu.",
+   "who": "accounting",
+   "line": "Budget isn't a suggestion. It's a lifestyle.",
+   "mark": "🍜",
+   "fortune": {
+    "t": "Small, steady choices grow back faster than you think.",
+    "tip": "Pick one weekly splurge, not five.",
+    "item": "Reusable lunch box",
+    "color": "Mint green",
+    "num": 7
+   }
+  },
+  "promo": {
+   "i": "🏆",
+   "t": "Year-End Star",
+   "x": "You survived twelve turns with your reputation intact. The corner office is whispering your name.",
+   "who": "ace",
+   "line": "Called it. Mostly.",
+   "mark": "⭐",
+   "fortune": {
+    "t": "Your hard work is getting noticed, so enjoy the spotlight kindly.",
+    "tip": "Thank a teammate before you celebrate.",
+    "item": "Fancy fountain pen",
+    "color": "Gold",
+    "num": 88
+   }
+  },
+  "calm": {
+   "i": "☕",
+   "t": "Steady and Sipping",
+   "x": "You got through the year with your sanity and dignity mostly in place. Nothing dramatic, which is the dream.",
+   "who": "freespirit",
+   "line": "Good vibes. Stable Wi-Fi. What else?",
+   "mark": "🧘",
+   "fortune": {
+    "t": "A calm stretch is ahead, and small joys will be easy to find.",
+    "tip": "Take one real lunch break this week.",
+    "item": "Favorite mug",
+    "color": "Sky blue",
+    "num": 42
+   }
+  }
+ },
+ "characterRequests": []
+}
