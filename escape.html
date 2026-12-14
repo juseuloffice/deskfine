@@ -189,7 +189,7 @@
       <p id="result-desc" class="result-desc">부장님의 시선을 완벽히 따돌렸습니다.<br>오늘 저녁은 치킨이다!</p>
 
       <div class="result-stat-table">
-        <div><span>클리어 시간</span><b id="res-time">6.4초</b></div>
+        <div><span id="lbl-time">클리어 시간</span><b id="res-time">6.4초</b></div>
         <div><span>부장님 뒤돌아본 횟수</span><b id="res-turns">3회</b></div>
         <div><span>오늘의 저녁 메뉴</span><b id="res-dinner">양념반 후라이드반 치킨 🍗</b></div>
         <div><span>내일의 나에게</span><b id="res-quote">"내일의 내가 하겠지"</b></div>
@@ -267,7 +267,7 @@ var L = {
       ? '아깝다! ' + prev + '연속 칼퇴 행진이 여기서 멈췄습니다...<br>"김대리, 바쁜 거 끝났으면 회의록 좀 정리해 주게."'
       : '가방을 메는 순간 부장님과 눈이 마주쳤습니다...<br>"김대리 바쁜 거 끝났으면 회의록 좀 정리해 주게."';
   },
-  loseTime: function(pct){ return pct + '% 채우고 걸림'; },
+  loseTime: function(pct){ return pct + '%'; },
   loseTurns: function(turns){ return turns + '번째 마주침 (연승 초기화)'; },
   loseDinner: '회사 자판기 캔커피 ☕',
   loseQuote: '"내일은 꼭 칼퇴한다..."'
@@ -542,6 +542,7 @@ var lastResultData = null;
 
 function renderResult(){
   if (lastOutcome === 'win' && lastResultData) {
+    $('lbl-time').textContent = '클리어 시간';
     $('result-stamp').className = 'result-stamp stamp-win';
     $('result-stamp').textContent = L.winStamp(lastResultData.streak);
     $('result-title').textContent = L.winTitle(lastResultData.streak, lastResultData.elapsed, lastResultData.turns);
@@ -551,6 +552,7 @@ function renderResult(){
     $('res-dinner').textContent = L.winDinner;
     $('res-quote').textContent = L.winQuote;
   } else if (lastOutcome === 'lose' && lastResultData) {
+    $('lbl-time').textContent = '걸린 지점';
     $('result-stamp').className = 'result-stamp stamp-lose';
     $('result-stamp').textContent = L.loseStamp;
     $('result-title').textContent = L.loseTitle;

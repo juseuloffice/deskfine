@@ -189,7 +189,7 @@
       <p id="result-desc" class="result-desc">You slipped past the boss without a sound.<br>Fried chicken tonight!</p>
 
       <div class="result-stat-table">
-        <div><span>Clear Time</span><b id="res-time">6.4s</b></div>
+        <div><span id="lbl-time">Clear Time</span><b id="res-time">6.4s</b></div>
         <div><span>Boss Glances</span><b id="res-turns">3 dodged</b></div>
         <div><span>Tonight's Dinner</span><b id="res-dinner">Fried Chicken &amp; Beer 🍗</b></div>
         <div><span>Note to Tomorrow</span><b id="res-quote">"Tomorrow's problem is for tomorrow's me"</b></div>
@@ -267,7 +267,7 @@ var L = {
       ? 'So close! Your ' + prev + '-win streak ends here...<br>"Since you’re free, let’s review the meeting notes."'
       : 'Locked eyes the moment you grabbed your bag...<br>"Since you’re free, let’s review the meeting notes."';
   },
-  loseTime: function(pct){ return 'Caught at ' + pct + '%'; },
+  loseTime: function(pct){ return pct + '%'; },
   loseTurns: function(turns){ return 'Caught on glance #' + turns + ' (streak reset)'; },
   loseDinner: 'Vending Machine Coffee ☕',
   loseQuote: '"I swear I’m leaving at 6 tomorrow..."'
@@ -542,6 +542,7 @@ var lastResultData = null;
 
 function renderResult(){
   if (lastOutcome === 'win' && lastResultData) {
+    $('lbl-time').textContent = 'Clear Time';
     $('result-stamp').className = 'result-stamp stamp-win';
     $('result-stamp').textContent = L.winStamp(lastResultData.streak);
     $('result-title').textContent = L.winTitle(lastResultData.streak, lastResultData.elapsed, lastResultData.turns);
@@ -551,6 +552,7 @@ function renderResult(){
     $('res-dinner').textContent = L.winDinner;
     $('res-quote').textContent = L.winQuote;
   } else if (lastOutcome === 'lose' && lastResultData) {
+    $('lbl-time').textContent = 'Caught at';
     $('result-stamp').className = 'result-stamp stamp-lose';
     $('result-stamp').textContent = L.loseStamp;
     $('result-title').textContent = L.loseTitle;
