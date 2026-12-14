@@ -10,23 +10,24 @@
    "blocked": [
     [
      0,
-     4
+     2
     ],
     [
-     1,
-     4
+     0,
+     3
     ],
     [
-     4,
+     3,
      0
     ]
    ],
    "pieces": [
-    "calendar",
-    "keyboard",
+    "ball",
     "keyboard",
     "laptop",
-    "laptop"
+    "laptop",
+    "mug",
+    "postit"
    ],
    "solution": [
     {
@@ -36,28 +37,34 @@
      "c": 0
     },
     {
-     "id": "laptop",
+     "id": "keyboard",
      "rot": 1,
      "r": 0,
-     "c": 2
-    },
-    {
-     "id": "calendar",
-     "rot": 3,
-     "r": 2,
      "c": 4
     },
     {
-     "id": "keyboard",
+     "id": "postit",
+     "rot": 0,
+     "r": 1,
+     "c": 2
+    },
+    {
+     "id": "laptop",
      "rot": 2,
      "r": 3,
+     "c": 1
+    },
+    {
+     "id": "ball",
+     "rot": 2,
+     "r": 4,
      "c": 0
     },
     {
-     "id": "keyboard",
-     "rot": 2,
+     "id": "mug",
+     "rot": 1,
      "r": 4,
-     "c": 1
+     "c": 4
     }
    ]
   },
@@ -88,17 +95,17 @@
     ],
     [
      5,
-     4
+     3
     ]
    ],
    "pieces": [
-    "ball",
     "binder",
+    "calendar",
+    "calendar",
     "keyboard",
     "laptop",
     "laptop",
-    "laptop",
-    "plant"
+    "laptop"
    ],
    "solution": [
     {
@@ -132,16 +139,16 @@
      "c": 3
     },
     {
-     "id": "plant",
-     "rot": 2,
+     "id": "calendar",
+     "rot": 3,
      "r": 4,
      "c": 2
     },
     {
-     "id": "ball",
+     "id": "calendar",
      "rot": 2,
      "r": 5,
-     "c": 5
+     "c": 4
     }
    ]
   },

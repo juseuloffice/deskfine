@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<link rel="icon" href="../favicon.png">
+<title>자리 맞추기 | deskfine</title>
+<link rel="stylesheet" href="../site.css">
+<link rel="stylesheet" href="game.css">
+</head>
+<body>
+<div class="wrap">
+<header class="top"><a class="logo" href="../index.html"><img src="../logo.png" alt="deskfine" height="44"></a><nav class="menu"><a href="../index.html">홈</a><a href="../game.html">직장인 생존기</a><a href="../shop.html">데스크 상점</a><a href="../stories.html">살아가는 이야기</a></nav></header>
+
+<main id="game">
+  <h1>자리 맞추기</h1>
+  <p class="intro" id="intro">책상 불러오는 중…</p>
+  <div class="stages" id="stages" role="tablist" aria-label="단계"></div>
+  <p class="rule" id="rule" hidden></p>
+  <div class="boardwrap"><div class="board" id="board" aria-label="책상"></div></div>
+  <div class="tools">
+    <button type="button" id="turn" disabled>돌리기</button>
+    <button type="button" id="reset" class="alt">처음부터</button>
+  </div>
+  <p class="msg" id="msg" aria-live="polite">서랍에서 물건을 고르고, 책상 칸을 눌러 놓아요.</p>
+  <div class="tray" id="tray" aria-label="서랍"></div>
+</main>
+</div>
+<script src="logic.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

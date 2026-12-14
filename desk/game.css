@@ -1,0 +1,27 @@
+#game{max-width:560px;margin:0 auto}
+#game h1{font-size:34px;line-height:1.1;margin:0 0 6px;font-weight:900;letter-spacing:-1px}
+.intro{margin:0 0 14px;font-weight:600}
+.stages{display:flex;gap:8px;margin-bottom:12px}
+.stages button,.tools button{font:inherit;font-size:15px;font-weight:900;min-height:44px;padding:6px 16px;border:3px solid var(--line);border-radius:99px;background:#fff;color:var(--ink);box-shadow:3px 3px 0 var(--line);cursor:pointer}
+.stages button[aria-selected=true]{background:var(--ink);color:#fff;box-shadow:3px 3px 0 var(--pk)}
+.stages button.clear::after{content:" ✓"}
+.rule{margin:0 0 12px;padding:8px 12px;background:#fff;border:3px solid var(--line);border-radius:12px;font-weight:800;box-shadow:3px 3px 0 var(--y)}
+.boardwrap{display:flex;justify-content:center;margin-bottom:14px}
+.board{position:relative;background:#fbf0c4;border:3px solid var(--line);border-radius:10px;box-shadow:5px 5px 0 var(--line);touch-action:manipulation;cursor:pointer;box-sizing:content-box}
+.board .cell{position:absolute;border:1px solid #e6d58f}
+.board .box{background:#c89b63;border:3px solid var(--line);border-radius:6px;background-image:linear-gradient(90deg,transparent 44%,#e9c58f 44%,#e9c58f 56%,transparent 56%)}
+.board .hint{background:rgba(240,117,168,.35)}
+.board .bad{background:rgba(29,29,31,.18)}
+.piece{position:absolute;pointer-events:none;filter:drop-shadow(3px 3px 0 #1d1d1f)}
+.piece img{position:absolute;left:0;top:0;transform-origin:0 0;max-width:none}
+.tools{display:flex;gap:10px;justify-content:center;margin-bottom:8px}
+.tools button:disabled{opacity:.4;cursor:default}
+.tools button.alt{background:var(--y)}
+.msg{text-align:center;font-weight:800;min-height:1.6em;margin:0 0 12px}
+.msg.done{background:var(--mint);border:3px solid var(--line);border-radius:12px;padding:8px}
+.tray{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;padding:12px;background:#fff;border:3px solid var(--line);border-radius:14px;min-height:80px}
+.tray button{position:relative;padding:8px;min-width:56px;min-height:56px;border:3px solid var(--line);border-radius:12px;background:#fffaf0;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px;font:inherit;font-size:12px;font-weight:800;color:var(--ink)}
+.tray button[aria-pressed=true]{background:var(--pk);transform:translateY(-3px);box-shadow:3px 3px 0 var(--line)}
+.tray .art{position:relative}
+.tray .empty{font-weight:700;color:var(--sub);align-self:center}
+@media(prefers-reduced-motion:reduce){.tray button[aria-pressed=true]{transform:none}}

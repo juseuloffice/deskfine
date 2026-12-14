@@ -8,7 +8,10 @@ const ROOT = path.join(__dirname, '..');
 const items = JSON.parse(fs.readFileSync(path.join(ROOT, 'desk/items.json'), 'utf8'));
 const links = JSON.parse(fs.readFileSync(path.join(ROOT, 'links.json'), 'utf8'));
 const WHO = ['boss','ace','dev','design','sales','marketer','new','realist','accounting','hr','overtime','freespirit'];
-const STAGES = { am: { w: 5, h: 5, min: 5, max: 6 }, lunch: { w: 6, h: 6, min: 7, max: 8 }, pm: { w: 7, h: 7, min: 9, max: 11 } };
+// irregular: 꺾인 모양(네모가 아닌) 물건 수. 단계가 올라갈 때마다 하나씩 늘어요.
+const STAGES = { am: { w: 5, h: 5, min: 5, max: 6, irregular: 0 }, lunch: { w: 6, h: 6, min: 7, max: 8, irregular: 1 }, pm: { w: 7, h: 7, min: 9, max: 11, irregular: 2 } };
+// 칸 수가 둘러싼 네모 넓이보다 작으면 꺾인 모양이에요.
+const isIrregular = it => it.cells.length !== (1 + Math.max(...it.cells.map(c => c[0]))) * (1 + Math.max(...it.cells.map(c => c[1])));
 const errs = [];
 const byId = {};
 
@@ -64,6 +67,8 @@ if (file) {
     if (s.w !== spec.w || s.h !== spec.h) errs.push(tag + '책상 크기');
     if (!Array.isArray(s.pieces) || s.pieces.length < spec.min || s.pieces.length > spec.max) errs.push(tag + '물건 수');
     (s.pieces || []).forEach(id => { if (!byId[id]) errs.push(tag + '없는 물건 ' + id); });
+    const nIrr = (s.pieces || []).filter(id => byId[id] && isIrregular(byId[id])).length;
+    if (nIrr !== spec.irregular) errs.push(tag + '꺾인 모양 물건 수 ' + nIrr + ' (' + spec.irregular + '개여야 함)');
     const grid = Array.from({ length: s.h }, () => Array(s.w).fill(null));
     (s.blocked || []).forEach(([r, c]) => {
       if (r < 0 || c < 0 || r >= s.h || c >= s.w) errs.push(tag + '막힌 칸 범위');
