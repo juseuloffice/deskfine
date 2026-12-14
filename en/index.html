@@ -27,6 +27,15 @@
 
   gtag('config', 'G-6Q23JJHGC8');
 </script>
+<style>
+/* 홈 카드 맨 아래 미니게임은 한 줄 전체를 쓰는 배너 카드로 */
+.cards .card.wide{grid-column:1/-1;display:grid;grid-template-columns:1fr auto;align-items:center;gap:18px;background:var(--y)!important}
+.cards .card.wide .txt{min-width:0}
+.cards .card.wide h3{margin:0 0 6px}
+.cards .card.wide p{margin:0;flex:none}
+.cards .card.wide .btn{align-self:center;padding:12px 22px;font-size:15px;white-space:nowrap}
+@media(max-width:860px){.cards .card.wide{grid-template-columns:1fr}.cards .card.wide .btn{justify-self:start}}
+</style>
 </head><body><div class="wrap">
 <header class="top"><a class="logo" href="index.html"><img src="../logo.png" alt="deskfine" height="44"></a><nav class="menu"><a href="index.html" class=on>Home</a><a href="game.html">Office Survival</a><a href="stories.html">Stories</a></nav><div class="lang" role="group" aria-label="Language"><a href="../index.html" hreflang="ko" title="한국어">KO</a><a class="on" aria-current="true">EN</a></div></header>
 <div class="hero"><div><h1>Mondays may be ordinary,<br>but my desk is <em>anything but</em></h1><p>Play a round of Office Survival, read a few stories to get you through the day, and hang out in a playground for people who refuse to be ordinary at work.</p><div class="cta"><a class="btn" href="game.html">Clock in</a><a class="btn alt" href="stories.html">Read stories</a></div></div><div class="art"><img src="../hero-desk.png" alt="deskfine desk items illustration" width="640" height="640"></div><div class="pow">NO NORMAL!</div></div>
@@ -35,7 +44,7 @@
 <div class="cards">
 <div class="card"><span class="tag">GAME</span><h3>Office Survival</h3><p>Twelve events reveal your office type and today's fortune. Share your result as an image.</p><a class="btn" href="game.html">Clock in</a></div>
 <div class="card"><span class="tag">STORY</span><h3>Life at the Desk</h3><p>A line from the commute home, lunch gossip, how payday feels. Quick reads, and you can leave your own.</p><a class="btn alt" href="stories.html">Read stories</a></div>
-<div class="card"><span class="tag">MINI GAME</span><h3>Sneak Out Before Boss Sees</h3><p>Hold to pack, let go the moment the boss turns, and hit the door at 6 PM sharp.</p><a class="btn" href="escape.html">Try to escape</a></div>
+<div class="card wide"><div class="txt"><span class="tag">MINI GAME</span><h3>Sneak Out Before Boss Sees</h3><p>Hold to pack, let go the moment the boss turns, and hit the door at 6 PM sharp.</p></div><a class="btn" href="escape.html">Try to escape</a></div>
 </div>
 <div class="quote"><span id="ol">"I'm fine" usually means they are not.</span><small>One-liner of the day</small></div>
 <div class="sec"><h2>Recent stories</h2><a href="stories.html">See all →</a></div>
