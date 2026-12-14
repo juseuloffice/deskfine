@@ -55,7 +55,8 @@
     const img = new Image();
     img.src = (window.DESK_ART && window.DESK_ART[id]) || 'img/' + id + '.svg'; img.alt = '';
     img.width = cols * size; img.height = rows * size;
-    img.style.transform = artTransform(rows, cols, rot, size);
+    // 그림은 상자 왼쪽 위를 기준으로 돌려요. 서랍(.tray .art)과 책상(.piece) 모두 상자가 기준점이에요.
+    img.style.cssText = 'position:absolute;left:0;top:0;max-width:none;transform-origin:0 0;transform:' + (artTransform(rows, cols, rot, size) || 'none');
     box.appendChild(img);
     return box;
   }

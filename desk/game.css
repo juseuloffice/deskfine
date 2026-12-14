@@ -22,6 +22,6 @@
 .tray{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;padding:12px;background:#fff;border:3px solid var(--line);border-radius:14px;min-height:80px}
 .tray button{position:relative;padding:8px;min-width:56px;min-height:56px;border:3px solid var(--line);border-radius:12px;background:#fffaf0;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px;font:inherit;font-size:12px;font-weight:800;color:var(--ink)}
 .tray button[aria-pressed=true]{background:var(--pk);transform:translateY(-3px);box-shadow:3px 3px 0 var(--line)}
-.tray .art{position:relative}
+.tray .art{position:relative;flex:none}
 .tray .empty{font-weight:700;color:var(--sub);align-self:center}
 @media(prefers-reduced-motion:reduce){.tray button[aria-pressed=true]{transform:none}}
