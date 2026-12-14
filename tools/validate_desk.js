@@ -40,6 +40,12 @@ function connected(cells) {
   if (!it.name || !it.en) errs.push('item name ' + it.id);
   if (!Array.isArray(it.cells) || !it.cells.length || !connected(it.cells)) errs.push('item cells ' + it.id);
   if (it.link !== null && typeof links[it.link] !== 'string') errs.push('item link ' + it.id + ' (links.json에 없음)');
+  // 그림 파일: desk/img/<id>.svg, 크기는 칸 수 x 100
+  const svgPath = path.join(ROOT, 'desk/img', it.id + '.svg');
+  if (!fs.existsSync(svgPath)) { errs.push('item img ' + it.id + ' (그림 없음)'); return; }
+  const m = fs.readFileSync(svgPath, 'utf8').match(/viewBox="0 0 (\d+) (\d+)"/);
+  const w = 100 * (1 + Math.max(...it.cells.map(c => c[1]))), h = 100 * (1 + Math.max(...it.cells.map(c => c[0])));
+  if (!m || +m[1] !== w || +m[2] !== h) errs.push('item img ' + it.id + ' (크기가 칸과 다름)');
 });
 if (Object.keys(byId).length !== 10) errs.push('items != 10');
 

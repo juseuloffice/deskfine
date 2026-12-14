@@ -2,15 +2,15 @@
   "version": 1,
   "note": "cells는 기본 방향의 [줄, 칸] 좌표. 게임에서 90도씩 돌릴 수 있고 뒤집기는 없음. link는 links.json의 상품명.",
   "items": [
-    { "id": "mug",       "name": "머그",           "en": "Mug",             "cells": [[0,0]],                         "color": "#FF8A5B", "link": null },
-    { "id": "timer",     "name": "무소음 타이머",   "en": "Silent timer",    "cells": [[0,0]],                         "color": "#5BC0EB", "link": "무소음 타이머" },
-    { "id": "ball",      "name": "스트레스볼",      "en": "Stress ball",     "cells": [[0,0]],                         "color": "#F25F5C", "link": "무소음 스트레스볼" },
-    { "id": "calendar",  "name": "탁상 달력",       "en": "Desk calendar",   "cells": [[0,0],[0,1]],                   "color": "#9BC53D", "link": "탁상 달력" },
+    { "id": "mug",       "name": "머그",           "en": "Mug",             "cells": [[0,0]],                         "color": "#EC9357", "link": null },
+    { "id": "timer",     "name": "무소음 타이머",   "en": "Silent timer",    "cells": [[0,0]],                         "color": "#63C3E1", "link": "무소음 타이머" },
+    { "id": "ball",      "name": "스트레스볼",      "en": "Stress ball",     "cells": [[0,0]],                         "color": "#F075A8", "link": "무소음 스트레스볼" },
+    { "id": "calendar",  "name": "탁상 달력",       "en": "Desk calendar",   "cells": [[0,0],[0,1]],                   "color": "#72DDCD", "link": "탁상 달력" },
     { "id": "palmrest",  "name": "키보드 팜레스트", "en": "Palm rest",       "cells": [[0,0],[0,1],[0,2]],             "color": "#C3A6E0", "link": "키보드 팜레스트" },
-    { "id": "keyboard",  "name": "무소음 키보드",   "en": "Quiet keyboard",  "cells": [[0,0],[0,1],[0,2],[0,3]],       "color": "#2E2E2E", "link": "무소음 키보드" },
-    { "id": "postit",    "name": "포스트잇 묶음",   "en": "Sticky notes",    "cells": [[0,0],[0,1],[1,0],[1,1]],       "color": "#FFE066", "link": null },
+    { "id": "keyboard",  "name": "무소음 키보드",   "en": "Quiet keyboard",  "cells": [[0,0],[0,1],[0,2],[0,3]],       "color": "#1D1D1F", "link": "무소음 키보드" },
+    { "id": "postit",    "name": "포스트잇 묶음",   "en": "Sticky notes",    "cells": [[0,0],[0,1],[1,0],[1,1]],       "color": "#ECCF56", "link": null },
     { "id": "plant",     "name": "화분",           "en": "Plant",           "cells": [[0,0],[0,1],[1,1]],             "color": "#3BB273", "link": null },
-    { "id": "binder",    "name": "서류철",         "en": "Binder",          "cells": [[0,0],[1,0],[2,0],[2,1]],       "color": "#4D7EA8", "link": null },
+    { "id": "binder",    "name": "서류철",         "en": "Binder",          "cells": [[0,0],[1,0],[2,0],[2,1]],       "color": "#1C4054", "link": null },
     { "id": "laptop",    "name": "노트북 거치대",   "en": "Laptop stand",    "cells": [[0,0],[0,1],[0,2],[1,0],[1,1],[1,2]], "color": "#A0A4B8", "link": "노트북 거치대" }
   ],
   "rules": {

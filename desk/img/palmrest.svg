@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 100" width="300" height="100">
+<title>키보드 팜레스트</title>
+<g stroke="#1d1d1f" stroke-linejoin="round" stroke-linecap="round">
+<rect x="10" y="30" width="280" height="46" rx="23" fill="#c3a6e0" stroke-width="6"/>
+<rect x="32" y="40" width="236" height="10" rx="5" fill="#e3d6f2" stroke="none"/>
+<ellipse cx="270" cy="64" rx="4" ry="4" fill="#1d1d1f" stroke="none"/>
+<ellipse cx="256" cy="64" rx="4" ry="4" fill="#1d1d1f" stroke="none"/>
+</g></svg>

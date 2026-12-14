@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>자리 맞추기 물건 그림 확인</title>
+<style>
+body{margin:0;padding:20px;font-family:"맑은 고딕","Malgun Gothic",sans-serif;background:#fffaf0;color:#1d1d1f}
+h1{font-size:22px;margin:0 0 6px}p{margin:0 0 18px;font-size:14px;color:#555}
+.list{display:flex;flex-wrap:wrap;gap:24px;align-items:flex-start}
+.it{background:#fff;border:3px solid #1d1d1f;border-radius:14px;padding:12px;box-shadow:4px 4px 0 #1d1d1f}
+.it b{display:block;margin-bottom:8px;font-size:14px}
+.row{display:flex;gap:14px;align-items:flex-start}
+.board{position:relative;background-image:linear-gradient(#e6d58f 2px,transparent 2px),linear-gradient(90deg,#e6d58f 2px,transparent 2px);background-size:var(--c) var(--c);background-color:#fbf0c4;border:2px solid #e6d58f}
+.board img{position:absolute;left:0;top:0;transform-origin:0 0;filter:drop-shadow(3px 3px 0 #1d1d1f)}
+</style>
+</head>
+<body>
+<h1>자리 맞추기 물건 그림</h1>
+<p>물건마다 기본 방향과 90도 돌린 모양을 칸 위에 보여줘요. 그림이 칸 밖으로 나가면 안 돼요.</p>
+<div class="list" id="list"></div>
+<script>
+const C = 44; // 한 칸 크기(px)
+fetch('items.json').then(r => r.json()).then(data => {
+  const list = document.getElementById('list');
+  data.items.forEach(it => {
+    const rows = 1 + Math.max(...it.cells.map(c => c[0])), cols = 1 + Math.max(...it.cells.map(c => c[1]));
+    const box = document.createElement('div'); box.className = 'it';
+    box.innerHTML = '<b>' + it.name + '</b><div class="row"></div>';
+    [0, 1].forEach(rot => {
+      const w = rot ? rows : cols, h = rot ? cols : rows;
+      const b = document.createElement('div'); b.className = 'board';
+      b.style.cssText = '--c:' + C + 'px;width:' + w * C + 'px;height:' + h * C + 'px';
+      const img = new Image(); img.src = 'img/' + it.id + '.svg'; img.alt = it.name;
+      img.width = cols * C; img.height = rows * C;
+      // 시계 방향 90도: 돌린 뒤 왼쪽으로 밀린 만큼 다시 옮김
+      if (rot) img.style.transform = 'translateX(' + rows * C + 'px) rotate(90deg)';
+      b.appendChild(img); box.querySelector('.row').appendChild(b);
+    });
+    list.appendChild(box);
+  });
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200">
+<title>포스트잇 묶음</title>
+<g stroke="#1d1d1f" stroke-linejoin="round" stroke-linecap="round">
+<polygon points="40,18 176,30 166,178 28,166" fill="#f075a8" stroke-width="6"/>
+<polygon points="24,28 170,28 170,150 146,174 24,174" fill="#eccf56" stroke-width="6"/>
+<polygon points="146,174 146,150 170,150" fill="#d4b63f" stroke-width="5"/>
+<polyline points="44,62 148,62" fill="none" stroke-width="5"/>
+<polyline points="44,90 136,90" fill="none" stroke-width="5"/>
+<polyline points="44,118 110,118" fill="none" stroke-width="5"/>
+<polygon points="118,112 124,124 138,126 128,134 130,148 118,140 106,148 108,134 98,126 112,124" fill="#f075a8" stroke-width="3"/>
+</g></svg>

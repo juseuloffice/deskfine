@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 200" width="300" height="200">
+<title>노트북 거치대</title>
+<g stroke="#1d1d1f" stroke-linejoin="round" stroke-linecap="round">
+<polyline points="70,156 54,190" fill="none" stroke-width="8"/>
+<polyline points="230,156 246,190" fill="none" stroke-width="8"/>
+<polyline points="40,190 260,190" fill="none" stroke-width="8"/>
+<rect x="44" y="12" width="212" height="124" rx="12" fill="#a0a4b8" stroke-width="6"/>
+<rect x="60" y="26" width="180" height="96" rx="6" fill="#63c3e1" stroke-width="5"/>
+<polyline points="76,104 110,76 138,92 178,50 218,62" fill="none" stroke-width="6" stroke="#ffffff"/>
+<ellipse cx="222" cy="44" rx="9" ry="9" fill="#eccf56" stroke-width="4"/>
+<rect x="18" y="134" width="264" height="24" rx="10" fill="#a0a4b8" stroke-width="6"/>
+<rect x="124" y="140" width="52" height="8" rx="4" fill="#1d1d1f" stroke="none"/>
+</g></svg>

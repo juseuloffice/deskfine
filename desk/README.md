@@ -11,7 +11,10 @@
 | `desk/items.json` | 물건 10개의 모양, 색, 상점 링크 이름 |
 | `desk/puzzles/YYYY-MM-DD.json` | 그날의 퍼즐 (출근, 점심, 퇴근 3단계) |
 | `desk/puzzles/sample-2026-12-15.json` | 형식 확인용 샘플 |
-| `tools/validate_desk.js` | 물건 목록과 퍼즐 파일 검사 |
+| `desk/img/<id>.svg` | 물건 그림 10개. 한 칸이 100 x 100 |
+| `desk/preview.html` | 그림을 칸 위에 올려 기본 방향과 90도 돌린 모양을 보는 확인용 페이지 |
+| `tools/desk_art.py` | 물건 그림을 만드는 스크립트 |
+| `tools/validate_desk.js` | 물건 목록, 그림 파일, 퍼즐 파일 검사 |
 
 ## 물건 (items.json)
 
@@ -63,10 +66,21 @@
 - `rule`: 퇴근 단계에만 있는 조건 카드. `edge`는 `top`, `bottom`, `left`, `right`. 그 물건이 해당 끝 줄에 한 칸이라도 닿아야 해요. `who`는 생존기 캐릭터 키, `line`은 30자 안팎.
 - `intro`: 시작 화면 상황 한 줄, 40자 안팎. `intro`와 `rule.line`은 말투 가이드를 따라요.
 
+## 그림 (img/)
+
+- 물건마다 도형 몇 개로 그린 단순한 그림이에요. 사이트처럼 굵은 검은 선에 단색을 써요.
+- 그림은 그 물건이 차지하는 칸 안에만 있어요. ㄱ자 화분, ㄴ자 서류철도 빈 칸에는 그림이 없어요.
+- 그림자는 그림에 넣지 않았어요. 게임 화면에서 `filter: drop-shadow(3px 3px 0 #1d1d1f)`로 붙이면 돌려도 그림자 방향이 같아요.
+- 색이나 모양을 바꾸려면 `tools/desk_art.py`의 ART 부분을 고치고 다시 만들어요. 칸 밖으로 나가면 만들지 않고 알려줘요.
+
+```
+python3 tools/desk_art.py
+```
+
 ## 검사
 
 ```
 node tools/validate_desk.js desk/puzzles/sample-2026-12-15.json
 ```
 
-OK가 나오면 물건 목록과 퍼즐 형식, 정답(겹침, 빈칸, 책상 밖, 조건)이 모두 맞는 거예요.
+OK가 나오면 물건 목록, 그림 파일 크기, 퍼즐 형식, 정답(겹침, 빈칸, 책상 밖, 조건)이 모두 맞는 거예요.
