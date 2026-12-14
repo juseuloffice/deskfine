@@ -1,13 +1,16 @@
 // 자리 맞추기 화면. 놓기 규칙은 logic.js(DeskLogic)에 있어요.
 (function () {
-  const STAGE_NAME = { am: '출근', lunch: '점심', pm: '퇴근' };
+  const STAGE_NAME = { tut: '연습', am: '출근', lunch: '점심', pm: '퇴근' };
+  // 처음 하는 사람용 연습 책상. 2칸 x 3줄이라 팜레스트와 달력을 세워야만 들어가요.
+  const TUT = { key: 'tut', w: 2, h: 3, blocked: [], pieces: ['palmrest', 'calendar', 'mug'] };
+  const TUT_KEY = 'deskfine_desk_tut_done';
   const WHO = { boss: '김부장', ace: '이대리', dev: '이코드', design: '박그림', sales: '최세일', marketer: '강트렌', new: '정신입', realist: '한과장', accounting: '서회계', hr: '하인사', overtime: '박야근', freespirit: '자유영' };
   const EDGE_CHECK = {
     top: (r, c, d) => r === 0, bottom: (r, c, d) => r === d.h - 1,
     left: (r, c, d) => c === 0, right: (r, c, d) => c === d.w - 1
   };
   const $ = id => document.getElementById(id);
-  let items = {}, edges = {}, puzzle = null, desk = null, stageIdx = 0, sel = null, cell = 48;
+  let items = {}, edges = {}, puzzle = null, stages = [], desk = null, stageIdx = 0, sel = null, cell = 48;
   const cleared = new Set();
 
   // 받침에 따라 을/를, 이/가
@@ -61,35 +64,67 @@
     return box;
   }
 
+  function tutDone() {
+    try { return localStorage.getItem(TUT_KEY) === '1'; } catch (e) { return false; }
+  }
+
   function start() {
     $('intro').textContent = puzzle.intro;
+    stages = [TUT].concat(puzzle.stages);
     const tabs = $('stages');
     tabs.textContent = '';
-    puzzle.stages.forEach((s, i) => {
+    stages.forEach((s, i) => {
       const b = document.createElement('button');
       b.type = 'button'; b.setAttribute('role', 'tab');
       b.textContent = STAGE_NAME[s.key] || s.key;
       b.addEventListener('click', () => openStage(i));
       tabs.appendChild(b);
     });
-    openStage(0);
+    // 처음 온 사람은 연습부터, 해 본 사람은 출근 책상부터
+    openStage(tutDone() ? 1 : 0);
   }
 
   function openStage(i) {
     stageIdx = i; sel = null;
-    const s = puzzle.stages[i];
+    const s = stages[i];
     desk = new DeskLogic.Desk(s, items);
     [...$('stages').children].forEach((b, k) => {
       b.setAttribute('aria-selected', k === i ? 'true' : 'false');
-      b.classList.toggle('clear', cleared.has(k));
+      b.classList.toggle('clear', cleared.has(stages[k].key));
     });
     const rule = $('rule');
     if (s.rule) {
       rule.hidden = false;
       rule.textContent = (WHO[s.rule.who] || '') + ': ' + s.rule.line;
     } else rule.hidden = true;
-    say('서랍에서 물건을 고르고, 책상 칸을 눌러 놓아요.');
+    $('next').hidden = true;
+    if (s.key === 'tut') coach();
+    else say('서랍에서 물건을 고르고, 책상 칸을 눌러 놓아요.');
     draw();
+  }
+
+  // 고른 물건이 지금 방향으로 책상 어딘가에 들어가는지
+  function fitsAnywhere(uid) {
+    for (let r = 0; r < desk.h; r++) for (let c = 0; c < desk.w; c++) if (desk.fits(uid, r, c)) return true;
+    return false;
+  }
+
+  // 연습 책상에서만 쓰는 안내. 지금 상태를 보고 다음에 할 일 하나만 알려 줘요.
+  function fitsSomeTurn(uid) {
+    const p = desk.pieces[uid], keep = p.rot;
+    let ok = false;
+    for (let k = 0; k < 4 && !ok; k++) { p.rot = k; ok = fitsAnywhere(uid); }
+    p.rot = keep;
+    return ok;
+  }
+
+  function coach() {
+    const placed = desk.pieces.filter(p => p.placed).length;
+    if (sel !== null && !fitsSomeTurn(sel)) say('남은 자리가 모자라요. 놓은 물건을 눌러 서랍으로 돌려 보내고 다시 놓아 봐요.');
+    else if (sel !== null && !fitsAnywhere(sel)) say('이대로는 안 들어가요. 고른 물건을 한 번 더 눌러 돌려요.');
+    else if (sel !== null) say('이제 책상 칸을 눌러요. 물건 윗부분이 누른 칸에 와요.');
+    else if (!placed) say('연습이에요. 서랍에서 물건 하나를 눌러 골라요.');
+    else say('잘했어요. 놓은 물건을 누르면 서랍으로 돌아와요. 남은 물건도 놓아 봐요.');
   }
 
   function fitCell() {
@@ -140,7 +175,8 @@
       btn.appendChild(label);
       btn.addEventListener('click', () => {
         if (sel === p.uid) { desk.turn(p.uid); } else { sel = p.uid; }
-        say(items[p.id].name + '. 놓을 칸을 눌러요. 한 번 더 누르면 돌려요.');
+        if (stages[stageIdx].key === 'tut') coach();
+        else say(items[p.id].name + '. 놓을 칸을 눌러요. 한 번 더 누르면 돌려요.');
         draw();
       });
       t.appendChild(btn);
@@ -154,7 +190,7 @@
   }
 
   function ruleOk() {
-    const rule = puzzle.stages[stageIdx].rule;
+    const rule = stages[stageIdx].rule;
     if (!rule) return true;
     return desk.pieces.some(p => p.id === rule.item && p.placed &&
       desk.shape(p.uid).some(([dr, dc]) => EDGE_CHECK[rule.edge](p.placed[0] + dr, p.placed[1] + dc, desk)));
@@ -168,7 +204,7 @@
     if (here !== null) {
       // 놓인 물건을 누르면 서랍으로 돌아가고, 바로 다시 고른 상태가 돼요.
       desk.pickUp(here); sel = here;
-      say(josa(items[desk.pieces[here].id].name, '을를') + ' 다시 집었어요.');
+      say(josa(items[desk.pieces[here].id].name, '을를') + ' 다시 집었어요. 다른 칸을 누르거나 돌려 봐요.');
       draw(); return;
     }
     if (desk.isBlocked(r, c)) { say('택배 상자 자리는 비워 둬야 해요.'); return; }
@@ -178,24 +214,42 @@
     sel = null;
     draw();
     if (desk.done()) {
-      if (ruleOk()) {
-        cleared.add(stageIdx);
-        [...$('stages').children][stageIdx].classList.add('clear');
-        say((STAGE_NAME[puzzle.stages[stageIdx].key] || '') + ' 책상 정리 끝!', true);
-      } else {
-        const rule = puzzle.stages[stageIdx].rule;
+      if (ruleOk()) clear();
+      else {
+        const rule = stages[stageIdx].rule;
         say('다 채웠는데 ' + josa(items[rule.item].name, '이가') + ' ' + edges[rule.edge] + '에 없어요.');
       }
-    } else say('좋아요. 다음 물건을 골라요.');
+    } else if (stages[stageIdx].key === 'tut') coach();
+    else say('좋아요. 다음 물건을 골라요.');
+  }
+
+  function clear() {
+    const s = stages[stageIdx], nxt = stages[stageIdx + 1];
+    cleared.add(s.key);
+    [...$('stages').children][stageIdx].classList.add('clear');
+    if (s.key === 'tut') {
+      try { localStorage.setItem(TUT_KEY, '1'); } catch (e) { /* 저장 못 해도 게임은 그대로 */ }
+      say('연습 끝! 상자 칸만 빼고 빈칸 없이 채우면 한 단계 끝이에요.', true);
+    } else say(STAGE_NAME[s.key] + ' 책상 정리 끝!', true);
+    if (nxt) {
+      $('next').textContent = STAGE_NAME[nxt.key] + ' 책상으로';
+      $('next').hidden = false;
+    }
   }
 
   $('board').addEventListener('click', onBoard);
   $('turn').addEventListener('click', () => {
     if (sel === null) return;
     desk.turn(sel);
+    if (stages[stageIdx].key === 'tut') coach();
     draw();
   });
-  $('reset').addEventListener('click', () => { desk.reset(); sel = null; say('처음부터 다시 해요.'); draw(); });
+  $('reset').addEventListener('click', () => {
+    desk.reset(); sel = null; $('next').hidden = true;
+    if (stages[stageIdx].key === 'tut') coach(); else say('처음부터 다시 해요.');
+    draw();
+  });
+  $('next').addEventListener('click', () => { if (stageIdx + 1 < stages.length) openStage(stageIdx + 1); });
   let rt;
   window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => desk && draw(), 150); });
   load();

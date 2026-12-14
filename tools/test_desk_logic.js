@@ -48,5 +48,13 @@ p.stages.forEach(s => {
   ok(d.pieces.every(pc => !pc.placed && pc.rot === 0) && !Object.keys(d.grid).length, tag + '처음부터');
 });
 
+// 연습 책상(game.js의 TUT): 2칸 x 3줄. 팜레스트를 세우지 않으면 못 놓고, 세우면 다 채워져요.
+{
+  const tut = new Desk({ w: 2, h: 3, blocked: [], pieces: ['palmrest', 'calendar', 'mug'] }, items);
+  ok(!tut.place(0, 0, 0), '연습: 팜레스트가 누운 채로 들어감');
+  tut.turn(0); tut.turn(1);
+  ok(tut.place(0, 0, 0) && tut.place(1, 0, 1) && tut.place(2, 2, 1) && tut.done(), '연습 책상을 다 채우지 못함');
+}
+
 console.log(errs.length ? 'FAIL ' + errs.join(' / ') : 'OK');
 process.exit(errs.length ? 1 : 0);
