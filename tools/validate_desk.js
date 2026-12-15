@@ -57,6 +57,9 @@ const file = process.argv[2];
 if (file) {
   const p = JSON.parse(fs.readFileSync(file, 'utf8'));
   if (!/^\d{4}-\d{2}-\d{2}$/.test(p.date || '')) errs.push('date');
+  const base = path.basename(file, '.json');
+  if (/^\d{4}-\d{2}-\d{2}$/.test(base) && base !== p.date) errs.push('파일 이름과 date가 다름');
+  if (p.level !== undefined && ![1, 2, 3, 4, 5].includes(p.level)) errs.push('level은 1~5');
   if (!p.intro || p.intro.length > 40) errs.push('intro 길이');
   const keys = (p.stages || []).map(s => s.key);
   if (keys.join(',') !== 'am,lunch,pm') errs.push('stages 순서는 am,lunch,pm');
@@ -65,6 +68,7 @@ if (file) {
     if (!spec) return;
     const tag = '[' + s.key + '] ';
     if (s.w !== spec.w || s.h !== spec.h) errs.push(tag + '책상 크기');
+    if (s.ways !== undefined && !(Number.isInteger(s.ways) && s.ways >= 1)) errs.push(tag + 'ways는 1 이상');
     if (!Array.isArray(s.pieces) || s.pieces.length < spec.min || s.pieces.length > spec.max) errs.push(tag + '물건 수');
     (s.pieces || []).forEach(id => { if (!byId[id]) errs.push(tag + '없는 물건 ' + id); });
     const nIrr = (s.pieces || []).filter(id => byId[id] && isIrregular(byId[id])).length;

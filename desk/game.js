@@ -11,6 +11,8 @@
   };
   const $ = id => document.getElementById(id);
   let items = {}, edges = {}, puzzle = null, stages = [], desk = null, stageIdx = 0, sel = null, cell = 48;
+  let cellEls = [], drag = null, justDragged = false;
+  const DRAG_START = 8; // 손가락이 이만큼(px) 움직여야 끌기로 봐요. 그보다 적으면 그냥 누르기.
   const cleared = new Set();
 
   // 받침에 따라 을/를, 이/가
@@ -32,7 +34,8 @@
     if (window.DESK_DATA) {
       window.DESK_DATA.items.items.forEach(it => { items[it.id] = it; });
       edges = window.DESK_DATA.items.rules.edges;
-      puzzle = window.DESK_DATA.puzzle; start();
+      const all = window.DESK_DATA.puzzles || {};
+      puzzle = all[want] || window.DESK_DATA.puzzle; start();
       return Promise.resolve();
     }
     return fetch('items.json').then(r => r.json()).then(data => {
@@ -99,7 +102,7 @@
     } else rule.hidden = true;
     $('next').hidden = true;
     if (s.key === 'tut') coach();
-    else say('서랍에서 물건을 고르고, 책상 칸을 눌러 놓아요.');
+    else say('물건을 책상으로 끌어다 놓거나, 고른 뒤 칸을 눌러 놓아요.');
     draw();
   }
 
@@ -122,9 +125,9 @@
     const placed = desk.pieces.filter(p => p.placed).length;
     if (sel !== null && !fitsSomeTurn(sel)) say('남은 자리가 모자라요. 놓은 물건을 눌러 서랍으로 돌려 보내고 다시 놓아 봐요.');
     else if (sel !== null && !fitsAnywhere(sel)) say('이대로는 안 들어가요. 고른 물건을 한 번 더 눌러 돌려요.');
-    else if (sel !== null) say('이제 책상 칸을 눌러요. 물건 윗부분이 누른 칸에 와요.');
+    else if (sel !== null) say('이제 책상으로 끌어다 놓거나 칸을 눌러요. 물건 윗부분이 누른 칸에 와요.');
     else if (!placed) say('연습이에요. 서랍에서 물건 하나를 눌러 골라요.');
-    else say('잘했어요. 놓은 물건을 누르면 서랍으로 돌아와요. 남은 물건도 놓아 봐요.');
+    else say('잘했어요. 놓은 물건은 끌어서 옮기거나, 누르면 서랍으로 돌아와요.');
   }
 
   function fitCell() {
@@ -138,11 +141,16 @@
     b.textContent = '';
     b.style.width = desk.w * cell + 'px';
     b.style.height = desk.h * cell + 'px';
-    for (let r = 0; r < desk.h; r++) for (let c = 0; c < desk.w; c++) {
-      const d = document.createElement('div');
-      d.className = 'cell' + (desk.isBlocked(r, c) ? ' box' : '');
-      d.style.cssText = 'left:' + c * cell + 'px;top:' + r * cell + 'px;width:' + cell + 'px;height:' + cell + 'px';
-      b.appendChild(d);
+    cellEls = [];
+    for (let r = 0; r < desk.h; r++) {
+      cellEls.push([]);
+      for (let c = 0; c < desk.w; c++) {
+        const d = document.createElement('div');
+        d.className = 'cell' + (desk.isBlocked(r, c) ? ' box' : '');
+        d.style.cssText = 'left:' + c * cell + 'px;top:' + r * cell + 'px;width:' + cell + 'px;height:' + cell + 'px';
+        b.appendChild(d);
+        cellEls[r].push(d);
+      }
     }
     desk.pieces.forEach(p => {
       if (!p.placed) return;
@@ -173,7 +181,9 @@
       btn.appendChild(a);
       const label = document.createElement('span'); label.textContent = items[p.id].name;
       btn.appendChild(label);
+      btn.addEventListener('pointerdown', e => dragPrepare(e, p.uid, 'tray'));
       btn.addEventListener('click', () => {
+        if (justDragged) { justDragged = false; return; }
         if (sel === p.uid) { desk.turn(p.uid); } else { sel = p.uid; }
         if (stages[stageIdx].key === 'tut') coach();
         else say(items[p.id].name + '. 놓을 칸을 눌러요. 한 번 더 누르면 돌려요.');
@@ -197,6 +207,7 @@
   }
 
   function onBoard(e) {
+    if (justDragged) { justDragged = false; return; }
     const rect = $('board').getBoundingClientRect();
     const c = Math.floor((e.clientX - rect.left - 3) / cell), r = Math.floor((e.clientY - rect.top - 3) / cell);
     if (r < 0 || c < 0 || r >= desk.h || c >= desk.w) return;
@@ -212,6 +223,10 @@
     const [r0, c0] = desk.spotFor(sel, r, c);
     if (!desk.place(sel, r0, c0)) { say('여기는 안 들어가요. 돌려 보거나 다른 칸을 눌러요.'); return; }
     sel = null;
+    afterPlace();
+  }
+
+  function afterPlace() {
     draw();
     if (desk.done()) {
       if (ruleOk()) clear();
@@ -222,6 +237,106 @@
     } else if (stages[stageIdx].key === 'tut') coach();
     else say('좋아요. 다음 물건을 골라요.');
   }
+
+  // ---- 끌어다 놓기 ----
+  // 서랍의 물건이나 책상에 놓인 물건을 손가락(마우스)으로 끌어 책상 칸에 놓아요.
+  // 조금만 움직이고 떼면 지금처럼 '누르기'로 처리해요.
+  function dragPrepare(e, uid, from) {
+    if (e.button !== undefined && e.button !== 0) return;
+    drag = { uid, from, pid: e.pointerId, x: e.clientX, y: e.clientY, touch: e.pointerType === 'touch', on: false, ghost: null, spot: null };
+    // 놓인 물건을 잡았을 때는 잡은 자리가 물건 안에서 그대로 유지되게 해요.
+    if (from === 'board') {
+      const p = desk.pieces[uid], rect = boardRect();
+      drag.dx = e.clientX - (rect.left + p.placed[1] * cell);
+      drag.dy = e.clientY - (rect.top + p.placed[0] * cell);
+    }
+  }
+
+  function boardRect() {
+    const r = $('board').getBoundingClientRect();
+    return { left: r.left + 3, top: r.top + 3 }; // 테두리 3px 안쪽이 칸의 시작
+  }
+
+  function dragBegin() {
+    const p = desk.pieces[drag.uid];
+    if (drag.from === 'board') desk.pickUp(drag.uid);
+    sel = drag.uid;
+    if (drag.from === 'tray') {
+      // 서랍에서 꺼낼 때는 물건 첫 칸 가운데를 손가락에 맞추고, 손가락에 가리지 않게 조금 위로 띄워요.
+      const [ar, ac] = desk.shape(drag.uid)[0];
+      drag.dx = (ac + 0.5) * cell;
+      drag.dy = (ar + 0.5) * cell + (drag.touch ? cell * 0.7 : 0);
+    }
+    drag.on = true;
+    // 끄는 동안 손가락 움직임을 계속 받도록 잡아 둬요. 서랍과 책상은 다시 그려도 그대로 남는 요소예요.
+    try { $(drag.from === 'board' ? 'board' : 'tray').setPointerCapture(drag.pid); } catch (err) { /* 못 잡아도 window에서 받아요 */ }
+    draw();
+    const g = artNode(p.id, p.rot, cell);
+    g.className = 'ghost';
+    document.body.appendChild(g);
+    drag.ghost = g;
+  }
+
+  function dragMove(e) {
+    if (!drag) return;
+    if (!drag.on) {
+      if (Math.abs(e.clientX - drag.x) + Math.abs(e.clientY - drag.y) < DRAG_START) return;
+      dragBegin();
+    }
+    if (e.cancelable) e.preventDefault();
+    const gx = e.clientX - drag.dx, gy = e.clientY - drag.dy;
+    drag.ghost.style.left = gx + 'px';
+    drag.ghost.style.top = gy + 'px';
+    // 그림의 왼쪽 위가 가장 가까운 칸에 놓인다고 보고, 들어가는 자리면 분홍, 아니면 회색으로 보여 줘요.
+    const rect = boardRect();
+    const r0 = Math.round((gy - rect.top) / cell), c0 = Math.round((gx - rect.left) / cell);
+    drag.spot = [r0, c0];
+    mark(r0, c0);
+  }
+
+  function mark(r0, c0) {
+    cellEls.forEach(row => row.forEach(d => { d.classList.remove('hint'); d.classList.remove('bad'); }));
+    if (r0 === null) return;
+    const shape = desk.shape(drag.uid);
+    const inside = shape.some(([dr, dc]) => r0 + dr >= 0 && c0 + dc >= 0 && r0 + dr < desk.h && c0 + dc < desk.w);
+    if (!inside) { drag.spot = null; return; }
+    const cls = desk.fits(drag.uid, r0, c0) ? 'hint' : 'bad';
+    shape.forEach(([dr, dc]) => { const row = cellEls[r0 + dr]; if (row && row[c0 + dc]) row[c0 + dc].classList.add(cls); });
+  }
+
+  function dragEnd(e, cancel) {
+    if (!drag) return;
+    const d = drag;
+    drag = null;
+    if (!d.on) {
+      // 거의 안 움직였으면 누르기예요. 책상 위 물건은 click으로 처리돼요.
+      return;
+    }
+    justDragged = true;
+    setTimeout(() => { justDragged = false; }, 400);
+    if (d.ghost && d.ghost.parentNode) d.ghost.parentNode.removeChild(d.ghost);
+    const name = items[desk.pieces[d.uid].id].name;
+    if (!cancel && d.spot && desk.place(d.uid, d.spot[0], d.spot[1])) {
+      sel = null;
+      afterPlace();
+      return;
+    }
+    // 못 놓으면 서랍으로 돌아가고 고른 상태로 남아요. 돌리기 버튼으로 돌린 뒤 다시 끌면 돼요.
+    draw();
+    say(d.spot && !cancel ? '여기는 안 들어가요. ' + josa(name, '을를') + ' 돌려 보거나 다른 자리로 끌어 봐요.'
+      : josa(name, '을를') + ' 서랍에 넣어 뒀어요. 책상 칸 위에서 손을 떼면 놓여요.');
+  }
+
+  $('board').addEventListener('pointerdown', e => {
+    const rect = boardRect();
+    const c = Math.floor((e.clientX - rect.left) / cell), r = Math.floor((e.clientY - rect.top) / cell);
+    if (r < 0 || c < 0 || r >= desk.h || c >= desk.w) return;
+    const here = desk.at(r, c);
+    if (here !== null) dragPrepare(e, here, 'board');
+  });
+  window.addEventListener('pointermove', dragMove, { passive: false });
+  window.addEventListener('pointerup', e => dragEnd(e, false));
+  window.addEventListener('pointercancel', e => dragEnd(e, true));
 
   function clear() {
     const s = stages[stageIdx], nxt = stages[stageIdx + 1];

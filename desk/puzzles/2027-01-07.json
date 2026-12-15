@@ -1,0 +1,263 @@
+{
+ "date": "2027-01-07",
+ "level": 4,
+ "intro": "목요일 아침. 이대리 책상에 택배 상자가 올라왔다.",
+ "stages": [
+  {
+   "key": "am",
+   "w": 5,
+   "h": 5,
+   "blocked": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     4
+    ],
+    [
+     4,
+     0
+    ]
+   ],
+   "pieces": [
+    "keyboard",
+    "laptop",
+    "laptop",
+    "postit",
+    "timer"
+   ],
+   "solution": [
+    {
+     "id": "laptop",
+     "rot": 3,
+     "r": 0,
+     "c": 2
+    },
+    {
+     "id": "laptop",
+     "rot": 3,
+     "r": 1,
+     "c": 0
+    },
+    {
+     "id": "keyboard",
+     "rot": 1,
+     "r": 1,
+     "c": 4
+    },
+    {
+     "id": "postit",
+     "rot": 0,
+     "r": 3,
+     "c": 2
+    },
+    {
+     "id": "timer",
+     "rot": 0,
+     "r": 4,
+     "c": 1
+    }
+   ],
+   "ways": 4
+  },
+  {
+   "key": "lunch",
+   "w": 6,
+   "h": 6,
+   "blocked": [
+    [
+     0,
+     0
+    ],
+    [
+     1,
+     0
+    ],
+    [
+     3,
+     1
+    ],
+    [
+     5,
+     0
+    ],
+    [
+     5,
+     1
+    ]
+   ],
+   "pieces": [
+    "laptop",
+    "laptop",
+    "laptop",
+    "laptop",
+    "palmrest",
+    "plant",
+    "timer"
+   ],
+   "solution": [
+    {
+     "id": "laptop",
+     "rot": 3,
+     "r": 0,
+     "c": 1
+    },
+    {
+     "id": "laptop",
+     "rot": 2,
+     "r": 0,
+     "c": 3
+    },
+    {
+     "id": "palmrest",
+     "rot": 3,
+     "r": 2,
+     "c": 0
+    },
+    {
+     "id": "laptop",
+     "rot": 2,
+     "r": 2,
+     "c": 3
+    },
+    {
+     "id": "plant",
+     "rot": 1,
+     "r": 3,
+     "c": 1
+    },
+    {
+     "id": "laptop",
+     "rot": 0,
+     "r": 4,
+     "c": 3
+    },
+    {
+     "id": "timer",
+     "rot": 1,
+     "r": 5,
+     "c": 2
+    }
+   ],
+   "ways": 11
+  },
+  {
+   "key": "pm",
+   "w": 7,
+   "h": 7,
+   "blocked": [
+    [
+     0,
+     3
+    ],
+    [
+     0,
+     4
+    ],
+    [
+     4,
+     0
+    ],
+    [
+     4,
+     1
+    ],
+    [
+     4,
+     2
+    ],
+    [
+     4,
+     3
+    ]
+   ],
+   "pieces": [
+    "binder",
+    "keyboard",
+    "laptop",
+    "laptop",
+    "laptop",
+    "laptop",
+    "laptop",
+    "mug",
+    "plant",
+    "timer"
+   ],
+   "solution": [
+    {
+     "id": "laptop",
+     "rot": 0,
+     "r": 0,
+     "c": 0
+    },
+    {
+     "id": "laptop",
+     "rot": 1,
+     "r": 0,
+     "c": 5
+    },
+    {
+     "id": "laptop",
+     "rot": 3,
+     "r": 1,
+     "c": 3
+    },
+    {
+     "id": "laptop",
+     "rot": 0,
+     "r": 2,
+     "c": 0
+    },
+    {
+     "id": "laptop",
+     "rot": 1,
+     "r": 3,
+     "c": 5
+    },
+    {
+     "id": "binder",
+     "rot": 3,
+     "r": 4,
+     "c": 2
+    },
+    {
+     "id": "plant",
+     "rot": 3,
+     "r": 5,
+     "c": 0
+    },
+    {
+     "id": "keyboard",
+     "rot": 0,
+     "r": 6,
+     "c": 1
+    },
+    {
+     "id": "mug",
+     "rot": 2,
+     "r": 6,
+     "c": 5
+    },
+    {
+     "id": "timer",
+     "rot": 2,
+     "r": 6,
+     "c": 6
+    }
+   ],
+   "ways": 72,
+   "rule": {
+    "item": "plant",
+    "edge": "left",
+    "who": "design",
+    "line": "화분은 왼쪽 끝 줄. 햇빛 받아야 해."
+   }
+  }
+ ]
+}
