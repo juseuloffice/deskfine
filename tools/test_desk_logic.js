@@ -88,6 +88,15 @@ ok(slow < 2000, '힌트 계산이 2초 넘게 걸림 (' + slow + 'ms)');
   ok(d.solve() === null, '막힌 상태를 불가능으로 판단');
 }
 console.log('slowest solve ' + slow + 'ms');
+// 결과 유형
+{
+  const t = st => L.resultType(Object.assign({ finished: true, ms: 120000, hints: 0, backs: 0 }, st)).name;
+  ok(t({ finished: false }) === '내일 정리할 형', '유형: 못 끝냄');
+  ok(t({ hints: 2 }) === '힌트 애용형', '유형: 힌트 2번');
+  ok(t({ backs: 1 }) === '칼정리러', '유형: 거의 안 듦');
+  ok(t({ backs: 6, ms: 400000 }) === '끝까지 붙잡는 형', '유형: 힌트 없이 오래');
+  ok(t({ backs: 6, hints: 1 }) === '일단 올리는 형', '유형: 많이 옮김');
+}
 
 console.log(errs.length ? 'FAIL ' + errs.join(' / ') : 'OK');
 process.exit(errs.length ? 1 : 0);

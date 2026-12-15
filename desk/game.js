@@ -13,7 +13,10 @@
   let items = {}, edges = {}, puzzle = null, stages = [], desk = null, stageIdx = 0, sel = null, cell = 48;
   let cellEls = [], drag = null, justDragged = false;
   // 오늘 기록: 단계별 걸린 시간(ms)과 힌트 수. 이 브라우저에 날짜별로 저장해요.
-  let rec = { done: {}, acc: {}, hints: {} }, running = null, ticker = null;
+  let rec = { done: {}, acc: {}, hints: {}, backs: {}, layout: {} }, running = null, ticker = null;
+  let links = {};
+  const KEYS = ['am', 'lunch', 'pm'];
+  const SITE = 'https://www.deskfine.com/desk/';
   const REAL = k => k !== 'tut';
   const DRAG_START = 8; // 손가락이 이만큼(px) 움직여야 끌기로 봐요. 그보다 적으면 그냥 누르기.
   const cleared = new Set();
@@ -37,6 +40,7 @@
     if (window.DESK_DATA) {
       window.DESK_DATA.items.items.forEach(it => { items[it.id] = it; });
       edges = window.DESK_DATA.items.rules.edges;
+      links = window.DESK_DATA.links || {};
       const all = window.DESK_DATA.puzzles || {};
       puzzle = all[want] || window.DESK_DATA.puzzle; start();
       return Promise.resolve();
@@ -44,6 +48,7 @@
     return fetch('items.json').then(r => r.json()).then(data => {
       data.items.forEach(it => { items[it.id] = it; });
       edges = data.rules.edges;
+      fetch('../links.json').then(r => r.json()).then(l => { links = l; }).catch(() => { /* 링크 없이도 결과는 보여요 */ });
       return fetch('puzzles/' + want + '.json').then(r => r.ok ? r.json() : fetch('puzzles/sample-2026-12-15.json').then(r2 => r2.json()));
     }).then(p => { puzzle = p; start(); })
       .catch(() => { $('intro').textContent = '책상을 불러오지 못했어요. 잠시 뒤에 다시 열어 주세요.'; });
@@ -76,7 +81,7 @@
 
   function recKey() { return 'deskfine_desk_' + puzzle.date; }
   function loadRec() {
-    try { const v = JSON.parse(localStorage.getItem(recKey()) || 'null'); if (v && v.done) rec = Object.assign({ acc: {}, hints: {} }, v); } catch (e) { /* 기록 없이 시작 */ }
+    try { const v = JSON.parse(localStorage.getItem(recKey()) || 'null'); if (v && v.done) rec = Object.assign({ acc: {}, hints: {}, backs: {}, layout: {} }, v); } catch (e) { /* 기록 없이 시작 */ }
     Object.keys(rec.done).forEach(k => cleared.add(k));
   }
   function saveRec() {
@@ -152,6 +157,13 @@
     else say('물건을 책상으로 끌어다 놓거나, 고른 뒤 칸을 눌러 놓아요.');
     draw();
     showClock();
+    updateEnd();
+  }
+
+  function updateEnd() {
+    const n = KEYS.filter(k => rec.done[k]).length;
+    $('resbtn').hidden = n < 3;
+    $('quit').hidden = n === 0 || n === 3;
   }
 
   // 고른 물건이 지금 방향으로 책상 어딘가에 들어가는지
@@ -262,7 +274,7 @@
     const here = desk.at(r, c);
     if (here !== null) {
       // 놓인 물건을 누르면 서랍으로 돌아가고, 바로 다시 고른 상태가 돼요.
-      desk.pickUp(here); sel = here;
+      desk.pickUp(here); sel = here; countBack();
       say(josa(items[desk.pieces[here].id].name, '을를') + ' 다시 집었어요. 다른 칸을 누르거나 돌려 봐요.');
       draw(); return;
     }
@@ -291,6 +303,12 @@
   // 지금 상태로 안 풀리면 자리를 바꿔야 할 물건을 알려 줘요.
   function showCells(uid, r0, c0, cls) {
     desk.shape(uid).forEach(([dr, dc]) => { const row = cellEls[r0 + dr]; if (row && row[c0 + dc]) row[c0 + dc].classList.add(cls); });
+  }
+
+  // 놓은 물건을 다시 든 횟수(결과 유형에 써요)
+  function countBack() {
+    const k = stages[stageIdx].key;
+    if (REAL(k) && !rec.done[k]) { rec.backs[k] = (rec.backs[k] || 0) + 1; saveRec(); }
   }
 
   function hint() {
@@ -329,6 +347,232 @@
     say('지금은 힌트를 못 찾았어요. 놓은 물건을 하나 빼고 다시 눌러 봐요.');
   }
 
+  // ---- 결과 화면 ----
+  function stats() {
+    const done = KEYS.filter(k => rec.done[k]);
+    return {
+      finished: done.length === 3,
+      ms: done.reduce((n, k) => n + rec.done[k].ms, 0),
+      hints: KEYS.reduce((n, k) => n + (rec.done[k] ? rec.done[k].hints : (rec.hints[k] || 0)), 0),
+      backs: KEYS.reduce((n, k) => n + (rec.done[k] ? (rec.done[k].backs || 0) : (rec.backs[k] || 0)), 0)
+    };
+  }
+
+  function dateLabel() {
+    const [y, m, d] = puzzle.date.split('-').map(Number);
+    const dow = '일월화수목금토'[new Date(Date.UTC(y, m - 1, d)).getUTCDay()];
+    return { long: m + '월 ' + d + '일 ' + dow + '요일', short: m + '/' + d };
+  }
+
+  function timesLine() {
+    return KEYS.map(k => STAGE_NAME[k] + ' ' + (rec.done[k] ? fmt(rec.done[k].ms) : '못 함')).join(' ');
+  }
+
+  // 결과 그림에 쓸 책상: 퇴근 책상을 끝냈으면 퇴근, 아니면 마지막으로 끝낸 책상
+  function shownStage() {
+    const k = ['pm', 'lunch', 'am'].find(x => rec.done[x] && rec.layout[x]);
+    return k ? { stage: stages.find(s => s.key === k), layout: rec.layout[k] } : null;
+  }
+
+  function el(tag, cls, text) {
+    const e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text !== undefined) e.textContent = text;
+    return e;
+  }
+
+  function miniDesk(stage, layout, size) {
+    const b = el('div', 'board mini');
+    b.style.width = stage.w * size + 'px'; b.style.height = stage.h * size + 'px';
+    (stage.blocked || []).forEach(([r, c]) => {
+      const d = el('div', 'cell box');
+      d.style.cssText = 'left:' + c * size + 'px;top:' + r * size + 'px;width:' + size + 'px;height:' + size + 'px';
+      b.appendChild(d);
+    });
+    layout.forEach(p => {
+      const n = artNode(p.id, p.rot, size); n.className = 'piece';
+      n.style.left = p.c * size + 'px'; n.style.top = p.r * size + 'px';
+      b.appendChild(n);
+    });
+    return b;
+  }
+
+  function showResult() {
+    pauseClock();
+    const st = stats(), ty = DeskLogic.resultType(st), dl = dateLabel();
+    const box = $('result');
+    box.textContent = '';
+    box.appendChild(el('p', 'rdate', dl.long + ' 자리 맞추기'));
+    box.appendChild(el('h2', 'rtype', ty.name));
+    box.appendChild(el('p', 'rline', ty.line));
+    const times = el('div', 'rtimes');
+    KEYS.forEach(k => {
+      const c = el('div', 'rcell' + (rec.done[k] ? '' : ' miss'));
+      c.appendChild(el('span', '', STAGE_NAME[k]));
+      c.appendChild(el('b', '', rec.done[k] ? fmt(rec.done[k].ms) : '못 함'));
+      times.appendChild(c);
+    });
+    if (st.finished) {
+      const c = el('div', 'rcell total');
+      c.appendChild(el('span', '', '합계')); c.appendChild(el('b', '', fmt(st.ms)));
+      times.appendChild(c);
+    }
+    box.appendChild(times);
+    box.appendChild(el('p', 'rsub', '힌트 ' + st.hints + '번, 놓은 물건 다시 든 횟수 ' + st.backs + '번'));
+    const sh = shownStage();
+    if (sh) {
+      const size = Math.max(28, Math.min(44, Math.floor((Math.min($('game').clientWidth, 560) - 40) / sh.stage.w)));
+      const wrap = el('div', 'boardwrap'); wrap.appendChild(miniDesk(sh.stage, sh.layout, size));
+      box.appendChild(wrap);
+    }
+    const share = el('div', 'tools rshare');
+    const b1 = el('button', 'go', '결과 이미지 공유'); b1.type = 'button'; b1.id = 'shimg';
+    const b2 = el('button', '', '기록 보내기'); b2.type = 'button'; b2.id = 'shtxt';
+    b1.addEventListener('click', () => shareImage(b1));
+    b2.addEventListener('click', () => shareText(b2));
+    share.appendChild(b1); share.appendChild(b2);
+    box.appendChild(share);
+    // 오늘 퍼즐에 나온 물건 중 상점에 있는 것
+    const seen = new Set();
+    const shop = [];
+    puzzle.stages.forEach(s => s.pieces.forEach(id => {
+      const it = items[id];
+      if (seen.has(id) || !it || !it.link || !links[it.link]) return;
+      seen.add(id); shop.push(it);
+    }));
+    if (shop.length) {
+      box.appendChild(el('h3', 'rh', '오늘 책상에 올라간 물건'));
+      const ul = el('ul', 'ritems');
+      shop.forEach(it => {
+        const li = el('li'), a = el('a', '', it.link);
+        a.href = links[it.link]; a.target = '_blank'; a.rel = 'sponsored noopener';
+        const art = artNode(it.id, 0, 22); art.className = 'art';
+        a.insertBefore ? a.insertBefore(art, a.firstChild) : a.appendChild(art);
+        li.appendChild(a); ul.appendChild(li);
+      });
+      box.appendChild(ul);
+      box.appendChild(el('p', 'disc', '이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.'));
+    }
+    const more = el('div', 'tools rmore');
+    const g = el('a', 'btn', '직장인 생존기도 해보기'); g.href = '../game.html';
+    const back = el('button', 'alt', '책상으로 돌아가기'); back.type = 'button';
+    back.addEventListener('click', () => { box.hidden = true; $('play').hidden = false; });
+    more.appendChild(g); more.appendChild(back);
+    box.appendChild(more);
+    $('play').hidden = true;
+    box.hidden = false;
+    if (box.scrollIntoView) box.scrollIntoView({ block: 'start' });
+  }
+
+  function shareText(btn) {
+    const ty = DeskLogic.resultType(stats()), url = SITE + '?d=' + puzzle.date;
+    const text = 'deskfine 자리 맞추기 ' + dateLabel().short + '\n' + timesLine() + '\n' + ty.name + '\n같은 책상으로 도전해 봐요';
+    const old = btn.textContent;
+    const done = t => { btn.textContent = t; setTimeout(() => { btn.textContent = old; }, 2500); };
+    Promise.resolve().then(() => {
+      if (navigator.share) return navigator.share({ title: '자리 맞추기', text, url }).then(() => true);
+      return false;
+    }).catch(err => (err && err.name === 'AbortError') ? true : false).then(shared => {
+      if (shared) return;
+      const all = text + '\n' + url;
+      (navigator.clipboard ? navigator.clipboard.writeText(all) : Promise.reject()).then(() => done('기록을 복사했어요'), () => done('복사가 안 돼요. 화면을 캡처해 주세요'));
+    });
+  }
+
+  // 결과 이미지: 생존기 결과 공유와 같은 방식(캔버스 → 파일 공유, 안 되면 저장)
+  function loadImg(src) {
+    return new Promise(res => { const i = new Image(); i.onload = () => res(i); i.onerror = () => res(null); i.src = src; });
+  }
+  function rr(g, x, y, w, h, r) { g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath(); }
+  function wrapText(g, t, x, y, mw, lh) {
+    let line = '';
+    for (const ch of t) { const tt = line + ch; if (g.measureText(tt).width > mw && line) { g.fillText(line, x, y); y += lh; line = ch; } else line = tt; }
+    g.fillText(line, x, y); return y + lh;
+  }
+
+  function resultCanvas() {
+    const st = stats(), ty = DeskLogic.resultType(st), dl = dateLabel(), sh = shownStage();
+    const W = 720, H = 1080, c = document.createElement('canvas');
+    c.width = W; c.height = H;
+    const g = c.getContext('2d'), F = '"맑은 고딕","Malgun Gothic",sans-serif', INK = '#1d1d1f';
+    g.fillStyle = '#eccf56'; g.fillRect(0, 0, W, H);
+    g.fillStyle = INK; rr(g, 38, 38, W - 68, H - 68, 26); g.fill();
+    g.fillStyle = '#fff'; rr(g, 30, 30, W - 68, H - 68, 26); g.fill(); g.lineWidth = 5; g.strokeStyle = INK; g.stroke();
+    g.textAlign = 'center'; g.fillStyle = INK;
+    g.font = '900 46px ' + F; g.fillText('자리 맞추기', W / 2, 108);
+    g.font = '700 24px ' + F; g.fillStyle = '#555'; g.fillText(dl.long, W / 2, 148);
+    let y = 180;
+    const jobs = [];
+    if (sh) {
+      const S = Math.floor(Math.min(500 / sh.stage.w, 460 / sh.stage.h));
+      const bw = sh.stage.w * S, bh = sh.stage.h * S, x0 = (W - bw) / 2;
+      g.fillStyle = INK; rr(g, x0 + 3, y + 7, bw + 6, bh + 6, 12); g.fill();
+      g.fillStyle = '#fbf0c4'; rr(g, x0 - 3, y + 1, bw + 6, bh + 6, 12); g.fill(); g.lineWidth = 4; g.stroke();
+      const top = y + 4;
+      g.strokeStyle = '#e6d58f'; g.lineWidth = 1;
+      for (let r = 0; r < sh.stage.h; r++) for (let cc = 0; cc < sh.stage.w; cc++) g.strokeRect(x0 + cc * S, top + r * S, S, S);
+      (sh.stage.blocked || []).forEach(([r, cc]) => {
+        g.fillStyle = '#c89b63'; rr(g, x0 + cc * S + 2, top + r * S + 2, S - 4, S - 4, 6); g.fill();
+        g.fillStyle = '#e9c58f'; g.fillRect(x0 + cc * S + S * 0.44, top + r * S + 2, S * 0.12, S - 4);
+        g.strokeStyle = INK; g.lineWidth = 3; rr(g, x0 + cc * S + 2, top + r * S + 2, S - 4, S - 4, 6); g.stroke();
+      });
+      sh.layout.forEach(p => {
+        const it = items[p.id];
+        const rows = 1 + Math.max(...it.cells.map(q => q[0])), cols = 1 + Math.max(...it.cells.map(q => q[1]));
+        jobs.push(loadImg((window.DESK_ART && window.DESK_ART[p.id]) || 'img/' + p.id + '.svg').then(img => ({ img, rows, cols, rot: p.rot, x: x0 + p.c * S, y: top + p.r * S })));
+      });
+      y = top + bh + 64;
+      return Promise.all(jobs).then(list => {
+        g.shadowColor = INK; g.shadowOffsetX = 4; g.shadowOffsetY = 4; g.shadowBlur = 0;
+        list.forEach(a => {
+          if (!a.img) return;
+          g.save(); g.translate(a.x, a.y);
+          if (a.rot === 1) { g.translate(a.rows * S, 0); g.rotate(Math.PI / 2); }
+          else if (a.rot === 2) { g.translate(a.cols * S, a.rows * S); g.rotate(Math.PI); }
+          else if (a.rot === 3) { g.translate(0, a.cols * S); g.rotate(-Math.PI / 2); }
+          g.drawImage(a.img, 0, 0, a.cols * S, a.rows * S);
+          g.restore();
+        });
+        g.shadowColor = 'transparent';
+        return finish(y);
+      });
+    }
+    return Promise.resolve(finish(y + 20));
+
+    function finish(yy) {
+      g.textAlign = 'center'; g.fillStyle = INK;
+      g.font = '900 44px ' + F; g.fillText(ty.name, W / 2, yy);
+      g.font = '600 24px ' + F; g.fillStyle = '#444';
+      yy = wrapText(g, ty.line, W / 2, yy + 44, W - 160, 34);
+      g.fillStyle = INK; g.font = '800 28px ' + F; g.fillText(timesLine(), W / 2, yy + 14);
+      if (st.finished) { g.font = '700 22px ' + F; g.fillStyle = '#555'; g.fillText('합계 ' + fmt(st.ms) + ', 힌트 ' + st.hints + '번', W / 2, yy + 52); }
+      g.fillStyle = '#777'; g.font = '700 20px ' + F; g.fillText('같은 책상으로 도전: deskfine.com/desk', W / 2, H - 70);
+      return c;
+    }
+  }
+
+  function shareImage(btn) {
+    const old = btn.textContent;
+    const back = t => { btn.textContent = t; setTimeout(() => { btn.textContent = old; }, 2500); };
+    btn.textContent = '이미지 만드는 중...';
+    resultCanvas().then(c => new Promise(r => c.toBlob(r, 'image/png'))).then(blob => {
+      const name = '자리맞추기_' + puzzle.date + '.png';
+      const file = new File([blob], name, { type: 'image/png' });
+      if (navigator.canShare && navigator.canShare({ files: [file] })) {
+        return navigator.share({ files: [file], title: '자리 맞추기', text: '오늘 책상 정리 결과예요' }).then(() => back(old), () => back(old));
+      }
+      // 공유가 안 되는 화면은 저장. 미리보기 페이지에서는 Claude 저장 기능을 써요.
+      const cl = window.claude && window.claude.use ? Promise.resolve().then(() => window.claude.use('downloads')).catch(() => null) : Promise.resolve(null);
+      return cl.then(dl => {
+        if (dl) return dl.save({ filename: name, data: blob }).then(() => back('이미지를 저장했어요'), () => back('저장이 취소됐어요'));
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob); a.download = name;
+        document.body.appendChild(a); a.click(); a.remove();
+        back('이미지를 저장했어요');
+      });
+    }).catch(() => back('이미지를 못 만들었어요. 화면을 캡처해 주세요'));
+  }
+
   // ---- 끌어다 놓기 ----
   // 서랍의 물건이나 책상에 놓인 물건을 손가락(마우스)으로 끌어 책상 칸에 놓아요.
   // 조금만 움직이고 떼면 지금처럼 '누르기'로 처리해요.
@@ -350,7 +594,7 @@
 
   function dragBegin() {
     const p = desk.pieces[drag.uid];
-    if (drag.from === 'board') desk.pickUp(drag.uid);
+    if (drag.from === 'board') { desk.pickUp(drag.uid); countBack(); }
     sel = drag.uid;
     if (drag.from === 'tray') {
       // 서랍에서 꺼낼 때는 물건 첫 칸 가운데를 손가락에 맞추고, 손가락에 가리지 않게 조금 위로 띄워요.
@@ -440,13 +684,16 @@
       say('다시 정리 끝! 기록은 처음 것 ' + fmt(rec.done[s.key].ms) + ' 그대로예요.', true);
     } else {
       pauseClock();
-      rec.done[s.key] = { ms: rec.acc[s.key] || 0, hints: rec.hints[s.key] || 0 };
+      rec.done[s.key] = { ms: rec.acc[s.key] || 0, hints: rec.hints[s.key] || 0, backs: rec.backs[s.key] || 0 };
+      rec.layout[s.key] = desk.pieces.map(p => ({ id: p.id, rot: p.rot, r: p.placed[0], c: p.placed[1] }));
       saveRec();
+      updateEnd();
       const d = rec.done[s.key];
       const keys = ['am', 'lunch', 'pm'];
       if (keys.every(k => rec.done[k])) {
         const total = keys.reduce((n, k) => n + rec.done[k].ms, 0), hints = keys.reduce((n, k) => n + rec.done[k].hints, 0);
         say('오늘 책상 셋 다 정리했어요. 합계 ' + fmt(total) + (hints ? ', 힌트 ' + hints + '번' : ', 힌트 없이') + '.', true);
+        setTimeout(() => showResult(), 900);
       } else say(STAGE_NAME[s.key] + ' 책상 정리 끝! ' + fmt(d.ms) + (d.hints ? ', 힌트 ' + d.hints + '번' : ''), true);
       showClock();
     }
@@ -470,6 +717,8 @@
   });
   $('next').addEventListener('click', () => { if (stageIdx + 1 < stages.length) openStage(stageIdx + 1); });
   $('hint').addEventListener('click', hint);
+  $('resbtn').addEventListener('click', () => showResult());
+  $('quit').addEventListener('click', () => showResult());
   document.addEventListener && document.addEventListener('visibilitychange', () => {
     const k = stages[stageIdx] && stages[stageIdx].key;
     if (document.hidden) pauseClock();

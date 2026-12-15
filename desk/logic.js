@@ -145,7 +145,25 @@
     return gaveUp ? undefined : null;
   };
 
-  const api = { normalize, rotate, onEdge, Desk };
+  // 결과 정리 유형 (기획서 1차 5개). stats: { finished: 세 책상 다 했는지, ms: 합계, hints, backs: 놓은 물건을 다시 든 횟수 }
+  const TYPES = {
+    tomorrow: { name: '내일 정리할 형', line: '오늘은 여기까지. 책상은 내일의 내가 치운다.' },
+    hint: { name: '힌트 애용형', line: '모르면 묻는다. 그래서 일이 빨리 끝난다.' },
+    knife: { name: '칼정리러', line: '물건을 한 번 놓으면 다시 안 든다. 서랍도 이렇게 정리돼 있을 것 같다.' },
+    stubborn: { name: '끝까지 붙잡는 형', line: '힌트를 안 쓰고 버텼다. 퇴근 시간은 조금 넘겼다.' },
+    pileup: { name: '일단 올리는 형', line: '일단 다 올려놓고 나중에 옮긴다. 회의록도 이렇게 쓴다.' }
+  };
+  function resultType(st) {
+    let key;
+    if (!st.finished) key = 'tomorrow';
+    else if (st.hints >= 2) key = 'hint';
+    else if (st.backs <= 2 && st.hints <= 1) key = 'knife';
+    else if (st.hints === 0 && st.ms >= 5 * 60 * 1000) key = 'stubborn';
+    else key = 'pileup';
+    return Object.assign({ key }, TYPES[key]);
+  }
+
+  const api = { normalize, rotate, onEdge, Desk, resultType, TYPES };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.DeskLogic = api;
 })(this);

@@ -14,14 +14,14 @@ El.prototype.addEventListener = function (k, f) { this.listeners[k] = f; };
 Object.defineProperty(El.prototype, 'textContent', { set(v) { this._t = v; this.children = []; }, get() { return this._t; } });
 El.prototype.getBoundingClientRect = () => ({ left: 0, top: 0 });
 const els = {};
-['game', 'intro', 'stages', 'rule', 'board', 'turn', 'reset', 'next', 'msg', 'tray', 'hint', 'meta', 'clock', 'hintcount'].forEach(id => { els[id] = new El(); });
+['game', 'intro', 'stages', 'rule', 'board', 'turn', 'reset', 'next', 'msg', 'tray', 'hint', 'meta', 'clock', 'hintcount', 'play', 'result', 'resbtn', 'quit'].forEach(id => { els[id] = new El(); });
 global.document = { getElementById: id => els[id], createElement: () => new El(), body: new El(), hidden: false, addEventListener() {} };
 global.Image = function () { return new El(); };
 const store = {};
 global.localStorage = { getItem: k => store[k] || null, setItem: (k, v) => { store[k] = v; } };
 global.location = { search: '' };
 const winL = {};
-global.window = { addEventListener(k, f) { winL[k] = f; }, DESK_DATA: { items: require(path.join(ROOT, 'desk/items.json')), puzzle: require(path.join(ROOT, 'desk/puzzles/sample-2026-12-15.json')) } };
+global.window = { addEventListener(k, f) { winL[k] = f; }, DESK_DATA: { links: require(path.join(ROOT, 'links.json')), items: require(path.join(ROOT, 'desk/items.json')), puzzle: require(path.join(ROOT, 'desk/puzzles/sample-2026-12-15.json')) } };
 global.DeskLogic = require(path.join(ROOT, 'desk/logic.js'));
 require(path.join(ROOT, 'desk/game.js'));
 
@@ -120,8 +120,37 @@ for (let k = 0; k < 6 && !sawBad; k++) {
   sawBad = els.board.children.some(d => d.cls && d.cls.has('bad')) || els.msg._t.includes('돌려 보내야');
 }
 ok(sawBad, '막힌 상태에서 바꿀 물건 알려 주기 (' + els.msg._t + ')');
+ok(!els.quit.hidden && els.resbtn.hidden, '출근만 끝냈을 때 여기까지 버튼');
+
+// 점심, 퇴근은 처음부터 힌트대로 끝내고 결과 화면을 봐요.
+function solveByHints(label) {
+  els.reset.listeners.click();
+  for (let k = 0; k < 20 && !els.msg._t.includes('정리'); k++) {
+    els.hint.listeners.click();
+    const hs = els.board.children.filter(d => d.cls && d.cls.has('hint')).map(d => {
+      const m = /left:(\d+)px;top:(\d+)px/.exec(d.style.cssText); return [+m[2], +m[1]];
+    }).sort((a, b) => a[0] - b[0] || a[1] - b[1]);
+    if (!hs.length) { errs.push(label + ' 힌트 칸 없음 (' + els.msg._t + ')'); return; }
+    els.board.listeners.click({ clientX: 3 + hs[0][1] + 5, clientY: 3 + hs[0][0] + 5 });
+  }
+  ok(els.msg._t.includes('정리'), label + ' 책상 끝');
+}
+solveByHints('점심');
+els.next.listeners.click();
+solveByHints('퇴근');
+ok(els.msg._t.startsWith('오늘 책상 셋 다'), '세 책상 끝 문구');
 ok(presses === 5, '남은 물건 5개를 힌트 5번에 (' + presses + ')');
 
-console.log(errs.length ? 'FAIL ' + errs.join(' / ') : 'OK');
-process.exit(errs.length ? 1 : 0);
+setTimeout(() => {
+  // 결과 화면
+  const texts = [];
+  (function walk(n) { if (n._t) texts.push(n._t); (n.children || []).forEach(walk); })(els.result);
+  ok(!els.result.hidden && els.play.hidden, '결과 화면이 열림');
+  ok(texts.some(t => /형$|칼정리러/.test(t)), '정리 유형 표시');
+  ok(texts.includes('합계') && texts.includes('오늘 책상에 올라간 물건'), '합계와 상점 물건');
+  ok(texts.some(t => t.includes('쿠팡 파트너스')), '제휴 안내 문구');
+  ok(!els.resbtn.hidden && els.quit.hidden, '다 끝내면 결과 보기 버튼');
+  console.log(errs.length ? 'FAIL ' + errs.join(' / ') : 'OK');
+  process.exit(errs.length ? 1 : 0);
+}, 1000);
 }, 450);
