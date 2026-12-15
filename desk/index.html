@@ -23,19 +23,22 @@
       <li>물건을 한 번 누르면 골라지고, 한 번 더 누르면 돌아가요.</li>
       <li>고른 뒤 책상 칸을 눌러도 거기에 놓여요.</li>
       <li>놓은 물건은 끌어서 옮기거나, 누르면 서랍으로 돌아와요.</li>
+      <li>막히면 힌트를 눌러요. 다음 물건과 자리를 알려 줘요.</li>
       <li>택배 상자 칸만 빼고 빈칸 없이 채우면 끝.</li>
     </ol>
     <p>처음이면 연습 책상부터 해 봐요.</p>
   </details>
   <div class="stages" id="stages" role="tablist" aria-label="단계"></div>
   <p class="rule" id="rule" hidden></p>
+  <div class="meta" id="meta" hidden><span id="clock">시간 0:00</span><span id="hintcount"></span></div>
   <div class="boardwrap"><div class="board" id="board" aria-label="책상"></div></div>
   <div class="tools">
     <button type="button" id="turn" disabled>돌리기</button>
+    <button type="button" id="hint" class="alt">힌트</button>
     <button type="button" id="reset" class="alt">처음부터</button>
     <button type="button" id="next" class="go" hidden>다음</button>
   </div>
-  <p class="msg" id="msg" aria-live="polite">서랍에서 물건을 고르고, 책상 칸을 눌러 놓아요.</p>
+  <p class="msg" id="msg" aria-live="polite">물건을 책상으로 끌어다 놓아요.</p>
   <div class="tray" id="tray" aria-label="서랍"></div>
 </main>
 </div>

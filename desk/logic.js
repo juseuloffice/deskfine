@@ -79,7 +79,73 @@
     this.pieces.forEach(p => { p.placed = null; p.rot = 0; });
   };
 
-  const api = { normalize, rotate, Desk };
+  function onEdge(edge, r, c, w, h) {
+    return (edge === 'top' && r === 0) || (edge === 'bottom' && r === h - 1) || (edge === 'left' && c === 0) || (edge === 'right' && c === w - 1);
+  }
+
+  // 지금 놓인 물건은 그대로 두고, 남은 물건으로 빈칸을 다 채우는 방법을 하나 찾아요(힌트용).
+  // rule이 있으면 그 물건이 그 줄에 닿아야 해요. 돌려주는 값:
+  //   [{ uid, rot, r, c }, ...] 찾음 / null 지금 상태로는 불가능 / undefined 너무 오래 걸려 모름
+  Desk.prototype.solve = function (rule, limit) {
+    const w = this.w, h = this.h, max = limit || 200000;
+    const filled = new Uint8Array(w * h);
+    this.blocked.forEach(k => { const [r, c] = k.split(',').map(Number); filled[r * w + c] = 1; });
+    Object.keys(this.grid).forEach(k => { const [r, c] = k.split(',').map(Number); filled[r * w + c] = 1; });
+    const left = this.pieces.filter(p => !p.placed);
+    let ruleMet = !rule || this.pieces.some(p => p.placed && p.id === rule.item &&
+      this.shape(p.uid).some(([dr, dc]) => onEdge(rule.edge, p.placed[0] + dr, p.placed[1] + dc, w, h)));
+    // 같은 물건 여러 개는 한 묶음으로 봐서 같은 풀이를 여러 번 찾지 않아요.
+    const groups = {};
+    left.forEach(p => { (groups[p.id] = groups[p.id] || []).push(p.uid); });
+    const ids = Object.keys(groups);
+    const shapes = {};
+    ids.forEach(id => {
+      const seen = {}; shapes[id] = [];
+      for (let t = 0; t < 4; t++) {
+        const s = rotate(this.items[id].cells, t), key = JSON.stringify(s);
+        if (!seen[key]) { seen[key] = 1; shapes[id].push({ rot: t, cells: s }); }
+      }
+    });
+    const used = {}; ids.forEach(id => { used[id] = 0; });
+    const out = [];
+    let steps = 0, gaveUp = false;
+    function go(pos, met) {
+      if (++steps > max) { gaveUp = true; return false; }
+      while (pos < w * h && filled[pos]) pos++;
+      if (pos === w * h) return met;
+      const r = (pos / w) | 0, c = pos % w;
+      for (const id of ids) {
+        if (used[id] >= groups[id].length) continue;
+        for (const s of shapes[id]) {
+          const r0 = r - s.cells[0][0], c0 = c - s.cells[0][1];
+          let ok = true, edge = false;
+          for (const [dr, dc] of s.cells) {
+            const rr = r0 + dr, cc = c0 + dc;
+            if (rr < 0 || cc < 0 || rr >= h || cc >= w || filled[rr * w + cc]) { ok = false; break; }
+            if (rule && id === rule.item && onEdge(rule.edge, rr, cc, w, h)) edge = true;
+          }
+          if (!ok) continue;
+          s.cells.forEach(([dr, dc]) => { filled[(r0 + dr) * w + c0 + dc] = 1; });
+          out.push({ uid: groups[id][used[id]], rot: s.rot, r: r0, c: c0 });
+          used[id]++;
+          if (go(pos + 1, met || edge)) return true;
+          used[id]--; out.pop();
+          s.cells.forEach(([dr, dc]) => { filled[(r0 + dr) * w + c0 + dc] = 0; });
+          if (gaveUp) return false;
+        }
+      }
+      return false;
+    }
+    // 서랍에 남은 물건 칸 수가 빈칸 수와 다르면 바로 불가능
+    const need = left.reduce((n, p) => n + this.items[p.id].cells.length, 0);
+    let empty = 0; for (let i = 0; i < w * h; i++) if (!filled[i]) empty++;
+    if (need !== empty) return null;
+    const found = go(0, ruleMet);
+    if (found) return out;
+    return gaveUp ? undefined : null;
+  };
+
+  const api = { normalize, rotate, onEdge, Desk };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.DeskLogic = api;
 })(this);

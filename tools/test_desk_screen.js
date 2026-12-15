@@ -14,8 +14,8 @@ El.prototype.addEventListener = function (k, f) { this.listeners[k] = f; };
 Object.defineProperty(El.prototype, 'textContent', { set(v) { this._t = v; this.children = []; }, get() { return this._t; } });
 El.prototype.getBoundingClientRect = () => ({ left: 0, top: 0 });
 const els = {};
-['game', 'intro', 'stages', 'rule', 'board', 'turn', 'reset', 'next', 'msg', 'tray'].forEach(id => { els[id] = new El(); });
-global.document = { getElementById: id => els[id], createElement: () => new El(), body: new El() };
+['game', 'intro', 'stages', 'rule', 'board', 'turn', 'reset', 'next', 'msg', 'tray', 'hint', 'meta', 'clock', 'hintcount'].forEach(id => { els[id] = new El(); });
+global.document = { getElementById: id => els[id], createElement: () => new El(), body: new El(), hidden: false, addEventListener() {} };
 global.Image = function () { return new El(); };
 const store = {};
 global.localStorage = { getItem: k => store[k] || null, setItem: (k, v) => { store[k] = v; } };
@@ -85,5 +85,43 @@ ok(els.board.children.some(n => n.className === 'piece'), '잡았다가 제자�
 btn2.listeners && tray()[0].listeners.pointerdown(ev(10, 600)); winL.pointermove(ev(13, 602)); winL.pointerup(ev(13, 602));
 ok(document.body.children.length === 0, '조금 움직인 건 끌기가 아님');
 
+// 끌기 직후 잠깐(0.4초)은 누르기를 무시하니, 조금 기다렸다가 힌트를 해 봐요.
+setTimeout(() => {
+// 힌트: 지금 상태에서 힌트대로 계속 놓으면 출근 책상이 끝나고, 기록이 저장돼요.
+ok(!els.meta.hidden && els.clock._t.startsWith('시간 '), '출근 책상에서 시간 표시');
+let presses = 0;
+for (; presses < 20 && !els.msg._t.includes('정리 끝'); presses++) {
+  els.hint.listeners.click();
+  const hs = els.board.children.filter(d => d.cls && d.cls.has('hint')).map(d => {
+    const m = /left:(\d+)px;top:(\d+)px/.exec(d.style.cssText); return [+m[2] / C, +m[1] / C];
+  }).sort((a, b) => a[0] - b[0] || a[1] - b[1]);
+  if (!hs.length) { errs.push('힌트 칸 표시 없음 (' + els.msg._t + ')'); break; }
+  tap(hs[0][0], hs[0][1]);
+}
+ok(els.msg._t.includes('출근 책상 정리 끝') && els.msg._t.includes('힌트 ' + presses + '번'), '힌트대로 놓아 출근 책상 끝');
+const saved = JSON.parse(store['deskfine_desk_2026-12-15'] || '{}');
+ok(saved.done && saved.done.am && saved.done.am.hints === presses, '오늘 기록 저장');
+ok(els.clock._t.startsWith('기록 '), '끝낸 책상은 기록 표시');
+// 틀린 자리: 점심 책상에서 맨 위 왼쪽 칸이 아닌 엉뚱한 곳을 막는 식으로, 힌트가 '자리를 바꿔야' 한다고 알려 주는지
+els.next.listeners.click();
+const lunch = require(path.join(ROOT, 'desk/puzzles/sample-2026-12-15.json')).stages[1];
+// 서랍 물건을 하나씩 정답이 아닌 첫 빈 자리에 놓다 보면 막히는 상태가 생겨요. 막히면 힌트가 빨간(회색) 칸을 보여야 해요.
+let sawBad = false;
+for (let k = 0; k < 6 && !sawBad; k++) {
+  const b = tray()[0]; if (!b) break;
+  b.listeners.click();
+  let placedOne = false;
+  for (let r = lunch.h - 1; r >= 0 && !placedOne; r--) for (let c = lunch.w - 1; c >= 0 && !placedOne; c--) {
+    const before = els.board.children.filter(n => n.className === 'piece').length;
+    tap(r, c);
+    placedOne = els.board.children.filter(n => n.className === 'piece').length > before;
+  }
+  els.hint.listeners.click();
+  sawBad = els.board.children.some(d => d.cls && d.cls.has('bad')) || els.msg._t.includes('돌려 보내야');
+}
+ok(sawBad, '막힌 상태에서 바꿀 물건 알려 주기 (' + els.msg._t + ')');
+ok(presses === 5, '남은 물건 5개를 힌트 5번에 (' + presses + ')');
+
 console.log(errs.length ? 'FAIL ' + errs.join(' / ') : 'OK');
 process.exit(errs.length ? 1 : 0);
+}, 450);

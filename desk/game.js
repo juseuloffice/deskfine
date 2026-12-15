@@ -12,6 +12,9 @@
   const $ = id => document.getElementById(id);
   let items = {}, edges = {}, puzzle = null, stages = [], desk = null, stageIdx = 0, sel = null, cell = 48;
   let cellEls = [], drag = null, justDragged = false;
+  // 오늘 기록: 단계별 걸린 시간(ms)과 힌트 수. 이 브라우저에 날짜별로 저장해요.
+  let rec = { done: {}, acc: {}, hints: {} }, running = null, ticker = null;
+  const REAL = k => k !== 'tut';
   const DRAG_START = 8; // 손가락이 이만큼(px) 움직여야 끌기로 봐요. 그보다 적으면 그냥 누르기.
   const cleared = new Set();
 
@@ -71,7 +74,48 @@
     try { return localStorage.getItem(TUT_KEY) === '1'; } catch (e) { return false; }
   }
 
+  function recKey() { return 'deskfine_desk_' + puzzle.date; }
+  function loadRec() {
+    try { const v = JSON.parse(localStorage.getItem(recKey()) || 'null'); if (v && v.done) rec = Object.assign({ acc: {}, hints: {} }, v); } catch (e) { /* 기록 없이 시작 */ }
+    Object.keys(rec.done).forEach(k => cleared.add(k));
+  }
+  function saveRec() {
+    try { localStorage.setItem(recKey(), JSON.stringify(rec)); } catch (e) { /* 저장 못 해도 게임은 그대로 */ }
+  }
+
+  // ---- 시간 재기 ----
+  // 단계를 열면 재기 시작, 다 채우면 멈춰요. 다른 탭으로 가 있는 동안은 멈춰 둬요.
+  function fmt(ms) {
+    const t = Math.floor(ms / 1000);
+    return Math.floor(t / 60) + ':' + String(t % 60).padStart(2, '0');
+  }
+  function elapsed(key) {
+    return (rec.acc[key] || 0) + (running && running.key === key ? Date.now() - running.since : 0);
+  }
+  function pauseClock() {
+    if (!running) return;
+    rec.acc[running.key] = elapsed(running.key);
+    running = null;
+    saveRec();
+  }
+  function startClock(key) {
+    pauseClock();
+    running = { key, since: Date.now() };
+    if (!ticker) ticker = setInterval(showClock, 1000);
+  }
+  function showClock() {
+    const key = stages[stageIdx] && stages[stageIdx].key;
+    const meta = $('meta');
+    if (!key || !REAL(key)) { meta.hidden = true; return; }
+    meta.hidden = false;
+    const d = rec.done[key];
+    $('clock').textContent = d ? '기록 ' + fmt(d.ms) : '시간 ' + fmt(elapsed(key));
+    const n = d ? d.hints : (rec.hints[key] || 0);
+    $('hintcount').textContent = n ? '힌트 ' + n + '번' : '';
+  }
+
   function start() {
+    loadRec();
     $('intro').textContent = puzzle.intro;
     stages = [TUT].concat(puzzle.stages);
     const tabs = $('stages');
@@ -101,9 +145,13 @@
       rule.textContent = (WHO[s.rule.who] || '') + ': ' + s.rule.line;
     } else rule.hidden = true;
     $('next').hidden = true;
+    pauseClock();
+    if (REAL(s.key) && !rec.done[s.key]) startClock(s.key);
     if (s.key === 'tut') coach();
+    else if (rec.done[s.key]) say('오늘 이미 정리한 책상이에요. 다시 해도 기록은 그대로예요.');
     else say('물건을 책상으로 끌어다 놓거나, 고른 뒤 칸을 눌러 놓아요.');
     draw();
+    showClock();
   }
 
   // 고른 물건이 지금 방향으로 책상 어딘가에 들어가는지
@@ -238,6 +286,49 @@
     else say('좋아요. 다음 물건을 골라요.');
   }
 
+  // ---- 힌트 ----
+  // 지금 놓인 물건은 그대로 두고 풀이를 찾아, 맨 위 왼쪽 빈칸에 들어갈 물건 하나를 알려 줘요.
+  // 지금 상태로 안 풀리면 자리를 바꿔야 할 물건을 알려 줘요.
+  function showCells(uid, r0, c0, cls) {
+    desk.shape(uid).forEach(([dr, dc]) => { const row = cellEls[r0 + dr]; if (row && row[c0 + dc]) row[c0 + dc].classList.add(cls); });
+  }
+
+  function hint() {
+    if (desk.done()) return;
+    const s = stages[stageIdx];
+    if (REAL(s.key) && !rec.done[s.key]) { rec.hints[s.key] = (rec.hints[s.key] || 0) + 1; saveRec(); }
+    const sol = desk.solve(s.rule);
+    if (sol) {
+      const x = sol[0], p = desk.pieces[x.uid];
+      sel = x.uid; p.rot = x.rot;
+      draw(); showClock();
+      showCells(x.uid, x.r, x.c, 'hint');
+      say(josa(items[p.id].name, '을를') + ' 서랍에 보이는 방향 그대로 분홍 칸에 놓아 봐요.');
+      return;
+    }
+    if (sol === null) {
+      // 놓인 물건을 하나씩 빼 보며, 빼면 풀리는 물건을 찾아요.
+      const placed = desk.pieces.filter(p => p.placed);
+      for (const p of placed) {
+        const at = p.placed.slice();
+        desk.pickUp(p.uid);
+        const ok = desk.solve(s.rule, 50000);
+        desk.place(p.uid, at[0], at[1]);
+        if (ok) {
+          sel = null; draw(); showClock();
+          showCells(p.uid, at[0], at[1], 'bad');
+          say(josa(items[p.id].name, '이가') + ' 자리를 바꿔야 해요. 끌어서 옮기거나 눌러서 서랍에 넣어요.');
+          return;
+        }
+      }
+      draw(); showClock();
+      say('놓은 물건 몇 개를 서랍으로 돌려 보내야 풀려요. 처음부터 다시 해도 돼요.');
+      return;
+    }
+    draw(); showClock();
+    say('지금은 힌트를 못 찾았어요. 놓은 물건을 하나 빼고 다시 눌러 봐요.');
+  }
+
   // ---- 끌어다 놓기 ----
   // 서랍의 물건이나 책상에 놓인 물건을 손가락(마우스)으로 끌어 책상 칸에 놓아요.
   // 조금만 움직이고 떼면 지금처럼 '누르기'로 처리해요.
@@ -345,7 +436,20 @@
     if (s.key === 'tut') {
       try { localStorage.setItem(TUT_KEY, '1'); } catch (e) { /* 저장 못 해도 게임은 그대로 */ }
       say('연습 끝! 상자 칸만 빼고 빈칸 없이 채우면 한 단계 끝이에요.', true);
-    } else say(STAGE_NAME[s.key] + ' 책상 정리 끝!', true);
+    } else if (rec.done[s.key]) {
+      say('다시 정리 끝! 기록은 처음 것 ' + fmt(rec.done[s.key].ms) + ' 그대로예요.', true);
+    } else {
+      pauseClock();
+      rec.done[s.key] = { ms: rec.acc[s.key] || 0, hints: rec.hints[s.key] || 0 };
+      saveRec();
+      const d = rec.done[s.key];
+      const keys = ['am', 'lunch', 'pm'];
+      if (keys.every(k => rec.done[k])) {
+        const total = keys.reduce((n, k) => n + rec.done[k].ms, 0), hints = keys.reduce((n, k) => n + rec.done[k].hints, 0);
+        say('오늘 책상 셋 다 정리했어요. 합계 ' + fmt(total) + (hints ? ', 힌트 ' + hints + '번' : ', 힌트 없이') + '.', true);
+      } else say(STAGE_NAME[s.key] + ' 책상 정리 끝! ' + fmt(d.ms) + (d.hints ? ', 힌트 ' + d.hints + '번' : ''), true);
+      showClock();
+    }
     if (nxt) {
       $('next').textContent = STAGE_NAME[nxt.key] + ' 책상으로';
       $('next').hidden = false;
@@ -365,6 +469,12 @@
     draw();
   });
   $('next').addEventListener('click', () => { if (stageIdx + 1 < stages.length) openStage(stageIdx + 1); });
+  $('hint').addEventListener('click', hint);
+  document.addEventListener && document.addEventListener('visibilitychange', () => {
+    const k = stages[stageIdx] && stages[stageIdx].key;
+    if (document.hidden) pauseClock();
+    else if (k && REAL(k) && !rec.done[k]) startClock(k);
+  });
   let rt;
   window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => desk && draw(), 150); });
   load();

@@ -56,5 +56,38 @@ p.stages.forEach(s => {
   ok(tut.place(0, 0, 0) && tut.place(1, 0, 1) && tut.place(2, 2, 1) && tut.done(), '연습 책상을 다 채우지 못함');
 }
 
+// 힌트용 풀이 찾기: 31일치 매일 퍼즐 전부, 빈 책상에서 찾은 풀이대로 놓으면 다 채워지고 조건도 지켜요.
+const fs = require('fs');
+const L = require(path.join(ROOT, 'desk/logic.js'));
+let slow = 0;
+fs.readdirSync(path.join(ROOT, 'desk/puzzles')).filter(f => /^\d{4}/.test(f)).forEach(f => {
+  const pz = JSON.parse(fs.readFileSync(path.join(ROOT, 'desk/puzzles', f), 'utf8'));
+  pz.stages.forEach(s => {
+    const tag = f + ' ' + s.key + ' ';
+    const d = new Desk(s, items);
+    const t0 = Date.now();
+    const sol = d.solve(s.rule);
+    slow = Math.max(slow, Date.now() - t0);
+    if (!sol) { errs.push(tag + '힌트 풀이 못 찾음'); return; }
+    sol.forEach(x => { d.pieces[x.uid].rot = x.rot; ok(d.place(x.uid, x.r, x.c), tag + '힌트 풀이대로 안 놓임'); });
+    ok(d.done(), tag + '힌트 풀이로 다 안 채워짐');
+    if (s.rule) ok(d.pieces.some(p => p.id === s.rule.item && d.shape(p.uid).some(([dr, dc]) => L.onEdge(s.rule.edge, p.placed[0] + dr, p.placed[1] + dc, d.w, d.h))), tag + '힌트 풀이가 조건을 안 지킴');
+    // 정답 첫 물건을 놓고 나서도 풀이를 이어서 찾아요.
+    d.reset();
+    const a = s.solution[0], ua = d.pieces.find(p => p.id === a.id).uid;
+    d.pieces[ua].rot = a.rot; d.place(ua, a.r, a.c);
+    const rest = d.solve(s.rule);
+    ok(rest && rest.length === s.pieces.length - 1 && rest.every(x => x.uid !== ua), tag + '놓은 뒤 이어서 찾기');
+  });
+});
+ok(slow < 2000, '힌트 계산이 2초 넘게 걸림 (' + slow + 'ms)');
+// 막다른 상태: 2x2 책상에 달력을 가로로 위에 놓고, 남은 건 머그 하나 + 달력 하나... 일부러 안 되는 경우
+{
+  const d = new Desk({ w: 2, h: 3, blocked: [], pieces: ['palmrest', 'calendar', 'mug'] }, items);
+  d.place(1, 0, 0); // 달력을 누운 채로 맨 윗줄에 → 팜레스트(3칸)를 세울 자리가 없음
+  ok(d.solve() === null, '막힌 상태를 불가능으로 판단');
+}
+console.log('slowest solve ' + slow + 'ms');
+
 console.log(errs.length ? 'FAIL ' + errs.join(' / ') : 'OK');
 process.exit(errs.length ? 1 : 0);
