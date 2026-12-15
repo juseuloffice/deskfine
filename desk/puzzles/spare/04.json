@@ -1,0 +1,270 @@
+{
+ "spare": true,
+ "level": 4,
+ "intro": "옆 팀 상자가 서회계 책상까지 넘어왔다.",
+ "stages": [
+  {
+   "key": "am",
+   "w": 5,
+   "h": 5,
+   "blocked": [
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     4,
+     2
+    ]
+   ],
+   "pieces": [
+    "keyboard",
+    "keyboard",
+    "laptop",
+    "palmrest",
+    "postit",
+    "timer"
+   ],
+   "solution": [
+    {
+     "id": "keyboard",
+     "rot": 3,
+     "r": 0,
+     "c": 0
+    },
+    {
+     "id": "keyboard",
+     "rot": 3,
+     "r": 0,
+     "c": 2
+    },
+    {
+     "id": "postit",
+     "rot": 0,
+     "r": 0,
+     "c": 3
+    },
+    {
+     "id": "palmrest",
+     "rot": 3,
+     "r": 2,
+     "c": 1
+    },
+    {
+     "id": "laptop",
+     "rot": 3,
+     "r": 2,
+     "c": 3
+    },
+    {
+     "id": "timer",
+     "rot": 3,
+     "r": 4,
+     "c": 0
+    }
+   ],
+   "ways": 4
+  },
+  {
+   "key": "lunch",
+   "w": 6,
+   "h": 6,
+   "blocked": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     3,
+     5
+    ],
+    [
+     4,
+     5
+    ]
+   ],
+   "pieces": [
+    "binder",
+    "keyboard",
+    "laptop",
+    "laptop",
+    "laptop",
+    "mug",
+    "postit"
+   ],
+   "solution": [
+    {
+     "id": "laptop",
+     "rot": 3,
+     "r": 0,
+     "c": 2
+    },
+    {
+     "id": "laptop",
+     "rot": 1,
+     "r": 0,
+     "c": 4
+    },
+    {
+     "id": "binder",
+     "rot": 0,
+     "r": 1,
+     "c": 0
+    },
+    {
+     "id": "mug",
+     "rot": 1,
+     "r": 2,
+     "c": 1
+    },
+    {
+     "id": "laptop",
+     "rot": 0,
+     "r": 3,
+     "c": 2
+    },
+    {
+     "id": "postit",
+     "rot": 2,
+     "r": 4,
+     "c": 0
+    },
+    {
+     "id": "keyboard",
+     "rot": 0,
+     "r": 5,
+     "c": 2
+    }
+   ],
+   "ways": 7
+  },
+  {
+   "key": "pm",
+   "w": 7,
+   "h": 7,
+   "blocked": [
+    [
+     0,
+     5
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     3,
+     0
+    ],
+    [
+     5,
+     0
+    ],
+    [
+     6,
+     0
+    ],
+    [
+     6,
+     1
+    ],
+    [
+     6,
+     2
+    ]
+   ],
+   "pieces": [
+    "keyboard",
+    "keyboard",
+    "laptop",
+    "laptop",
+    "laptop",
+    "laptop",
+    "mug",
+    "palmrest",
+    "plant",
+    "plant"
+   ],
+   "solution": [
+    {
+     "id": "laptop",
+     "rot": 3,
+     "r": 0,
+     "c": 0
+    },
+    {
+     "id": "laptop",
+     "rot": 0,
+     "r": 0,
+     "c": 2
+    },
+    {
+     "id": "keyboard",
+     "rot": 3,
+     "r": 0,
+     "c": 6
+    },
+    {
+     "id": "plant",
+     "rot": 1,
+     "r": 1,
+     "c": 4
+    },
+    {
+     "id": "keyboard",
+     "rot": 1,
+     "r": 2,
+     "c": 2
+    },
+    {
+     "id": "plant",
+     "rot": 1,
+     "r": 3,
+     "c": 0
+    },
+    {
+     "id": "laptop",
+     "rot": 0,
+     "r": 3,
+     "c": 3
+    },
+    {
+     "id": "palmrest",
+     "rot": 1,
+     "r": 4,
+     "c": 6
+    },
+    {
+     "id": "mug",
+     "rot": 1,
+     "r": 5,
+     "c": 1
+    },
+    {
+     "id": "laptop",
+     "rot": 0,
+     "r": 5,
+     "c": 3
+    }
+   ],
+   "ways": 65,
+   "rule": {
+    "item": "plant",
+    "edge": "left",
+    "who": "design",
+    "line": "화분은 왼쪽 끝 줄. 햇빛 받아야 해."
+   }
+  }
+ ]
+}

@@ -2,6 +2,9 @@
 // 자리 맞추기 매일 퍼즐 만들기
 // 사용법: node tools/gen_desk.js 2026-12-15 [며칠치] [--force]
 //   desk/puzzles/<날짜>.json 을 만들어요. 이미 있으면 건너뛰어요(--force면 다시 만들어요).
+// 예비 퍼즐: node tools/gen_desk.js --spare 30 [--force]
+//   desk/puzzles/spare/01.json ~ 30.json. 그날 파일이 없을 때 게임이 요일 난이도에 맞는 것을 열어요.
+//   난이도 1~5가 차례로 돌아서 30개면 난이도마다 6개예요.
 // 날짜가 같으면 언제 돌려도 같은 퍼즐이 나와요(날짜로 난수 시작값을 정해요).
 // 난이도: 월요일이 가장 쉽고 금요일이 가장 어려워요. 주말은 중간.
 //   풀이가 여러 개인 책상일수록 쉬워서, 후보를 여러 개 만든 뒤 요일에 맞는 풀이 개수의 책상을 골라요.
@@ -150,6 +153,15 @@ function makePuzzle(date) {
   return { date, level, intro: introOf(date), stages: ['am', 'lunch', 'pm'].map(k => makeStage(k, level, rand)) };
 }
 
+// 예비 퍼즐 k번(1부터). 날짜가 없어서 첫 문장은 사정만 넣고, 요일 말은 게임이 앞에 붙여요.
+function makeSpare(k) {
+  const level = 1 + (k - 1) % 5;
+  const name = NAMES[(k * 5) % NAMES.length];
+  const intro = EVENTS[k % EVENTS.length].replace('{n이}', josa(name, '이가')).replace('{n}', name);
+  const rand = rng(seedOf('deskfine-desk-spare-' + String(k).padStart(2, '0')));
+  return { spare: true, level, intro, stages: ['am', 'lunch', 'pm'].map(key => makeStage(key, level, rand)) };
+}
+
 function addDays(date, k) {
   const d = new Date((dayNumber(date) + k) * 86400000);
   return d.toISOString().slice(0, 10);
@@ -158,6 +170,19 @@ function addDays(date, k) {
 if (require.main === module) {
   const args = process.argv.slice(2);
   const force = args.includes('--force');
+  if (args.includes('--spare')) {
+    const n = +args.filter(a => !a.startsWith('--'))[0] || 30;
+    const dir = path.join(ROOT, 'desk/puzzles/spare');
+    fs.mkdirSync(dir, { recursive: true });
+    for (let k = 1; k <= n; k++) {
+      const file = path.join(dir, String(k).padStart(2, '0') + '.json');
+      if (fs.existsSync(file) && !force) { console.log('예비', k, '이미 있음'); continue; }
+      const p = makeSpare(k);
+      fs.writeFileSync(file, JSON.stringify(p, null, 1) + '\n');
+      console.log('예비', k, '난이도', p.level, p.stages.map(s => s.key + ' 물건' + s.pieces.length + ' 풀이' + s.ways).join(', '), '|', p.intro);
+    }
+    process.exit(0);
+  }
   const [start, count] = args.filter(a => !a.startsWith('--'));
   if (!/^\d{4}-\d{2}-\d{2}$/.test(start || '')) { console.error('사용법: node tools/gen_desk.js YYYY-MM-DD [며칠치] [--force]'); process.exit(1); }
   for (let i = 0; i < (+count || 1); i++) {
@@ -170,4 +195,4 @@ if (require.main === module) {
   }
 }
 
-module.exports = { makePuzzle, introOf, addDays, dayNumber };
+module.exports = { makePuzzle, makeSpare, introOf, addDays, dayNumber, LEVEL };

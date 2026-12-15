@@ -1,0 +1,284 @@
+{
+ "spare": true,
+ "level": 1,
+ "intro": "강트렌 자리에 택배가 또 왔다.",
+ "stages": [
+  {
+   "key": "am",
+   "w": 5,
+   "h": 5,
+   "blocked": [
+    [
+     3,
+     0
+    ],
+    [
+     3,
+     1
+    ],
+    [
+     4,
+     0
+    ]
+   ],
+   "pieces": [
+    "keyboard",
+    "laptop",
+    "laptop",
+    "mug",
+    "postit",
+    "timer"
+   ],
+   "solution": [
+    {
+     "id": "laptop",
+     "rot": 3,
+     "r": 0,
+     "c": 0
+    },
+    {
+     "id": "laptop",
+     "rot": 3,
+     "r": 0,
+     "c": 2
+    },
+    {
+     "id": "keyboard",
+     "rot": 1,
+     "r": 0,
+     "c": 4
+    },
+    {
+     "id": "postit",
+     "rot": 3,
+     "r": 3,
+     "c": 2
+    },
+    {
+     "id": "mug",
+     "rot": 3,
+     "r": 4,
+     "c": 1
+    },
+    {
+     "id": "timer",
+     "rot": 2,
+     "r": 4,
+     "c": 4
+    }
+   ],
+   "ways": 46
+  },
+  {
+   "key": "lunch",
+   "w": 6,
+   "h": 6,
+   "blocked": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     1
+    ],
+    [
+     4,
+     1
+    ],
+    [
+     4,
+     2
+    ],
+    [
+     5,
+     5
+    ]
+   ],
+   "pieces": [
+    "ball",
+    "binder",
+    "calendar",
+    "keyboard",
+    "keyboard",
+    "laptop",
+    "laptop",
+    "postit"
+   ],
+   "solution": [
+    {
+     "id": "keyboard",
+     "rot": 1,
+     "r": 0,
+     "c": 2
+    },
+    {
+     "id": "laptop",
+     "rot": 0,
+     "r": 0,
+     "c": 3
+    },
+    {
+     "id": "binder",
+     "rot": 2,
+     "r": 1,
+     "c": 0
+    },
+    {
+     "id": "keyboard",
+     "rot": 1,
+     "r": 2,
+     "c": 0
+    },
+    {
+     "id": "laptop",
+     "rot": 2,
+     "r": 2,
+     "c": 3
+    },
+    {
+     "id": "postit",
+     "rot": 0,
+     "r": 4,
+     "c": 3
+    },
+    {
+     "id": "ball",
+     "rot": 1,
+     "r": 4,
+     "c": 5
+    },
+    {
+     "id": "calendar",
+     "rot": 2,
+     "r": 5,
+     "c": 1
+    }
+   ],
+   "ways": 180
+  },
+  {
+   "key": "pm",
+   "w": 7,
+   "h": 7,
+   "blocked": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     2
+    ],
+    [
+     3,
+     6
+    ],
+    [
+     4,
+     3
+    ],
+    [
+     4,
+     4
+    ],
+    [
+     4,
+     6
+    ]
+   ],
+   "pieces": [
+    "ball",
+    "binder",
+    "binder",
+    "keyboard",
+    "laptop",
+    "laptop",
+    "laptop",
+    "laptop",
+    "mug",
+    "palmrest",
+    "timer"
+   ],
+   "solution": [
+    {
+     "id": "laptop",
+     "rot": 2,
+     "r": 0,
+     "c": 3
+    },
+    {
+     "id": "palmrest",
+     "rot": 3,
+     "r": 0,
+     "c": 6
+    },
+    {
+     "id": "laptop",
+     "rot": 0,
+     "r": 1,
+     "c": 0
+    },
+    {
+     "id": "laptop",
+     "rot": 0,
+     "r": 2,
+     "c": 3
+    },
+    {
+     "id": "laptop",
+     "rot": 3,
+     "r": 3,
+     "c": 0
+    },
+    {
+     "id": "binder",
+     "rot": 0,
+     "r": 3,
+     "c": 2
+    },
+    {
+     "id": "binder",
+     "rot": 0,
+     "r": 4,
+     "c": 5
+    },
+    {
+     "id": "mug",
+     "rot": 3,
+     "r": 5,
+     "c": 4
+    },
+    {
+     "id": "timer",
+     "rot": 0,
+     "r": 5,
+     "c": 6
+    },
+    {
+     "id": "keyboard",
+     "rot": 0,
+     "r": 6,
+     "c": 0
+    },
+    {
+     "id": "ball",
+     "rot": 0,
+     "r": 6,
+     "c": 4
+    }
+   ],
+   "ways": 1962,
+   "rule": {
+    "item": "timer",
+    "edge": "right",
+    "who": "accounting",
+    "line": "타이머는 오른쪽 끝. 마감 시간 보이게."
+   }
+  }
+ ]
+}

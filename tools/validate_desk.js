@@ -56,11 +56,19 @@ if (Object.keys(byId).length !== 10) errs.push('items != 10');
 const file = process.argv[2];
 if (file) {
   const p = JSON.parse(fs.readFileSync(file, 'utf8'));
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(p.date || '')) errs.push('date');
   const base = path.basename(file, '.json');
-  if (/^\d{4}-\d{2}-\d{2}$/.test(base) && base !== p.date) errs.push('파일 이름과 date가 다름');
-  if (p.level !== undefined && ![1, 2, 3, 4, 5].includes(p.level)) errs.push('level은 1~5');
-  if (!p.intro || p.intro.length > 40) errs.push('intro 길이');
+  if (p.spare) {
+    // 예비 퍼즐: 날짜가 없고, 게임이 첫 문장 앞에 "월요일 아침. "(8자)을 붙여요.
+    if (p.date !== undefined) errs.push('예비 퍼즐에는 date가 없어야 함');
+    if (!/^\d{2}$/.test(base)) errs.push('예비 퍼즐 파일 이름은 01.json 꼴');
+    if (![1, 2, 3, 4, 5].includes(p.level)) errs.push('예비 퍼즐 level은 1~5 필수');
+    if (!p.intro || p.intro.length > 32) errs.push('intro 길이 (예비는 32자 안쪽)');
+  } else {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(p.date || '')) errs.push('date');
+    if (/^\d{4}-\d{2}-\d{2}$/.test(base) && base !== p.date) errs.push('파일 이름과 date가 다름');
+    if (p.level !== undefined && ![1, 2, 3, 4, 5].includes(p.level)) errs.push('level은 1~5');
+    if (!p.intro || p.intro.length > 40) errs.push('intro 길이');
+  }
   const keys = (p.stages || []).map(s => s.key);
   if (keys.join(',') !== 'am,lunch,pm') errs.push('stages 순서는 am,lunch,pm');
   (p.stages || []).forEach(s => {

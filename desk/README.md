@@ -98,6 +98,21 @@ node tools/gen_desk.js 2026-12-15 1 --force # 그날 것을 다시 만듦
 - 퇴근 단계 조건 카드는 `RULES` 목록(물건, 줄, 말하는 사람, 대사)에서 골라요. 정답은 지키고, 안 지키는 풀이도 있어서 카드가 실제로 영향을 주는 것만 써요.
 - 첫 문장(`intro`)은 요일과 사람 이름, 오늘의 사정 7가지를 날짜로 돌려 써요. 이틀 연속, 다음 주 같은 요일에 같은 문장이 안 나와요.
 
+## 예비 퍼즐과 자동 채우기 (8일차)
+
+```
+node tools/gen_desk.js --spare 30   # desk/puzzles/spare/01~30.json. 이미 있으면 건너뜀
+```
+
+- 예비 퍼즐은 날짜가 없고, 난이도 1~5가 차례로 돌아서 난이도마다 6개예요.
+- 그날 파일(`puzzles/<날짜>.json`)이 없으면 게임이 요일 난이도에 맞는 예비 퍼즐을 열고,
+  첫 문장 앞에 "월요일 아침." 같은 요일 말을 붙여요. 기록과 공유는 그날 날짜로 남아요.
+  예비 퍼즐도 없으면 견본(`sample-2026-12-15.json`)을 열어요.
+- 고르는 규칙은 `logic.js`의 `spareFor`예요. 어느 7일을 잡아도 같은 예비 퍼즐이 두 번 나오지 않아요.
+- `.github/workflows/desk-puzzles.yml`이 매주 월요일 00:10(한국 시간)에 오늘부터 30일치 중 빠진 날만 만들고,
+  검사를 통과하면 main에 올려요. 예약 실행은 이 파일이 main에 있어야 돌아요.
+  GitHub의 Actions 탭에서 "Run workflow"로 바로 돌릴 수도 있어요.
+
 ## 시간과 힌트 (6일차)
 
 - 출근, 점심, 퇴근 책상을 열면 시간이 가기 시작하고 다 채우면 멈춰요. 다른 탭에 가 있는 동안은 멈춰요. 연습 책상은 안 재요.
@@ -129,10 +144,11 @@ node tools/gen_desk.js 2026-12-15 1 --force # 그날 것을 다시 만듦
 ## 검사
 
 ```
-for f in desk/puzzles/*.json; do node tools/validate_desk.js $f; done
+for f in desk/puzzles/*.json desk/puzzles/spare/*.json; do node tools/validate_desk.js $f; done
 node tools/test_desk_logic.js
 node tools/test_desk_screen.js
 node tools/test_desk_gen.js
+node tools/test_desk_spare.js
 ```
 
 OK가 나오면 물건 목록, 그림 파일 크기, 퍼즐 형식, 정답(겹침, 빈칸, 책상 밖, 조건)이 모두 맞는 거예요.

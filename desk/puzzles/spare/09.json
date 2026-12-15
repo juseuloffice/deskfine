@@ -1,0 +1,270 @@
+{
+ "spare": true,
+ "level": 4,
+ "intro": "하인사가 반품 상자를 책상에 두고 갔다.",
+ "stages": [
+  {
+   "key": "am",
+   "w": 5,
+   "h": 5,
+   "blocked": [
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     1
+    ],
+    [
+     4,
+     2
+    ]
+   ],
+   "pieces": [
+    "calendar",
+    "laptop",
+    "laptop",
+    "postit",
+    "postit"
+   ],
+   "solution": [
+    {
+     "id": "laptop",
+     "rot": 2,
+     "r": 0,
+     "c": 0
+    },
+    {
+     "id": "laptop",
+     "rot": 1,
+     "r": 0,
+     "c": 3
+    },
+    {
+     "id": "calendar",
+     "rot": 3,
+     "r": 2,
+     "c": 2
+    },
+    {
+     "id": "postit",
+     "rot": 1,
+     "r": 3,
+     "c": 0
+    },
+    {
+     "id": "postit",
+     "rot": 1,
+     "r": 3,
+     "c": 3
+    }
+   ],
+   "ways": 5
+  },
+  {
+   "key": "lunch",
+   "w": 6,
+   "h": 6,
+   "blocked": [
+    [
+     0,
+     3
+    ],
+    [
+     0,
+     4
+    ],
+    [
+     0,
+     5
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     3,
+     5
+    ],
+    [
+     4,
+     5
+    ]
+   ],
+   "pieces": [
+    "ball",
+    "binder",
+    "laptop",
+    "laptop",
+    "laptop",
+    "laptop",
+    "mug"
+   ],
+   "solution": [
+    {
+     "id": "laptop",
+     "rot": 2,
+     "r": 0,
+     "c": 0
+    },
+    {
+     "id": "laptop",
+     "rot": 2,
+     "r": 1,
+     "c": 3
+    },
+    {
+     "id": "laptop",
+     "rot": 1,
+     "r": 2,
+     "c": 1
+    },
+    {
+     "id": "binder",
+     "rot": 0,
+     "r": 3,
+     "c": 0
+    },
+    {
+     "id": "laptop",
+     "rot": 1,
+     "r": 3,
+     "c": 3
+    },
+    {
+     "id": "mug",
+     "rot": 0,
+     "r": 5,
+     "c": 2
+    },
+    {
+     "id": "ball",
+     "rot": 2,
+     "r": 5,
+     "c": 5
+    }
+   ],
+   "ways": 12
+  },
+  {
+   "key": "pm",
+   "w": 7,
+   "h": 7,
+   "blocked": [
+    [
+     0,
+     0
+    ],
+    [
+     1,
+     0
+    ],
+    [
+     3,
+     1
+    ],
+    [
+     4,
+     6
+    ],
+    [
+     6,
+     2
+    ],
+    [
+     6,
+     5
+    ]
+   ],
+   "pieces": [
+    "binder",
+    "calendar",
+    "keyboard",
+    "keyboard",
+    "keyboard",
+    "laptop",
+    "laptop",
+    "laptop",
+    "palmrest",
+    "plant",
+    "timer"
+   ],
+   "solution": [
+    {
+     "id": "laptop",
+     "rot": 1,
+     "r": 0,
+     "c": 1
+    },
+    {
+     "id": "laptop",
+     "rot": 2,
+     "r": 0,
+     "c": 3
+    },
+    {
+     "id": "keyboard",
+     "rot": 1,
+     "r": 0,
+     "c": 6
+    },
+    {
+     "id": "keyboard",
+     "rot": 1,
+     "r": 2,
+     "c": 0
+    },
+    {
+     "id": "laptop",
+     "rot": 1,
+     "r": 2,
+     "c": 3
+    },
+    {
+     "id": "keyboard",
+     "rot": 1,
+     "r": 2,
+     "c": 5
+    },
+    {
+     "id": "binder",
+     "rot": 0,
+     "r": 3,
+     "c": 2
+    },
+    {
+     "id": "palmrest",
+     "rot": 3,
+     "r": 4,
+     "c": 1
+    },
+    {
+     "id": "plant",
+     "rot": 1,
+     "r": 5,
+     "c": 3
+    },
+    {
+     "id": "calendar",
+     "rot": 1,
+     "r": 5,
+     "c": 6
+    },
+    {
+     "id": "timer",
+     "rot": 0,
+     "r": 6,
+     "c": 0
+    }
+   ],
+   "ways": 98,
+   "rule": {
+    "item": "laptop",
+    "edge": "top",
+    "who": "overtime",
+    "line": "거치대는 맨 윗줄. 눈높이 맞춰야 버틴다."
+   }
+  }
+ ]
+}

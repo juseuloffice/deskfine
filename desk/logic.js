@@ -163,7 +163,30 @@
     return Object.assign({ key }, TYPES[key]);
   }
 
-  const api = { normalize, rotate, onEdge, Desk, resultType, TYPES };
+  // 그날 퍼즐 파일이 없을 때 열 예비 퍼즐. tools/gen_desk.js의 LEVEL, makeSpare와 맞춰야 해요.
+  // 예비 k번의 난이도는 1 + (k-1)%5라서, 난이도 L은 L, L+5, ... L+25번(6개)이에요.
+  // 난이도 3인 수·토·일은 한 주에 서로 다른 것을, 주가 바뀌면 다음 것을 써서
+  // 같은 주 안이나 다음 주 같은 요일에 같은 예비 퍼즐이 나오지 않게 해요.
+  const LEVEL = [3, 1, 2, 3, 4, 5, 3];
+  const DAYS = ['일', '월', '화', '수', '목', '금', '토'];
+  const WEEK = [1, 2, 3, 4, 5, 6, 0]; // 월요일부터
+  function spareFor(date) {
+    const n = Math.floor(Date.UTC(+date.slice(0, 4), +date.slice(5, 7) - 1, +date.slice(8, 10)) / 86400000);
+    const dow = (n + 4) % 7; // 1970-01-01은 목요일
+    const week = Math.floor((n + 3) / 7); // 월요일에 바뀌는 주 번호
+    const same = WEEK.filter(d => LEVEL[d] === LEVEL[dow]);
+    const slot = (week * same.length + same.indexOf(dow)) % 6;
+    const k = LEVEL[dow] + 5 * slot;
+    return { file: String(k).padStart(2, '0'), level: LEVEL[dow],
+      prefix: DAYS[dow] + '요일 ' + (dow === 0 || dow === 6 ? '출근.' : '아침.') + ' ' };
+  }
+  // 예비 퍼즐을 그날 퍼즐처럼 쓰도록 날짜와 첫 문장을 채워요. 원본은 건드리지 않아요.
+  function fromSpare(spare, date) {
+    const s = spareFor(date);
+    return Object.assign({}, spare, { date, intro: s.prefix + spare.intro, spareFile: s.file });
+  }
+
+  const api = { normalize, rotate, onEdge, Desk, resultType, TYPES, spareFor, fromSpare };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.DeskLogic = api;
 })(this);

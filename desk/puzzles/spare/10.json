@@ -1,0 +1,252 @@
+{
+ "spare": true,
+ "level": 5,
+ "intro": "이코드 책상에 사은품 상자가 도착했다.",
+ "stages": [
+  {
+   "key": "am",
+   "w": 5,
+   "h": 5,
+   "blocked": [
+    [
+     0,
+     0
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     3,
+     3
+    ]
+   ],
+   "pieces": [
+    "calendar",
+    "keyboard",
+    "keyboard",
+    "laptop",
+    "laptop"
+   ],
+   "solution": [
+    {
+     "id": "laptop",
+     "rot": 0,
+     "r": 0,
+     "c": 1
+    },
+    {
+     "id": "keyboard",
+     "rot": 3,
+     "r": 0,
+     "c": 4
+    },
+    {
+     "id": "keyboard",
+     "rot": 3,
+     "r": 1,
+     "c": 0
+    },
+    {
+     "id": "laptop",
+     "rot": 3,
+     "r": 2,
+     "c": 1
+    },
+    {
+     "id": "calendar",
+     "rot": 0,
+     "r": 4,
+     "c": 3
+    }
+   ],
+   "ways": 1
+  },
+  {
+   "key": "lunch",
+   "w": 6,
+   "h": 6,
+   "blocked": [
+    [
+     0,
+     0
+    ],
+    [
+     1,
+     0
+    ],
+    [
+     3,
+     1
+    ],
+    [
+     4,
+     1
+    ],
+    [
+     4,
+     5
+    ]
+   ],
+   "pieces": [
+    "binder",
+    "calendar",
+    "keyboard",
+    "laptop",
+    "laptop",
+    "laptop",
+    "palmrest"
+   ],
+   "solution": [
+    {
+     "id": "laptop",
+     "rot": 3,
+     "r": 0,
+     "c": 1
+    },
+    {
+     "id": "laptop",
+     "rot": 3,
+     "r": 0,
+     "c": 3
+    },
+    {
+     "id": "keyboard",
+     "rot": 1,
+     "r": 0,
+     "c": 5
+    },
+    {
+     "id": "palmrest",
+     "rot": 1,
+     "r": 2,
+     "c": 0
+    },
+    {
+     "id": "laptop",
+     "rot": 3,
+     "r": 3,
+     "c": 2
+    },
+    {
+     "id": "binder",
+     "rot": 0,
+     "r": 3,
+     "c": 4
+    },
+    {
+     "id": "calendar",
+     "rot": 2,
+     "r": 5,
+     "c": 0
+    }
+   ],
+   "ways": 1
+  },
+  {
+   "key": "pm",
+   "w": 7,
+   "h": 7,
+   "blocked": [
+    [
+     0,
+     6
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     3,
+     5
+    ],
+    [
+     4,
+     5
+    ],
+    [
+     6,
+     0
+    ],
+    [
+     6,
+     1
+    ]
+   ],
+   "pieces": [
+    "binder",
+    "binder",
+    "keyboard",
+    "laptop",
+    "laptop",
+    "laptop",
+    "laptop",
+    "laptop",
+    "timer"
+   ],
+   "solution": [
+    {
+     "id": "laptop",
+     "rot": 0,
+     "r": 0,
+     "c": 0
+    },
+    {
+     "id": "laptop",
+     "rot": 2,
+     "r": 0,
+     "c": 3
+    },
+    {
+     "id": "binder",
+     "rot": 3,
+     "r": 1,
+     "c": 4
+    },
+    {
+     "id": "laptop",
+     "rot": 0,
+     "r": 2,
+     "c": 0
+    },
+    {
+     "id": "laptop",
+     "rot": 1,
+     "r": 3,
+     "c": 3
+    },
+    {
+     "id": "keyboard",
+     "rot": 1,
+     "r": 3,
+     "c": 6
+    },
+    {
+     "id": "laptop",
+     "rot": 2,
+     "r": 4,
+     "c": 0
+    },
+    {
+     "id": "binder",
+     "rot": 3,
+     "r": 5,
+     "c": 3
+    },
+    {
+     "id": "timer",
+     "rot": 3,
+     "r": 6,
+     "c": 2
+    }
+   ],
+   "ways": 1,
+   "rule": {
+    "item": "binder",
+    "edge": "right",
+    "who": "hr",
+    "line": "서류철은 오른쪽 끝. 결재 올릴 거예요."
+   }
+  }
+ ]
+}

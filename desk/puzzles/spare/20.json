@@ -1,0 +1,252 @@
+{
+ "spare": true,
+ "level": 5,
+ "intro": "최세일이 주문한 상자가 책상을 차지했다.",
+ "stages": [
+  {
+   "key": "am",
+   "w": 5,
+   "h": 5,
+   "blocked": [
+    [
+     0,
+     0
+    ],
+    [
+     1,
+     0
+    ],
+    [
+     3,
+     1
+    ]
+   ],
+   "pieces": [
+    "calendar",
+    "calendar",
+    "laptop",
+    "laptop",
+    "laptop"
+   ],
+   "solution": [
+    {
+     "id": "laptop",
+     "rot": 1,
+     "r": 0,
+     "c": 1
+    },
+    {
+     "id": "laptop",
+     "rot": 3,
+     "r": 0,
+     "c": 3
+    },
+    {
+     "id": "calendar",
+     "rot": 3,
+     "r": 2,
+     "c": 0
+    },
+    {
+     "id": "laptop",
+     "rot": 2,
+     "r": 3,
+     "c": 2
+    },
+    {
+     "id": "calendar",
+     "rot": 0,
+     "r": 4,
+     "c": 0
+    }
+   ],
+   "ways": 1
+  },
+  {
+   "key": "lunch",
+   "w": 6,
+   "h": 6,
+   "blocked": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     3
+    ],
+    [
+     0,
+     4
+    ],
+    [
+     3,
+     1
+    ],
+    [
+     4,
+     3
+    ]
+   ],
+   "pieces": [
+    "binder",
+    "keyboard",
+    "laptop",
+    "laptop",
+    "palmrest",
+    "postit",
+    "postit"
+   ],
+   "solution": [
+    {
+     "id": "laptop",
+     "rot": 3,
+     "r": 0,
+     "c": 1
+    },
+    {
+     "id": "keyboard",
+     "rot": 3,
+     "r": 0,
+     "c": 5
+    },
+    {
+     "id": "palmrest",
+     "rot": 1,
+     "r": 1,
+     "c": 0
+    },
+    {
+     "id": "laptop",
+     "rot": 1,
+     "r": 1,
+     "c": 3
+    },
+    {
+     "id": "binder",
+     "rot": 0,
+     "r": 3,
+     "c": 2
+    },
+    {
+     "id": "postit",
+     "rot": 0,
+     "r": 4,
+     "c": 0
+    },
+    {
+     "id": "postit",
+     "rot": 3,
+     "r": 4,
+     "c": 4
+    }
+   ],
+   "ways": 1
+  },
+  {
+   "key": "pm",
+   "w": 7,
+   "h": 7,
+   "blocked": [
+    [
+     0,
+     4
+    ],
+    [
+     1,
+     0
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     3,
+     5
+    ],
+    [
+     3,
+     6
+    ],
+    [
+     6,
+     0
+    ]
+   ],
+   "pieces": [
+    "binder",
+    "binder",
+    "laptop",
+    "laptop",
+    "laptop",
+    "laptop",
+    "laptop",
+    "postit",
+    "timer"
+   ],
+   "solution": [
+    {
+     "id": "binder",
+     "rot": 2,
+     "r": 0,
+     "c": 0
+    },
+    {
+     "id": "postit",
+     "rot": 3,
+     "r": 0,
+     "c": 2
+    },
+    {
+     "id": "laptop",
+     "rot": 1,
+     "r": 0,
+     "c": 5
+    },
+    {
+     "id": "binder",
+     "rot": 3,
+     "r": 1,
+     "c": 2
+    },
+    {
+     "id": "laptop",
+     "rot": 1,
+     "r": 3,
+     "c": 0
+    },
+    {
+     "id": "laptop",
+     "rot": 2,
+     "r": 3,
+     "c": 2
+    },
+    {
+     "id": "laptop",
+     "rot": 3,
+     "r": 4,
+     "c": 5
+    },
+    {
+     "id": "laptop",
+     "rot": 0,
+     "r": 5,
+     "c": 2
+    },
+    {
+     "id": "timer",
+     "rot": 2,
+     "r": 6,
+     "c": 1
+    }
+   ],
+   "ways": 1,
+   "rule": {
+    "item": "postit",
+    "edge": "top",
+    "who": "marketer",
+    "line": "포스트잇은 맨 윗줄. 아이디어 붙일 자리."
+   }
+  }
+ ]
+}

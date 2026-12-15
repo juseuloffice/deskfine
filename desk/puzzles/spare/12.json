@@ -1,0 +1,270 @@
+{
+ "spare": true,
+ "level": 2,
+ "intro": "김부장 자리 정리하는 날. 상자는 못 치운다.",
+ "stages": [
+  {
+   "key": "am",
+   "w": 5,
+   "h": 5,
+   "blocked": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     0
+    ]
+   ],
+   "pieces": [
+    "keyboard",
+    "laptop",
+    "laptop",
+    "palmrest",
+    "palmrest"
+   ],
+   "solution": [
+    {
+     "id": "laptop",
+     "rot": 3,
+     "r": 0,
+     "c": 2
+    },
+    {
+     "id": "palmrest",
+     "rot": 1,
+     "r": 0,
+     "c": 4
+    },
+    {
+     "id": "keyboard",
+     "rot": 1,
+     "r": 1,
+     "c": 1
+    },
+    {
+     "id": "palmrest",
+     "rot": 1,
+     "r": 2,
+     "c": 0
+    },
+    {
+     "id": "laptop",
+     "rot": 0,
+     "r": 3,
+     "c": 2
+    }
+   ],
+   "ways": 18
+  },
+  {
+   "key": "lunch",
+   "w": 6,
+   "h": 6,
+   "blocked": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     5
+    ],
+    [
+     4,
+     0
+    ],
+    [
+     4,
+     1
+    ],
+    [
+     5,
+     0
+    ],
+    [
+     5,
+     5
+    ]
+   ],
+   "pieces": [
+    "binder",
+    "keyboard",
+    "keyboard",
+    "laptop",
+    "mug",
+    "palmrest",
+    "postit",
+    "postit"
+   ],
+   "solution": [
+    {
+     "id": "postit",
+     "rot": 2,
+     "r": 0,
+     "c": 1
+    },
+    {
+     "id": "laptop",
+     "rot": 3,
+     "r": 0,
+     "c": 3
+    },
+    {
+     "id": "binder",
+     "rot": 0,
+     "r": 1,
+     "c": 0
+    },
+    {
+     "id": "keyboard",
+     "rot": 1,
+     "r": 1,
+     "c": 5
+    },
+    {
+     "id": "mug",
+     "rot": 1,
+     "r": 2,
+     "c": 1
+    },
+    {
+     "id": "palmrest",
+     "rot": 3,
+     "r": 2,
+     "c": 2
+    },
+    {
+     "id": "postit",
+     "rot": 2,
+     "r": 3,
+     "c": 3
+    },
+    {
+     "id": "keyboard",
+     "rot": 0,
+     "r": 5,
+     "c": 1
+    }
+   ],
+   "ways": 126
+  },
+  {
+   "key": "pm",
+   "w": 7,
+   "h": 7,
+   "blocked": [
+    [
+     0,
+     0
+    ],
+    [
+     3,
+     2
+    ],
+    [
+     3,
+     3
+    ],
+    [
+     3,
+     5
+    ],
+    [
+     3,
+     6
+    ],
+    [
+     4,
+     2
+    ]
+   ],
+   "pieces": [
+    "binder",
+    "calendar",
+    "keyboard",
+    "laptop",
+    "laptop",
+    "laptop",
+    "laptop",
+    "palmrest",
+    "palmrest",
+    "plant"
+   ],
+   "solution": [
+    {
+     "id": "laptop",
+     "rot": 2,
+     "r": 0,
+     "c": 1
+    },
+    {
+     "id": "keyboard",
+     "rot": 1,
+     "r": 0,
+     "c": 4
+    },
+    {
+     "id": "laptop",
+     "rot": 3,
+     "r": 0,
+     "c": 5
+    },
+    {
+     "id": "binder",
+     "rot": 0,
+     "r": 1,
+     "c": 0
+    },
+    {
+     "id": "palmrest",
+     "rot": 0,
+     "r": 2,
+     "c": 1
+    },
+    {
+     "id": "laptop",
+     "rot": 1,
+     "r": 4,
+     "c": 0
+    },
+    {
+     "id": "laptop",
+     "rot": 0,
+     "r": 4,
+     "c": 3
+    },
+    {
+     "id": "palmrest",
+     "rot": 3,
+     "r": 4,
+     "c": 6
+    },
+    {
+     "id": "plant",
+     "rot": 2,
+     "r": 5,
+     "c": 2
+    },
+    {
+     "id": "calendar",
+     "rot": 2,
+     "r": 6,
+     "c": 4
+    }
+   ],
+   "ways": 840,
+   "rule": {
+    "item": "palmrest",
+    "edge": "bottom",
+    "who": "freespirit",
+    "line": "팜레스트는 맨 아랫줄. 손목이 편해야지."
+   }
+  }
+ ]
+}

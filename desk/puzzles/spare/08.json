@@ -1,0 +1,284 @@
+{
+ "spare": true,
+ "level": 3,
+ "intro": "최세일 자리에 택배가 또 왔다.",
+ "stages": [
+  {
+   "key": "am",
+   "w": 5,
+   "h": 5,
+   "blocked": [
+    [
+     0,
+     0
+    ],
+    [
+     1,
+     0
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     2,
+     3
+    ]
+   ],
+   "pieces": [
+    "keyboard",
+    "keyboard",
+    "laptop",
+    "palmrest",
+    "palmrest",
+    "timer"
+   ],
+   "solution": [
+    {
+     "id": "keyboard",
+     "rot": 0,
+     "r": 0,
+     "c": 1
+    },
+    {
+     "id": "laptop",
+     "rot": 1,
+     "r": 1,
+     "c": 1
+    },
+    {
+     "id": "keyboard",
+     "rot": 3,
+     "r": 1,
+     "c": 4
+    },
+    {
+     "id": "palmrest",
+     "rot": 3,
+     "r": 2,
+     "c": 0
+    },
+    {
+     "id": "timer",
+     "rot": 1,
+     "r": 3,
+     "c": 3
+    },
+    {
+     "id": "palmrest",
+     "rot": 2,
+     "r": 4,
+     "c": 1
+    }
+   ],
+   "ways": 5
+  },
+  {
+   "key": "lunch",
+   "w": 6,
+   "h": 6,
+   "blocked": [
+    [
+     0,
+     0
+    ],
+    [
+     2,
+     2
+    ],
+    [
+     3,
+     2
+    ],
+    [
+     3,
+     3
+    ],
+    [
+     3,
+     4
+    ]
+   ],
+   "pieces": [
+    "binder",
+    "calendar",
+    "keyboard",
+    "laptop",
+    "laptop",
+    "postit",
+    "postit",
+    "timer"
+   ],
+   "solution": [
+    {
+     "id": "postit",
+     "rot": 3,
+     "r": 0,
+     "c": 1
+    },
+    {
+     "id": "laptop",
+     "rot": 3,
+     "r": 0,
+     "c": 3
+    },
+    {
+     "id": "keyboard",
+     "rot": 3,
+     "r": 0,
+     "c": 5
+    },
+    {
+     "id": "binder",
+     "rot": 0,
+     "r": 1,
+     "c": 0
+    },
+    {
+     "id": "timer",
+     "rot": 3,
+     "r": 2,
+     "c": 1
+    },
+    {
+     "id": "laptop",
+     "rot": 0,
+     "r": 4,
+     "c": 0
+    },
+    {
+     "id": "postit",
+     "rot": 1,
+     "r": 4,
+     "c": 3
+    },
+    {
+     "id": "calendar",
+     "rot": 3,
+     "r": 4,
+     "c": 5
+    }
+   ],
+   "ways": 70
+  },
+  {
+   "key": "pm",
+   "w": 7,
+   "h": 7,
+   "blocked": [
+    [
+     0,
+     0
+    ],
+    [
+     2,
+     5
+    ],
+    [
+     3,
+     5
+    ],
+    [
+     4,
+     5
+    ],
+    [
+     5,
+     3
+    ],
+    [
+     6,
+     5
+    ]
+   ],
+   "pieces": [
+    "ball",
+    "binder",
+    "binder",
+    "calendar",
+    "laptop",
+    "laptop",
+    "laptop",
+    "laptop",
+    "palmrest",
+    "postit",
+    "timer"
+   ],
+   "solution": [
+    {
+     "id": "binder",
+     "rot": 0,
+     "r": 0,
+     "c": 1
+    },
+    {
+     "id": "laptop",
+     "rot": 2,
+     "r": 0,
+     "c": 2
+    },
+    {
+     "id": "postit",
+     "rot": 0,
+     "r": 0,
+     "c": 5
+    },
+    {
+     "id": "calendar",
+     "rot": 1,
+     "r": 1,
+     "c": 0
+    },
+    {
+     "id": "laptop",
+     "rot": 1,
+     "r": 2,
+     "c": 3
+    },
+    {
+     "id": "palmrest",
+     "rot": 3,
+     "r": 2,
+     "c": 6
+    },
+    {
+     "id": "laptop",
+     "rot": 2,
+     "r": 3,
+     "c": 0
+    },
+    {
+     "id": "laptop",
+     "rot": 0,
+     "r": 5,
+     "c": 0
+    },
+    {
+     "id": "binder",
+     "rot": 1,
+     "r": 5,
+     "c": 4
+    },
+    {
+     "id": "ball",
+     "rot": 1,
+     "r": 6,
+     "c": 3
+    },
+    {
+     "id": "timer",
+     "rot": 0,
+     "r": 6,
+     "c": 6
+    }
+   ],
+   "ways": 124,
+   "rule": {
+    "item": "binder",
+    "edge": "right",
+    "who": "hr",
+    "line": "서류철은 오른쪽 끝. 결재 올릴 거예요."
+   }
+  }
+ ]
+}

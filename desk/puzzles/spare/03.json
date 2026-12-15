@@ -1,0 +1,277 @@
+{
+ "spare": true,
+ "level": 3,
+ "intro": "박그림 책상에 사은품 상자가 도착했다.",
+ "stages": [
+  {
+   "key": "am",
+   "w": 5,
+   "h": 5,
+   "blocked": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     1
+    ],
+    [
+     2,
+     4
+    ]
+   ],
+   "pieces": [
+    "calendar",
+    "calendar",
+    "laptop",
+    "laptop",
+    "laptop"
+   ],
+   "solution": [
+    {
+     "id": "laptop",
+     "rot": 0,
+     "r": 0,
+     "c": 2
+    },
+    {
+     "id": "laptop",
+     "rot": 3,
+     "r": 1,
+     "c": 0
+    },
+    {
+     "id": "laptop",
+     "rot": 3,
+     "r": 2,
+     "c": 2
+    },
+    {
+     "id": "calendar",
+     "rot": 3,
+     "r": 3,
+     "c": 4
+    },
+    {
+     "id": "calendar",
+     "rot": 0,
+     "r": 4,
+     "c": 0
+    }
+   ],
+   "ways": 6
+  },
+  {
+   "key": "lunch",
+   "w": 6,
+   "h": 6,
+   "blocked": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     5
+    ],
+    [
+     1,
+     5
+    ],
+    [
+     3,
+     0
+    ],
+    [
+     4,
+     0
+    ]
+   ],
+   "pieces": [
+    "binder",
+    "calendar",
+    "keyboard",
+    "keyboard",
+    "keyboard",
+    "laptop",
+    "laptop",
+    "timer"
+   ],
+   "solution": [
+    {
+     "id": "binder",
+     "rot": 0,
+     "r": 0,
+     "c": 0
+    },
+    {
+     "id": "laptop",
+     "rot": 3,
+     "r": 0,
+     "c": 2
+    },
+    {
+     "id": "keyboard",
+     "rot": 1,
+     "r": 0,
+     "c": 4
+    },
+    {
+     "id": "timer",
+     "rot": 3,
+     "r": 1,
+     "c": 1
+    },
+    {
+     "id": "keyboard",
+     "rot": 3,
+     "r": 2,
+     "c": 5
+    },
+    {
+     "id": "laptop",
+     "rot": 2,
+     "r": 3,
+     "c": 1
+    },
+    {
+     "id": "calendar",
+     "rot": 1,
+     "r": 4,
+     "c": 4
+    },
+    {
+     "id": "keyboard",
+     "rot": 2,
+     "r": 5,
+     "c": 0
+    }
+   ],
+   "ways": 15
+  },
+  {
+   "key": "pm",
+   "w": 7,
+   "h": 7,
+   "blocked": [
+    [
+     0,
+     0
+    ],
+    [
+     2,
+     1
+    ],
+    [
+     2,
+     5
+    ],
+    [
+     4,
+     2
+    ],
+    [
+     4,
+     3
+    ],
+    [
+     4,
+     4
+    ],
+    [
+     4,
+     6
+    ]
+   ],
+   "pieces": [
+    "ball",
+    "binder",
+    "binder",
+    "calendar",
+    "keyboard",
+    "keyboard",
+    "keyboard",
+    "laptop",
+    "laptop",
+    "palmrest",
+    "postit"
+   ],
+   "solution": [
+    {
+     "id": "laptop",
+     "rot": 2,
+     "r": 0,
+     "c": 1
+    },
+    {
+     "id": "postit",
+     "rot": 0,
+     "r": 0,
+     "c": 4
+    },
+    {
+     "id": "keyboard",
+     "rot": 1,
+     "r": 0,
+     "c": 6
+    },
+    {
+     "id": "keyboard",
+     "rot": 3,
+     "r": 1,
+     "c": 0
+    },
+    {
+     "id": "laptop",
+     "rot": 0,
+     "r": 2,
+     "c": 2
+    },
+    {
+     "id": "keyboard",
+     "rot": 1,
+     "r": 3,
+     "c": 1
+    },
+    {
+     "id": "palmrest",
+     "rot": 1,
+     "r": 3,
+     "c": 5
+    },
+    {
+     "id": "calendar",
+     "rot": 3,
+     "r": 5,
+     "c": 0
+    },
+    {
+     "id": "binder",
+     "rot": 1,
+     "r": 5,
+     "c": 2
+    },
+    {
+     "id": "binder",
+     "rot": 3,
+     "r": 5,
+     "c": 4
+    },
+    {
+     "id": "ball",
+     "rot": 3,
+     "r": 6,
+     "c": 3
+    }
+   ],
+   "ways": 273,
+   "rule": {
+    "item": "binder",
+    "edge": "right",
+    "who": "hr",
+    "line": "서류철은 오른쪽 끝. 결재 올릴 거예요."
+   }
+  }
+ ]
+}

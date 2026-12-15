@@ -41,15 +41,20 @@
       window.DESK_DATA.items.items.forEach(it => { items[it.id] = it; });
       edges = window.DESK_DATA.items.rules.edges;
       links = window.DESK_DATA.links || {};
-      const all = window.DESK_DATA.puzzles || {};
-      puzzle = all[want] || window.DESK_DATA.puzzle; start();
+      const all = window.DESK_DATA.puzzles || {}, spares = window.DESK_DATA.spares || {};
+      const sp = spares[DeskLogic.spareFor(want).file];
+      puzzle = all[want] || (sp ? DeskLogic.fromSpare(sp, want) : window.DESK_DATA.puzzle); start();
       return Promise.resolve();
     }
     return fetch('items.json').then(r => r.json()).then(data => {
       data.items.forEach(it => { items[it.id] = it; });
       edges = data.rules.edges;
       fetch('../links.json').then(r => r.json()).then(l => { links = l; }).catch(() => { /* 링크 없이도 결과는 보여요 */ });
-      return fetch('puzzles/' + want + '.json').then(r => r.ok ? r.json() : fetch('puzzles/sample-2026-12-15.json').then(r2 => r2.json()));
+      // 그날 파일이 없으면 요일 난이도에 맞는 예비 퍼즐, 그것도 없으면 견본을 열어요.
+      const sample = () => fetch('puzzles/sample-2026-12-15.json').then(r => r.json());
+      const spare = () => fetch('puzzles/spare/' + DeskLogic.spareFor(want).file + '.json')
+        .then(r => r.ok ? r.json().then(sp => DeskLogic.fromSpare(sp, want)) : sample()).catch(sample);
+      return fetch('puzzles/' + want + '.json').then(r => r.ok ? r.json() : spare(), spare);
     }).then(p => { puzzle = p; start(); })
       .catch(() => { $('intro').textContent = '책상을 불러오지 못했어요. 잠시 뒤에 다시 열어 주세요.'; });
   }
