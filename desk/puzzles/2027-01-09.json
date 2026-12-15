@@ -10,68 +10,64 @@
    "blocked": [
     [
      0,
-     0
+     4
     ],
     [
-     1,
-     0
-    ],
-    [
-     4,
-     0
-    ],
-    [
-     4,
+     3,
      2
+    ],
+    [
+     4,
+     4
     ]
    ],
    "pieces": [
-    "keyboard",
+    "calendar",
     "laptop",
     "laptop",
-    "mug",
-    "mug",
-    "palmrest"
+    "palmrest",
+    "postit",
+    "timer"
    ],
    "solution": [
     {
-     "id": "laptop",
+     "id": "postit",
      "rot": 2,
      "r": 0,
-     "c": 1
+     "c": 0
     },
     {
-     "id": "keyboard",
+     "id": "laptop",
      "rot": 3,
      "r": 0,
-     "c": 4
-    },
-    {
-     "id": "laptop",
-     "rot": 2,
-     "r": 2,
-     "c": 0
+     "c": 2
     },
     {
      "id": "palmrest",
      "rot": 3,
+     "r": 1,
+     "c": 4
+    },
+    {
+     "id": "laptop",
+     "rot": 1,
      "r": 2,
+     "c": 0
+    },
+    {
+     "id": "timer",
+     "rot": 1,
+     "r": 3,
      "c": 3
     },
     {
-     "id": "mug",
+     "id": "calendar",
      "rot": 2,
      "r": 4,
-     "c": 1
-    },
-    {
-     "id": "mug",
-     "rot": 1,
-     "r": 4,
-     "c": 4
+     "c": 2
     }
    ],
-   "ways": 6
+   "ways": 10
   },
   {
    "key": "lunch",
@@ -80,86 +76,86 @@
    "blocked": [
     [
      0,
-     5
+     0
     ],
     [
      1,
-     1
-    ],
-    [
-     3,
-     3
-    ],
-    [
-     3,
-     4
+     0
     ],
     [
      4,
-     2
+     3
+    ],
+    [
+     4,
+     4
+    ],
+    [
+     5,
+     0
     ]
    ],
    "pieces": [
-    "binder",
-    "calendar",
-    "laptop",
+    "keyboard",
     "laptop",
     "laptop",
     "mug",
     "palmrest",
-    "palmrest"
+    "plant",
+    "postit",
+    "postit"
    ],
    "solution": [
     {
-     "id": "binder",
-     "rot": 1,
+     "id": "laptop",
+     "rot": 2,
      "r": 0,
-     "c": 0
+     "c": 1
     },
     {
      "id": "laptop",
-     "rot": 3,
-     "r": 0,
-     "c": 3
-    },
-    {
-     "id": "palmrest",
      "rot": 1,
-     "r": 1,
-     "c": 2
+     "r": 0,
+     "c": 4
     },
     {
-     "id": "palmrest",
-     "rot": 3,
-     "r": 1,
-     "c": 5
-    },
-    {
-     "id": "laptop",
-     "rot": 3,
+     "id": "postit",
+     "rot": 2,
      "r": 2,
      "c": 0
     },
     {
-     "id": "laptop",
-     "rot": 0,
-     "r": 4,
-     "c": 3
+     "id": "postit",
+     "rot": 3,
+     "r": 2,
+     "c": 2
     },
     {
-     "id": "calendar",
+     "id": "plant",
+     "rot": 0,
+     "r": 3,
+     "c": 4
+    },
+    {
+     "id": "palmrest",
      "rot": 2,
-     "r": 5,
+     "r": 4,
      "c": 0
+    },
+    {
+     "id": "keyboard",
+     "rot": 0,
+     "r": 5,
+     "c": 1
     },
     {
      "id": "mug",
      "rot": 0,
      "r": 5,
-     "c": 2
+     "c": 5
     }
    ],
-   "ways": 14
+   "ways": 40
   },
   {
    "key": "pm",
@@ -167,117 +163,117 @@
    "h": 7,
    "blocked": [
     [
-     0,
-     2
-    ],
-    [
-     0,
-     5
+     2,
+     0
     ],
     [
      2,
-     6
+     1
     ],
     [
-     3,
+     2,
+     2
+    ],
+    [
+     2,
      3
     ],
     [
      3,
-     4
+     6
     ],
     [
      5,
-     2
+     1
     ]
    ],
    "pieces": [
     "binder",
     "binder",
-    "calendar",
-    "calendar",
+    "keyboard",
     "keyboard",
     "laptop",
     "laptop",
     "palmrest",
+    "palmrest",
     "postit",
     "postit",
-    "postit"
+    "timer"
    ],
    "solution": [
     {
      "id": "laptop",
-     "rot": 1,
+     "rot": 0,
      "r": 0,
      "c": 0
-    },
-    {
-     "id": "postit",
-     "rot": 3,
-     "r": 0,
-     "c": 3
-    },
-    {
-     "id": "calendar",
-     "rot": 1,
-     "r": 0,
-     "c": 6
-    },
-    {
-     "id": "keyboard",
-     "rot": 1,
-     "r": 1,
-     "c": 2
-    },
-    {
-     "id": "binder",
-     "rot": 3,
-     "r": 1,
-     "c": 3
     },
     {
      "id": "laptop",
+     "rot": 0,
+     "r": 0,
+     "c": 3
+    },
+    {
+     "id": "palmrest",
+     "rot": 1,
+     "r": 0,
+     "c": 6
+    },
+    {
+     "id": "postit",
      "rot": 3,
+     "r": 2,
+     "c": 4
+    },
+    {
+     "id": "keyboard",
+     "rot": 0,
      "r": 3,
      "c": 0
     },
     {
+     "id": "binder",
+     "rot": 0,
+     "r": 4,
+     "c": 0
+    },
+    {
+     "id": "keyboard",
+     "rot": 0,
+     "r": 4,
+     "c": 1
+    },
+    {
      "id": "postit",
-     "rot": 1,
-     "r": 3,
+     "rot": 0,
+     "r": 4,
      "c": 5
     },
     {
-     "id": "postit",
-     "rot": 2,
-     "r": 4,
-     "c": 3
-    },
-    {
      "id": "binder",
-     "rot": 3,
-     "r": 5,
-     "c": 3
-    },
-    {
-     "id": "calendar",
      "rot": 1,
      "r": 5,
-     "c": 6
+     "c": 2
     },
     {
      "id": "palmrest",
      "rot": 2,
      "r": 6,
-     "c": 0
+     "c": 3
+    },
+    {
+     "id": "timer",
+     "rot": 0,
+     "r": 6,
+     "c": 6
     }
    ],
-   "ways": 99,
+   "ways": 1044,
    "rule": {
-    "item": "postit",
+    "item": "laptop",
     "edge": "top",
-    "who": "marketer",
-    "line": "포스트잇은 맨 윗줄. 아이디어 붙일 자리."
+    "who": "overtime",
+    "line": "거치대는 맨 윗줄. 눈높이 맞춰야 버틴다."
    }
   }
  ]

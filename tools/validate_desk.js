@@ -79,6 +79,8 @@ if (file) {
     if (s.ways !== undefined && !(Number.isInteger(s.ways) && s.ways >= 1)) errs.push(tag + 'ways는 1 이상');
     if (!Array.isArray(s.pieces) || s.pieces.length < spec.min || s.pieces.length > spec.max) errs.push(tag + '물건 수');
     (s.pieces || []).forEach(id => { if (!byId[id]) errs.push(tag + '없는 물건 ' + id); });
+    const same = {}; (s.pieces || []).forEach(id => { same[id] = (same[id] || 0) + 1; });
+    Object.keys(same).forEach(id => { if (same[id] > 2) errs.push(tag + '같은 물건 ' + id + ' ' + same[id] + '개 (2개까지)'); });
     const nIrr = (s.pieces || []).filter(id => byId[id] && isIrregular(byId[id])).length;
     if (nIrr !== spec.irregular) errs.push(tag + '꺾인 모양 물건 수 ' + nIrr + ' (' + spec.irregular + '개여야 함)');
     const grid = Array.from({ length: s.h }, () => Array(s.w).fill(null));

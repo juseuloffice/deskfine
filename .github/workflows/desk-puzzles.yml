@@ -37,6 +37,7 @@ jobs:
           done
           node tools/test_desk_logic.js
           node tools/test_desk_spare.js
+          node tools/test_desk_3days.js
 
       - name: 바뀐 게 있으면 올리기
         run: |

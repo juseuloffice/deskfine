@@ -23,6 +23,8 @@ const SPEC = { am: { w: 5, h: 5, min: 5, max: 6, irregular: 0 }, lunch: { w: 6, 
 const isIrregular = it => it.cells.length !== (1 + Math.max(...it.cells.map(c => c[0]))) * (1 + Math.max(...it.cells.map(c => c[1])));
 const IRR = new Set(itemList.filter(isIrregular).map(it => it.id));
 const CANDIDATES = 24, CAP = 3000;
+// 한 책상에 같은 물건은 2개까지. 노트북 거치대처럼 큰 물건이 서너 개씩 몰리면 단조로워요(10일차 점검).
+const MAX_SAME = 2;
 
 // 퇴근 단계 조건 카드. 말하는 사람 말투 그대로, 30자 안쪽.
 const RULES = [
@@ -86,6 +88,7 @@ function layout(key, rand) {
       let done = false;
       for (const { id, t } of cands) {
         if (IRR.has(id) && nIrr >= irregular) continue;
+        if (sol.filter(x => x.id === id).length >= MAX_SAME) continue;
         const cells = rotate(items[id].cells, t), [ar, ac] = cells[0];
         const r0 = r - ar, c0 = c - ac;
         const pts = cells.map(([a, b]) => [r0 + a, c0 + b]);

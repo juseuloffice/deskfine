@@ -197,7 +197,8 @@
 
   function fitCell() {
     const avail = Math.min($('game').clientWidth, 560) - 16;
-    cell = Math.max(44, Math.min(64, Math.floor(avail / desk.w)));
+    // 360px 폰에서 7칸 책상이 그림자까지 화면 안에 들어오게 최소 36px로 둬요.
+    cell = Math.max(36, Math.min(64, Math.floor(avail / desk.w)));
   }
 
   function draw() {

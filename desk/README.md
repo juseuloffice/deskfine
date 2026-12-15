@@ -122,6 +122,15 @@ node tools/gen_desk.js --spare 30   # desk/puzzles/spare/01~30.json. 이미 있�
   비어 있으면 칸을 숨기고, 페이지 전체에 켜 둔 자동 광고만 돌아요.
 - 결과 화면에 칼퇴 게임 바로가기도 넣었어요.
 
+## 점검과 쇼츠 (10일차)
+
+- 사흘치(12월 16~18일)를 처음부터 끝까지 풀어 보는 검사를 넣었어요: `node tools/test_desk_3days.js`.
+- 퇴근 책상마다 노트북 거치대가 3~4개씩 몰려서, 한 책상에 같은 물건은 2개까지로 바꾸고 퍼즐을 다시 만들었어요.
+  (날짜 31개, 예비 30개, 견본까지. 검사기도 3개 이상이면 걸러요)
+- 320px 작은 폰에서 7칸 책상이 화면 밖으로 넘쳐서, 칸 최소 크기를 44px에서 36px로 낮췄어요.
+- 쇼츠 영상: `python3 tools/shorts/make_shorts.py 2026-12-17 pm 결과.mp4`
+  빈 책상이 정답 순서대로 채워지는 15초 세로 영상이에요. 글자는 넣지 않아서 유튜브 편집기에서 맑은 고딕으로 올려요.
+
 ## 시간과 힌트 (6일차)
 
 - 출근, 점심, 퇴근 책상을 열면 시간이 가기 시작하고 다 채우면 멈춰요. 다른 탭에 가 있는 동안은 멈춰요. 연습 책상은 안 재요.
@@ -158,6 +167,7 @@ node tools/test_desk_logic.js
 node tools/test_desk_screen.js
 node tools/test_desk_gen.js
 node tools/test_desk_spare.js
+node tools/test_desk_3days.js
 ```
 
 OK가 나오면 물건 목록, 그림 파일 크기, 퍼즐 형식, 정답(겹침, 빈칸, 책상 밖, 조건)이 모두 맞는 거예요.

@@ -10,64 +10,72 @@
    "blocked": [
     [
      0,
-     1
+     2
     ],
     [
-     1,
+     0,
+     3
+    ],
+    [
+     3,
+     0
+    ],
+    [
+     3,
      1
     ],
     [
      4,
-     2
+     0
     ]
    ],
    "pieces": [
-    "keyboard",
+    "ball",
     "keyboard",
     "laptop",
-    "palmrest",
+    "postit",
     "postit",
     "timer"
    ],
    "solution": [
     {
-     "id": "keyboard",
-     "rot": 3,
+     "id": "laptop",
+     "rot": 1,
      "r": 0,
      "c": 0
     },
     {
      "id": "keyboard",
-     "rot": 3,
+     "rot": 1,
      "r": 0,
+     "c": 4
+    },
+    {
+     "id": "postit",
+     "rot": 1,
+     "r": 1,
      "c": 2
     },
     {
      "id": "postit",
-     "rot": 0,
-     "r": 0,
-     "c": 3
-    },
-    {
-     "id": "palmrest",
-     "rot": 3,
-     "r": 2,
-     "c": 1
-    },
-    {
-     "id": "laptop",
-     "rot": 3,
-     "r": 2,
-     "c": 3
+     "rot": 1,
+     "r": 3,
+     "c": 2
     },
     {
      "id": "timer",
-     "rot": 3,
+     "rot": 2,
      "r": 4,
-     "c": 0
+     "c": 1
+    },
+    {
+     "id": "ball",
+     "rot": 1,
+     "r": 4,
+     "c": 4
     }
    ],
-   "ways": 4
+   "ways": 6
   },
   {
    "key": "lunch",
@@ -75,80 +83,91 @@
    "h": 6,
    "blocked": [
     [
-     0,
-     0
-    ],
-    [
-     0,
-     1
-    ],
-    [
-     1,
-     1
+     2,
+     2
     ],
     [
      3,
-     5
+     2
     ],
     [
      4,
-     5
+     0
+    ],
+    [
+     4,
+     4
+    ],
+    [
+     5,
+     0
+    ],
+    [
+     5,
+     3
     ]
    ],
    "pieces": [
-    "binder",
+    "calendar",
     "keyboard",
     "laptop",
     "laptop",
-    "laptop",
     "mug",
+    "plant",
+    "postit",
     "postit"
    ],
    "solution": [
     {
      "id": "laptop",
-     "rot": 3,
-     "r": 0,
-     "c": 2
-    },
-    {
-     "id": "laptop",
-     "rot": 1,
-     "r": 0,
-     "c": 4
-    },
-    {
-     "id": "binder",
      "rot": 0,
-     "r": 1,
+     "r": 0,
      "c": 0
     },
     {
-     "id": "mug",
-     "rot": 1,
-     "r": 2,
-     "c": 1
-    },
-    {
      "id": "laptop",
-     "rot": 0,
-     "r": 3,
-     "c": 2
+     "rot": 2,
+     "r": 0,
+     "c": 3
     },
     {
      "id": "postit",
      "rot": 2,
-     "r": 4,
+     "r": 2,
      "c": 0
     },
     {
+     "id": "postit",
+     "rot": 3,
+     "r": 2,
+     "c": 3
+    },
+    {
      "id": "keyboard",
-     "rot": 0,
-     "r": 5,
+     "rot": 3,
+     "r": 2,
+     "c": 5
+    },
+    {
+     "id": "plant",
+     "rot": 2,
+     "r": 4,
+     "c": 1
+    },
+    {
+     "id": "calendar",
+     "rot": 2,
+     "r": 4,
      "c": 2
+    },
+    {
+     "id": "mug",
+     "rot": 2,
+     "r": 5,
+     "c": 4
     }
    ],
-   "ways": 7
+   "ways": 23
   },
   {
    "key": "pm",
@@ -157,44 +176,41 @@
    "blocked": [
     [
      0,
-     5
+     2
+    ],
+    [
+     1,
+     2
     ],
     [
      2,
-     3
-    ],
-    [
-     3,
-     0
+     4
     ],
     [
      5,
-     0
-    ],
-    [
-     6,
-     0
-    ],
-    [
-     6,
-     1
+     6
     ],
     [
      6,
      2
+    ],
+    [
+     6,
+     6
     ]
    ],
    "pieces": [
+    "ball",
+    "binder",
+    "binder",
     "keyboard",
     "keyboard",
     "laptop",
     "laptop",
-    "laptop",
-    "laptop",
-    "mug",
     "palmrest",
-    "plant",
-    "plant"
+    "palmrest",
+    "postit",
+    "postit"
    ],
    "solution": [
     {
@@ -207,63 +223,69 @@
      "id": "laptop",
      "rot": 0,
      "r": 0,
-     "c": 2
+     "c": 3
     },
     {
-     "id": "keyboard",
+     "id": "palmrest",
      "rot": 3,
      "r": 0,
      "c": 6
     },
     {
-     "id": "plant",
-     "rot": 1,
-     "r": 1,
-     "c": 4
-    },
-    {
-     "id": "keyboard",
-     "rot": 1,
+     "id": "postit",
+     "rot": 3,
      "r": 2,
      "c": 2
     },
     {
-     "id": "plant",
-     "rot": 1,
+     "id": "binder",
+     "rot": 0,
+     "r": 2,
+     "c": 5
+    },
+    {
+     "id": "keyboard",
+     "rot": 3,
      "r": 3,
      "c": 0
     },
     {
-     "id": "laptop",
-     "rot": 0,
+     "id": "keyboard",
+     "rot": 1,
      "r": 3,
-     "c": 3
-    },
-    {
-     "id": "palmrest",
-     "rot": 1,
-     "r": 4,
-     "c": 6
-    },
-    {
-     "id": "mug",
-     "rot": 1,
-     "r": 5,
      "c": 1
     },
     {
-     "id": "laptop",
+     "id": "binder",
      "rot": 0,
-     "r": 5,
+     "r": 3,
+     "c": 4
+    },
+    {
+     "id": "ball",
+     "rot": 1,
+     "r": 3,
+     "c": 6
+    },
+    {
+     "id": "postit",
+     "rot": 1,
+     "r": 4,
+     "c": 2
+    },
+    {
+     "id": "palmrest",
+     "rot": 2,
+     "r": 6,
      "c": 3
     }
    ],
-   "ways": 65,
+   "ways": 509,
    "rule": {
-    "item": "plant",
-    "edge": "left",
-    "who": "design",
-    "line": "화분은 왼쪽 끝 줄. 햇빛 받아야 해."
+    "item": "keyboard",
+    "edge": "bottom",
+    "who": "dev",
+    "line": "키보드는 맨 아랫줄. 손목 각도 중요해."
    }
   }
  ]
