@@ -28,6 +28,15 @@
 
   gtag('config', 'G-6Q23JJHGC8');
 </script>
+<style>
+/* 홈 카드 맨 아래 미니게임은 한 줄 전체를 쓰는 배너 카드로 */
+.cards .card.wide{grid-column:1/-1;display:grid;grid-template-columns:1fr auto;align-items:center;gap:18px;background:var(--y)!important}
+.cards .card.wide .txt{min-width:0}
+.cards .card.wide h3{margin:0 0 6px}
+.cards .card.wide p{margin:0;flex:none}
+.cards .card.wide .btn{align-self:center;padding:12px 22px;font-size:15px;white-space:nowrap}
+@media(max-width:860px){.cards .card.wide{grid-template-columns:1fr}.cards .card.wide .btn{justify-self:start}}
+</style>
 </head><body><div class="wrap">
 <header class="top"><a class="logo" href="index.html"><img src="logo.png" alt="deskfine" height="44"></a><nav class="menu"><a href="index.html" class=on>홈</a><a href="game.html">직장인 생존기</a><a href="shop.html">데스크 상점</a><a href="stories.html">살아가는 이야기</a></nav><div class="lang" role="group" aria-label="Language"><a class="on" aria-current="true">KO</a><a href="en/index.html" hreflang="en" title="English">EN</a></div></header>
 <div class="hero"><div><h1>월요일은 평범해도<br>내 책상은 <em>평범하지 않게</em></h1><p>데스크템 구경하고, 직장인 생존기 한 판 하고, 오늘 하루 버틸 이야기까지. 평범함을 거부하는 MZ 오피스 놀이터예요.</p><div class="cta"><a class="btn" href="game.html">출근하기</a><a class="btn alt" href="shop.html">데스크템 보기</a></div></div><div class="art"><img src="hero-desk.png" alt="데스크파인 데스크 아이템 일러스트" width="640" height="640"></div><div class="pow">NO NORMAL!</div></div>
@@ -37,6 +46,7 @@
 <div class="card"><span class="tag">GAME</span><h3>직장인 생존기</h3><p>12번의 사건으로 알아보는 나의 직장인 성향과 오늘의 운세. 결과를 이미지로 공유할 수 있어요.</p><a class="btn" href="game.html">출근하기</a></div>
 <div class="card"><span class="tag">SHOP</span><h3>데스크 상점</h3><p>책상에 두면 기분 좋아지는 물건만 골랐어요. 생존템, 힐링템, 감성템 같은 분류로 구경해 보세요.</p><a class="btn alt" href="shop.html">상점 구경하기</a></div>
 <div class="card"><span class="tag">STORY</span><h3>살아가는 이야기</h3><p>퇴근길 한 줄, 점심시간 수다, 월급날 마음. 짧게 읽고 가세요.</p><a class="btn alt" href="stories.html">이야기 읽기</a></div>
+<div class="card wide"><div class="txt"><span class="tag">MINI GAME</span><h3>부장님 몰래 칼퇴하기</h3><p>부장님이 뒤돌아볼 때 손을 떼세요. 18:00 정각에 짐을 다 싸고 사무실을 빠져나가는 퇴근 타이밍 게임이에요.</p></div><a class="btn" href="escape.html">칼퇴 도전하기</a></div>
 </div>
 <div class="quote"><span id="ol">"괜찮아요"는 대부분 괜찮지 않다는 뜻이다.</span><small>오늘의 한 줄</small></div>
 <div class="sec"><h2>이번 주 데스크템</h2><a href="shop.html">전체 보기 →</a></div>
