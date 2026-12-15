@@ -10,7 +10,7 @@
     left: (r, c, d) => c === 0, right: (r, c, d) => c === d.w - 1
   };
   const $ = id => document.getElementById(id);
-  let items = {}, edges = {}, puzzle = null, stages = [], desk = null, stageIdx = 0, sel = null, cell = 48;
+  let items = {}, edges = {}, puzzle = null, stages = [], desk = null, stageIdx = 0, sel = null, cell = 48, finished = false;
   let cellEls = [], drag = null, justDragged = false;
   // 오늘 기록: 단계별 걸린 시간(ms)과 힌트 수. 이 브라우저에 날짜별로 저장해요.
   let rec = { done: {}, acc: {}, hints: {}, backs: {}, layout: {} }, running = null, ticker = null;
@@ -155,6 +155,7 @@
       rule.textContent = (WHO[s.rule.who] || '') + ': ' + s.rule.line;
     } else rule.hidden = true;
     $('next').hidden = true;
+    finished = false;
     pauseClock();
     if (REAL(s.key) && !rec.done[s.key]) startClock(s.key);
     if (s.key === 'tut') coach();
@@ -228,6 +229,9 @@
     });
     drawTray();
     $('turn').disabled = sel === null;
+    // 끝낸 책상에서 물건을 다시 빼면 끝 화면을 접고 원래 버튼들을 다시 보여 줘요.
+    if (finished && !desk.done()) { finished = false; $('next').hidden = true; }
+    $('play').classList.toggle('fin', finished);
   }
 
   function drawTray() {
@@ -728,10 +732,23 @@
       } else say(STAGE_NAME[s.key] + ' 책상 정리 끝! ' + fmt(d.ms) + (d.hints ? ', 힌트 ' + d.hints + '번' : ''), true);
       showClock();
     }
+    finished = true;
+    $('play').classList.toggle('fin', true);
     if (nxt) {
-      $('next').textContent = STAGE_NAME[nxt.key] + ' 책상으로';
+      $('next').textContent = STAGE_NAME[nxt.key] + ' 책상으로 →';
       $('next').hidden = false;
     }
+    showNext(nxt ? $('next') : $('resbtn'));
+  }
+
+  // 끝난 뒤 다음 버튼이 화면 가운데 오게 내려 줘요.
+  function showNext(btn) {
+    if (!btn || btn.hidden || !btn.scrollIntoView) return;
+    const calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    setTimeout(() => {
+      btn.scrollIntoView({ block: 'center', behavior: calm ? 'auto' : 'smooth' });
+      if (btn.focus) btn.focus({ preventScroll: true });
+    }, 120);
   }
 
   $('board').addEventListener('click', onBoard);
@@ -742,7 +759,7 @@
     draw();
   });
   $('reset').addEventListener('click', () => {
-    desk.reset(); sel = null; $('next').hidden = true;
+    desk.reset(); sel = null; $('next').hidden = true; finished = false;
     if (stages[stageIdx].key === 'tut') coach(); else say('처음부터 다시 해요.');
     draw();
   });

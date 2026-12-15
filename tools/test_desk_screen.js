@@ -38,7 +38,8 @@ tray()[0].listeners.click(); tray()[0].listeners.click(); tap(0, 1);
 tray()[0].listeners.click(); tap(2, 1);
 ok(els.msg._t.startsWith('연습 끝'), '연습 끝 안내');
 ok(!els.next.hidden && store.deskfine_desk_tut_done === '1', '다음 버튼과 연습 완료 저장');
-els.next.listeners.click();
+ok(els.play.cls.has('fin') && els.next._t.includes('출근'), '끝나면 끝 화면으로 바뀌고 다음 버튼은 출근 책상');
+els.next.listeners.click(); ok(!els.play.cls.has('fin') && els.next.hidden, '다음 책상에선 끝 화면이 접힘');
 ok(els.board.style.width === 5 * 64 + 'px', '출근 책상으로 넘어감');
 
 // 끌어다 놓기: 출근 책상 정답의 첫 물건을 서랍에서 끌어 정답 자리에 놓아요(마우스, 칸 64px).

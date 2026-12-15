@@ -29,7 +29,6 @@
 .how summary{cursor:pointer;font-weight:900;min-height:44px;display:flex;align-items:center}
 .how ol{margin:0 0 6px;padding-left:22px;font-weight:600}
 .how p{margin:0 0 12px;font-size:14px;color:var(--sub);font-weight:700}
-.tools button.go{background:var(--ink);color:#fff;box-shadow:3px 3px 0 var(--pk)}
 .tools button[hidden]{display:none}
 .stages{flex-wrap:wrap}
 .tray button{touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
@@ -65,3 +64,13 @@
 /* 결과 아래 광고 한 칸: 버튼과 떨어뜨려 실수로 누르지 않게 */
 .adslot{margin:32px auto 0;max-width:560px;min-height:100px;text-align:center}
 .adslot .adlabel{display:block;font-size:11px;color:var(--sub);margin-bottom:4px}
+/* 책상을 끝내면 끝 안내 바로 아래에 다음 버튼을 크게 띄워요 */
+.nextbar{display:grid;gap:12px}
+.nextbar button{font:inherit;width:100%;min-height:60px;margin:0 0 14px;padding:10px 16px;font-size:20px;font-weight:900;letter-spacing:-.5px;border:3px solid var(--line);border-radius:16px;background:var(--pk);color:var(--ink);box-shadow:5px 5px 0 var(--line);cursor:pointer;animation:nudge 1.2s ease-in-out 3}
+.nextbar button.res{background:var(--ink);color:#fff;box-shadow:5px 5px 0 var(--pk)}
+.nextbar button:active{transform:translate(3px,3px);box-shadow:2px 2px 0 var(--line)}
+.nextbar button[hidden]{display:none}
+@keyframes nudge{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+#play.fin .tools,#play.fin .tray{display:none}
+#play.fin .msg.done{font-size:17px;padding:12px}
+@media(prefers-reduced-motion:reduce){.nextbar button{animation:none}}
