@@ -402,6 +402,29 @@
     return b;
   }
 
+  // ---- 결과 아래 광고 한 칸 ----
+  // AdSense에서 만든 디스플레이 광고 단위의 번호(data-ad-slot)를 AD_SLOT에 넣으면 나와요.
+  // 비어 있거나 미리보기 페이지면 자리를 숨겨요. 버튼과 붙지 않게 위에 여백을 둬요(game.css .adslot).
+  const AD_CLIENT = 'ca-pub-3280019622538809';
+  const AD_SLOT = '';
+  let adEl = null;
+  function adBox() {
+    if (adEl) return adEl; // 결과를 다시 열어도 같은 칸을 써요(광고를 두 번 부르면 오류가 나요)
+    adEl = el('div', 'adslot');
+    if (!AD_SLOT || window.DESK_DATA) { adEl.hidden = true; return adEl; }
+    adEl.appendChild(el('span', 'adlabel', '광고'));
+    const ins = document.createElement('ins');
+    ins.className = 'adsbygoogle';
+    ins.style.display = 'block';
+    ins.setAttribute('data-ad-client', AD_CLIENT);
+    ins.setAttribute('data-ad-slot', AD_SLOT);
+    ins.setAttribute('data-ad-format', 'auto');
+    ins.setAttribute('data-full-width-responsive', 'true');
+    adEl.appendChild(ins);
+    setTimeout(() => { try { (window.adsbygoogle = window.adsbygoogle || []).push({}); } catch (err) { adEl.hidden = true; } }, 0);
+    return adEl;
+  }
+
   function showResult() {
     pauseClock();
     const st = stats(), ty = DeskLogic.resultType(st), dl = dateLabel();
@@ -460,10 +483,12 @@
     }
     const more = el('div', 'tools rmore');
     const g = el('a', 'btn', '직장인 생존기도 해보기'); g.href = '../game.html';
+    const e = el('a', 'btn alt', '부장님 몰래 칼퇴하기'); e.href = '../escape.html';
     const back = el('button', 'alt', '책상으로 돌아가기'); back.type = 'button';
     back.addEventListener('click', () => { box.hidden = true; $('play').hidden = false; });
-    more.appendChild(g); more.appendChild(back);
+    more.appendChild(g); more.appendChild(e); more.appendChild(back);
     box.appendChild(more);
+    box.appendChild(adBox());
     $('play').hidden = true;
     box.hidden = false;
     if (box.scrollIntoView) box.scrollIntoView({ block: 'start' });

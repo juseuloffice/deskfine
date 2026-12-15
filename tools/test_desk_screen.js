@@ -150,6 +150,9 @@ setTimeout(() => {
   ok(texts.includes('합계') && texts.includes('오늘 책상에 올라간 물건'), '합계와 상점 물건');
   ok(texts.some(t => t.includes('쿠팡 파트너스')), '제휴 안내 문구');
   ok(!els.resbtn.hidden && els.quit.hidden, '다 끝내면 결과 보기 버튼');
+  ok(texts.includes('부장님 몰래 칼퇴하기'), '칼퇴 게임 바로가기');
+  const ad = els.result.children.find(n => n.className === 'adslot');
+  ok(ad && ad.hidden && els.result.children[els.result.children.length - 1] === ad, '광고 칸은 맨 아래, 미리보기에선 숨김');
   console.log(errs.length ? 'FAIL ' + errs.join(' / ') : 'OK');
   process.exit(errs.length ? 1 : 0);
 }, 1000);

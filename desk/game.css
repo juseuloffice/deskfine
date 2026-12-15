@@ -62,3 +62,6 @@
 .ritems .art{position:relative;flex:none}
 .result .disc{font-size:12px;color:var(--sub);margin:8px 0 0}
 .rmore .btn{display:inline-flex;align-items:center}
+/* 결과 아래 광고 한 칸: 버튼과 떨어뜨려 실수로 누르지 않게 */
+.adslot{margin:32px auto 0;max-width:560px;min-height:100px;text-align:center}
+.adslot .adlabel{display:block;font-size:11px;color:var(--sub);margin-bottom:4px}
