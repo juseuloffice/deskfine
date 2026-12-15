@@ -31,16 +31,21 @@
 /* 미니게임 모음: 게임 카드는 한 줄 두 개, 준비 중 카드는 아래에 한 줄 */
 .cards.games{grid-template-columns:repeat(2,1fr)}
 .cards.games .card.soon{grid-column:1/-1}
-.cards.games .card .how{font-size:13px;font-weight:800;margin:-6px 0 16px;flex:none}
+/* 메뉴에 이미 미니게임이 켜져 있으니 제목은 박스 없이 가볍게, 카드 색은 제목과 겹치지 않게 */
+.intro{margin:6px 4px 22px}
+.intro h1{margin:0 0 4px;font-size:30px;line-height:1.25;letter-spacing:-1px;font-weight:900}
+.intro p{margin:0;font-size:15px;font-weight:600;color:var(--sub)}
+.cards.games .card:nth-child(1){background:var(--y)}.cards.games .card:nth-child(2){background:var(--sky)}
+@media(max-width:640px){.intro h1{font-size:24px}}
 @media(max-width:860px){.cards.games{grid-template-columns:1fr}}
 </style>
 </head><body><div class="wrap">
 <header class="top"><a class="logo" href="index.html"><img src="../logo.png" alt="deskfine" height="44"></a><nav class="menu"><a href="index.html">Home</a><a href="game.html">Office Survival</a><a href="games.html" class=on>Mini Games</a><a href="stories.html">Stories</a></nav><div class="lang" role="group" aria-label="Language"><a href="../games.html" hreflang="ko" title="한국어">KO</a><a class="on" aria-current="true">EN</a></div></header>
-<div class="hero sm pk"><h1>Mini Games</h1><p>One round fits in a three-minute break. Dodge the boss, tidy the desk.</p></div>
+<div class="intro"><h1>Got three minutes? Play a round.</h1><p>Dodge the boss, tidy the desk.</p></div>
 <div class="cards games">
-<div class="card"><span class="tag">MINI GAME</span><h3>Sneak Out Before Boss Sees</h3><p>Hold to pack, let go the moment the boss turns, and hit the door at 6 PM sharp.</p><span class="how">Hold to pack · win streaks unlock surprises</span><a class="btn" href="escape.html">Try to escape</a></div>
-<div class="card"><span class="tag">DAILY PUZZLE</span><h3>Desk Puzzle</h3><p>Rotate a mug, a keyboard and a plant to fill every empty spot on the desk. A new desk every day, three rounds from clock-in to clock-out.</p><span class="how">In Korean for now</span><a class="btn" href="../desk/">Tidy today's desk</a></div>
-<div class="card soon"><span class="tag">COMING SOON</span><h3>Another game on the way</h3><p>We're making one more game you can sneak in at the office.</p></div>
+<div class="card"><span class="tag">Timing game</span><h3>Sneak Out Before Boss Sees</h3><p>Hold to pack, let go the moment the boss turns, and hit the door at 6 PM sharp.</p><a class="btn" href="escape.html">Try to escape</a></div>
+<div class="card"><span class="tag">Daily puzzle</span><h3>Desk Puzzle</h3><p>Rotate a mug, a keyboard and a plant to fill every empty spot on the desk. Three rounds a day, from clock-in to clock-out.</p><a class="btn" href="../desk/">Tidy today's desk</a></div>
+<div class="card soon"><span class="tag">Coming soon</span><h3>Next game</h3><p>We're making one more game you can sneak in at the office.</p></div>
 </div>
 <footer><span>© deskfine</span><span class="fl"><a href="privacy.html">Privacy Policy</a><a href="mailto:deskfinehelp@gmail.com">Contact: deskfinehelp@gmail.com</a></span><span>Made by one person, one desk at a time.</span></footer>
 </div></body></html>

@@ -31,16 +31,21 @@
 /* 미니게임 모음: 게임 카드는 한 줄 두 개, 준비 중 카드는 아래에 한 줄 */
 .cards.games{grid-template-columns:repeat(2,1fr)}
 .cards.games .card.soon{grid-column:1/-1}
-.cards.games .card .how{font-size:13px;font-weight:800;margin:-6px 0 16px;flex:none}
+/* 메뉴에 이미 미니게임이 켜져 있으니 제목은 박스 없이 가볍게, 카드 색은 제목과 겹치지 않게 */
+.intro{margin:6px 4px 22px}
+.intro h1{margin:0 0 4px;font-size:30px;line-height:1.25;letter-spacing:-1px;font-weight:900}
+.intro p{margin:0;font-size:15px;font-weight:600;color:var(--sub)}
+.cards.games .card:nth-child(1){background:var(--y)}.cards.games .card:nth-child(2){background:var(--sky)}
+@media(max-width:640px){.intro h1{font-size:24px}}
 @media(max-width:860px){.cards.games{grid-template-columns:1fr}}
 </style>
 </head><body><div class="wrap">
 <header class="top"><a class="logo" href="index.html"><img src="logo.png" alt="deskfine" height="44"></a><nav class="menu"><a href="index.html">홈</a><a href="game.html">직장인 생존기</a><a href="games.html" class=on>미니게임</a><a href="shop.html">데스크 상점</a><a href="stories.html">살아가는 이야기</a></nav><div class="lang" role="group" aria-label="Language"><a class="on" aria-current="true">KO</a><a href="en/games.html" hreflang="en" title="English">EN</a></div></header>
-<div class="hero sm pk"><h1>미니게임</h1><p>쉬는 시간 3분이면 한 판. 부장님 눈은 피하고, 책상은 반듯하게.</p></div>
+<div class="intro"><h1>쉬는 시간 3분, 한 판 하고 가요</h1><p>부장님 눈은 피하고, 책상은 반듯하게.</p></div>
 <div class="cards games">
-<div class="card"><span class="tag">MINI GAME</span><h3>부장님 몰래 칼퇴하기</h3><p>부장님이 뒤돌아볼 때 손을 떼세요. 18:00 정각에 짐을 다 싸고 사무실을 빠져나가는 퇴근 타이밍 게임이에요.</p><span class="how">누르고 있으면 짐 싸기 · 연승하면 돌발 변수</span><a class="btn" href="escape.html">칼퇴 도전하기</a></div>
-<div class="card"><span class="tag">DAILY PUZZLE</span><h3>자리 맞추기</h3><p>머그, 키보드, 화분을 돌려 가며 책상 빈칸을 채우는 퍼즐이에요. 책상은 매일 바뀌고, 출근부터 퇴근까지 세 판이에요.</p><span class="how">매일 새 책상 · 하루 세 판</span><a class="btn" href="desk/">오늘 책상 정리하기</a></div>
-<div class="card soon"><span class="tag">COMING SOON</span><h3>다음 게임 준비 중</h3><p>사무실에서 몰래 할 만한 게임을 하나 더 만들고 있어요.</p></div>
+<div class="card"><span class="tag">타이밍 게임</span><h3>부장님 몰래 칼퇴하기</h3><p>부장님이 뒤돌아볼 때 손을 떼세요. 18:00 정각에 짐을 다 싸고 사무실을 빠져나가면 성공이에요.</p><a class="btn" href="escape.html">칼퇴 도전하기</a></div>
+<div class="card"><span class="tag">매일 퍼즐</span><h3>자리 맞추기</h3><p>머그, 키보드, 화분을 돌려 가며 책상 빈칸을 채워요. 출근, 점심, 퇴근까지 하루 세 판이에요.</p><a class="btn" href="desk/">오늘 책상 정리하기</a></div>
+<div class="card soon"><span class="tag">준비 중</span><h3>다음 게임</h3><p>사무실에서 몰래 할 만한 게임을 하나 더 만들고 있어요.</p></div>
 </div>
 <footer><span>© deskfine</span><span class="fl"><a href="privacy.html">개인정보 처리방침</a><a href="mailto:deskfinehelp@gmail.com">제휴·문의 deskfinehelp@gmail.com</a></span><span>상품 링크는 쿠팡 파트너스 제휴 링크이며, 구매 시 일정액의 수수료를 제공받습니다.</span></footer>
 </div></body></html>
