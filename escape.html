@@ -12,7 +12,7 @@
 <link rel="alternate" hreflang="ko" href="https://www.deskfine.com/escape.html">
 <link rel="alternate" hreflang="en" href="https://www.deskfine.com/en/escape.html">
 <link rel="alternate" hreflang="x-default" href="https://www.deskfine.com/escape.html">
-<meta name="description" content="부장님이 뒤돌아볼 때 손을 떼세요. 짐을 싸서 18:00 정각에 사무실을 빠져나가는 퇴근 타이밍 미니게임. 2연속 칼퇴에 성공하면 돌발 변수 4종이 열립니다.">
+<meta name="description" content="부장님이 뒤돌아볼 때 손을 떼세요. 짐을 싸서 18:00 정각에 사무실을 빠져나가는 퇴근 타이밍 미니게임. 2연속 칼퇴에 성공하면 돌발 변수 4종이 열려요.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="deskfine">
 <meta property="og:title" content="부장님 몰래 칼퇴하기 · deskfine">
@@ -87,7 +87,7 @@
 #g .player-status{font-size:13.5px;font-weight:900;color:var(--ink);line-height:1.45}
 #g .player-packing{animation:gWiggle .2s infinite alternate}
 @keyframes gWiggle{0%{transform:rotate(-6deg) scale(1.08)}100%{transform:rotate(6deg) scale(1.08)}}
-#g .touch-btn{width:100%;padding:22px 16px;font-size:20px;font-weight:900;color:#fff;background:var(--pk);border:3px solid var(--line);border-radius:18px;box-shadow:5px 5px 0 var(--line);cursor:pointer;transition:transform .06s,box-shadow .06s,background .1s;text-align:center;outline:none;font-family:inherit;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+#g .touch-btn{width:100%;padding:22px 16px;font-size:20px;font-weight:900;color:#fff;background:var(--pk);border:3px solid var(--line);border-radius:18px;box-shadow:5px 5px 0 var(--line);cursor:pointer;transition:transform .06s,box-shadow .06s,background .1s;text-align:center;outline:none;font-family:inherit;-webkit-tap-highlight-color:transparent;touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 #g .touch-btn:active,#g .touch-btn.pressed{background:#d05080;transform:translate(3px,3px);box-shadow:2px 2px 0 var(--line)}
 #g .btn-hint{font-size:12px;font-weight:700;display:block;margin-top:4px;opacity:.95}
 
@@ -136,7 +136,7 @@
         • PC는 <b>스페이스바</b>를 길게 눌러도 돼요.
       </div>
       <button class="btn-primary" id="btn-start" type="button">출근 말고 칼퇴 준비하기 🚀</button>
-      <p class="note">2연속 성공하면 다음 판부터 돌발 변수 4종이 열립니다. 기록은 이 브라우저에만 저장돼요.</p>
+      <p class="note">2연속 성공하면 다음 판부터 돌발 변수 4종이 열려요. 기록은 이 브라우저에만 저장돼요.</p>
     </div>
   </div>
 
@@ -154,19 +154,19 @@
     </div>
 
     <div class="stage">
-      <div id="alert-banner" class="alert-banner alert-safe">🟢 평화로움: 부장님이 결재 서류를 보는 중입니다</div>
+      <div id="alert-banner" class="alert-banner alert-safe">결재 서류를 보는 중이에요</div>
       <div id="twist-toast" class="twist-toast hide"></div>
 
       <div class="boss-area">
         <div id="boss-bubble" class="boss-bubble">타닥타닥... (업무 중)</div>
         <div id="boss-avatar" class="boss-avatar">
-          <img id="boss-img" src="assets/escape-game/boss-safe.png" alt="결재 서류를 보는 부장님" width="136" height="136">
+          <img id="boss-img" src="assets/escape-game/boss-safe.webp" alt="결재 서류를 보는 부장님" width="136" height="136">
         </div>
       </div>
 
       <div class="player-area">
         <div id="player-avatar" class="player-avatar">
-          <img id="player-img" src="assets/escape-game/player-work.png" alt="열일하는 척하는 김대리" width="76" height="76">
+          <img id="player-img" src="assets/escape-game/player-work.webp" alt="열일하는 척하는 김대리" width="76" height="76">
         </div>
         <div class="player-info">
           <span id="player-role" class="player-role">김대리 (나)</span>
@@ -221,9 +221,9 @@ var L = {
   twistFeint: '⚡ 돌발 변수! 부장님이 인기척을 느끼고 기습 뒤돌아보기!',
   twistMsg: '💬 카톡! "김대리, 퇴근 전에 저기 수정본 좀..." (무시하고 가자!)',
   twistCoffee: '☕ 찬스! 부장님이 커피 타러 잠깐 일어나셨어요! (속도 UP)',
-  alertSafe: '🟢 평화로움: 부장님이 결재 서류를 보는 중입니다',
-  alertWarn: '⚠️ 경고: 부장님이 고개를 갸웃거립니다! 곧 돌아봅니다!',
-  alertTurn: '🚨 위험!! 부장님이 뒤돌아봤습니다! 손 떼세요!!',
+  alertSafe: '결재 서류를 보는 중이에요',
+  alertWarn: '고개를 갸웃거려요. 곧 돌아봐요',
+  alertTurn: '부장님이 뒤돌아봤어요. 손 떼세요!',
   safeMsgs: [
     '타닥타닥... (결재 서류 검토 중)',
     '음, 이번 달 실적이 괜찮군.',
@@ -245,16 +245,17 @@ var L = {
   ],
   winStamp: function(n){ return n >= 2 ? '🎉 ' + n + '연속 칼퇴 성공!' : '🎉 18:00 칼퇴 성공!'; },
   winTitle: function(n, elapsed, turns){
-    if (n >= 3) return '👑 전설의 ' + n + '연속 칼퇴마';
-    if (n === 2) return '🔥 돌발 변수 돌파! 프로 칼퇴러';
+    if (n >= 4) return '👑 전설의 ' + n + '연속 칼퇴마';
+    if (n === 3) return '🔥 돌발 변수 돌파! 프로 칼퇴러';
+    if (n === 2) return '🔥 2연속 칼퇴! 다음 판부터 돌발 변수';
     if (elapsed < 8) return '⚡ 빛의 속도! 퇴근의 신';
     if (turns >= 5) return '👀 강심장 서바이벌 장인';
     return '소리 없는 닌자 칼퇴러';
   },
   winDesc: function(n, elapsed){
-    return n >= 2
-      ? '온갖 돌발 변수까지 뚫고 <b>' + elapsed + '초</b> 만에 로비 통과!<br>부장님도 이제 포기하셨습니다.'
-      : '부장님의 시선을 완벽히 따돌리고 <b>' + elapsed + '초</b> 만에 로비 통과!<br>다음 판부터는 <b>돌발 변수</b>가 시작됩니다!';
+    if (n >= 3) return '온갖 돌발 변수까지 뚫고 <b>' + elapsed + '초</b> 만에 로비 통과!<br>부장님도 이제 포기하셨습니다.';
+    if (n === 2) return '<b>' + elapsed + '초</b> 만에 로비 통과. 다음 판부터 <b>돌발 변수</b>가 열려요.';
+    return '<b>' + elapsed + '초</b> 만에 로비 통과. 부장님은 아직 결재 서류를 보고 있다.<br>한 번 더 이기면 다음 판부터 <b>돌발 변수</b>가 시작돼요.';
   },
   winTime: function(elapsed){ return elapsed + '초'; },
   winTurns: function(turns, n){ return turns + '회 회피 (' + n + '연승)'; },
@@ -274,11 +275,11 @@ var L = {
 };
 
 var IMG = {
-  safe: 'assets/escape-game/boss-safe.png',
-  warn: 'assets/escape-game/boss-warn.png',
-  turn: 'assets/escape-game/boss-turn.png',
-  work: 'assets/escape-game/player-work.png',
-  pack: 'assets/escape-game/player-pack.png'
+  safe: 'assets/escape-game/boss-safe.webp',
+  warn: 'assets/escape-game/boss-warn.webp',
+  turn: 'assets/escape-game/boss-turn.webp',
+  work: 'assets/escape-game/player-work.webp',
+  pack: 'assets/escape-game/player-pack.webp'
 };
 
 var STREAK_KEY = 'deskfine_escape_streak';
