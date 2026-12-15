@@ -1,0 +1,292 @@
+{
+ "spare": true,
+ "level": 4,
+ "intro": "옆 팀 상자가 서회계 책상까지 넘어왔다.",
+ "stages": [
+  {
+   "key": "am",
+   "w": 5,
+   "h": 5,
+   "blocked": [
+    [
+     0,
+     2
+    ],
+    [
+     0,
+     3
+    ],
+    [
+     3,
+     0
+    ],
+    [
+     3,
+     1
+    ],
+    [
+     4,
+     0
+    ]
+   ],
+   "pieces": [
+    "ball",
+    "keyboard",
+    "laptop",
+    "postit",
+    "postit",
+    "timer"
+   ],
+   "solution": [
+    {
+     "id": "laptop",
+     "rot": 1,
+     "r": 0,
+     "c": 0
+    },
+    {
+     "id": "keyboard",
+     "rot": 1,
+     "r": 0,
+     "c": 4
+    },
+    {
+     "id": "postit",
+     "rot": 1,
+     "r": 1,
+     "c": 2
+    },
+    {
+     "id": "postit",
+     "rot": 1,
+     "r": 3,
+     "c": 2
+    },
+    {
+     "id": "timer",
+     "rot": 2,
+     "r": 4,
+     "c": 1
+    },
+    {
+     "id": "ball",
+     "rot": 1,
+     "r": 4,
+     "c": 4
+    }
+   ],
+   "ways": 6
+  },
+  {
+   "key": "lunch",
+   "w": 6,
+   "h": 6,
+   "blocked": [
+    [
+     2,
+     2
+    ],
+    [
+     3,
+     2
+    ],
+    [
+     4,
+     0
+    ],
+    [
+     4,
+     4
+    ],
+    [
+     5,
+     0
+    ],
+    [
+     5,
+     3
+    ]
+   ],
+   "pieces": [
+    "calendar",
+    "keyboard",
+    "laptop",
+    "laptop",
+    "mug",
+    "plant",
+    "postit",
+    "postit"
+   ],
+   "solution": [
+    {
+     "id": "laptop",
+     "rot": 0,
+     "r": 0,
+     "c": 0
+    },
+    {
+     "id": "laptop",
+     "rot": 2,
+     "r": 0,
+     "c": 3
+    },
+    {
+     "id": "postit",
+     "rot": 2,
+     "r": 2,
+     "c": 0
+    },
+    {
+     "id": "postit",
+     "rot": 3,
+     "r": 2,
+     "c": 3
+    },
+    {
+     "id": "keyboard",
+     "rot": 3,
+     "r": 2,
+     "c": 5
+    },
+    {
+     "id": "plant",
+     "rot": 2,
+     "r": 4,
+     "c": 1
+    },
+    {
+     "id": "calendar",
+     "rot": 2,
+     "r": 4,
+     "c": 2
+    },
+    {
+     "id": "mug",
+     "rot": 2,
+     "r": 5,
+     "c": 4
+    }
+   ],
+   "ways": 23
+  },
+  {
+   "key": "pm",
+   "w": 7,
+   "h": 7,
+   "blocked": [
+    [
+     0,
+     2
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     2,
+     4
+    ],
+    [
+     5,
+     6
+    ],
+    [
+     6,
+     2
+    ],
+    [
+     6,
+     6
+    ]
+   ],
+   "pieces": [
+    "ball",
+    "binder",
+    "binder",
+    "keyboard",
+    "keyboard",
+    "laptop",
+    "laptop",
+    "palmrest",
+    "palmrest",
+    "postit",
+    "postit"
+   ],
+   "solution": [
+    {
+     "id": "laptop",
+     "rot": 3,
+     "r": 0,
+     "c": 0
+    },
+    {
+     "id": "laptop",
+     "rot": 0,
+     "r": 0,
+     "c": 3
+    },
+    {
+     "id": "palmrest",
+     "rot": 3,
+     "r": 0,
+     "c": 6
+    },
+    {
+     "id": "postit",
+     "rot": 3,
+     "r": 2,
+     "c": 2
+    },
+    {
+     "id": "binder",
+     "rot": 0,
+     "r": 2,
+     "c": 5
+    },
+    {
+     "id": "keyboard",
+     "rot": 3,
+     "r": 3,
+     "c": 0
+    },
+    {
+     "id": "keyboard",
+     "rot": 1,
+     "r": 3,
+     "c": 1
+    },
+    {
+     "id": "binder",
+     "rot": 0,
+     "r": 3,
+     "c": 4
+    },
+    {
+     "id": "ball",
+     "rot": 1,
+     "r": 3,
+     "c": 6
+    },
+    {
+     "id": "postit",
+     "rot": 1,
+     "r": 4,
+     "c": 2
+    },
+    {
+     "id": "palmrest",
+     "rot": 2,
+     "r": 6,
+     "c": 3
+    }
+   ],
+   "ways": 509,
+   "rule": {
+    "item": "keyboard",
+    "edge": "bottom",
+    "who": "dev",
+    "line": "키보드는 맨 아랫줄. 손목 각도 중요해."
+   }
+  }
+ ]
+}

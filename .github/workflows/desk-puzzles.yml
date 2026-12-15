@@ -1,0 +1,52 @@
+# 자리 맞추기 퍼즐 채우기
+# 매주 월요일 00:10(한국 시간)에 오늘부터 30일치 퍼즐 중 빠진 날만 만들어 올려요.
+# 이미 있는 날은 건드리지 않아요. Actions 탭에서 "Run workflow"로 바로 돌릴 수도 있어요.
+# 예약 실행은 기본 브랜치(main)에 이 파일이 있을 때만 돌아요.
+name: 자리 맞추기 퍼즐 채우기
+
+on:
+  schedule:
+    - cron: '10 15 * * 0'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: desk-puzzles
+  cancel-in-progress: false
+
+jobs:
+  fill:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: 30일치 채우기
+        run: node tools/gen_desk.js "$(TZ=Asia/Seoul date +%F)" 30
+
+      - name: 검사
+        run: |
+          for f in desk/puzzles/*.json desk/puzzles/spare/*.json; do
+            node tools/validate_desk.js "$f" > /dev/null || { echo "검사 실패: $f"; node tools/validate_desk.js "$f"; exit 1; }
+          done
+          node tools/test_desk_logic.js
+          node tools/test_desk_spare.js
+          node tools/test_desk_3days.js
+
+      - name: 바뀐 게 있으면 올리기
+        run: |
+          git add desk/puzzles
+          if git diff --cached --quiet; then
+            echo "새로 만든 퍼즐 없음"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "자리 맞추기 퍼즐 채우기 $(TZ=Asia/Seoul date +%F)"
+          git push

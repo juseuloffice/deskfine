@@ -1,0 +1,296 @@
+{
+ "date": "2026-12-15",
+ "level": 2,
+ "intro": "화요일 아침. 정신입이 반품 상자를 책상에 두고 갔다.",
+ "stages": [
+  {
+   "key": "am",
+   "w": 5,
+   "h": 5,
+   "blocked": [
+    [
+     2,
+     4
+    ],
+    [
+     3,
+     4
+    ],
+    [
+     4,
+     0
+    ],
+    [
+     4,
+     1
+    ]
+   ],
+   "pieces": [
+    "ball",
+    "laptop",
+    "laptop",
+    "mug",
+    "palmrest",
+    "postit"
+   ],
+   "solution": [
+    {
+     "id": "laptop",
+     "rot": 0,
+     "r": 0,
+     "c": 0
+    },
+    {
+     "id": "postit",
+     "rot": 1,
+     "r": 0,
+     "c": 3
+    },
+    {
+     "id": "laptop",
+     "rot": 0,
+     "r": 2,
+     "c": 0
+    },
+    {
+     "id": "palmrest",
+     "rot": 3,
+     "r": 2,
+     "c": 3
+    },
+    {
+     "id": "mug",
+     "rot": 3,
+     "r": 4,
+     "c": 2
+    },
+    {
+     "id": "ball",
+     "rot": 1,
+     "r": 4,
+     "c": 4
+    }
+   ],
+   "ways": 18
+  },
+  {
+   "key": "lunch",
+   "w": 6,
+   "h": 6,
+   "blocked": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     1
+    ],
+    [
+     3,
+     5
+    ],
+    [
+     4,
+     0
+    ],
+    [
+     4,
+     1
+    ],
+    [
+     5,
+     4
+    ]
+   ],
+   "pieces": [
+    "ball",
+    "binder",
+    "calendar",
+    "keyboard",
+    "laptop",
+    "laptop",
+    "palmrest",
+    "postit"
+   ],
+   "solution": [
+    {
+     "id": "laptop",
+     "rot": 2,
+     "r": 0,
+     "c": 2
+    },
+    {
+     "id": "palmrest",
+     "rot": 1,
+     "r": 0,
+     "c": 5
+    },
+    {
+     "id": "laptop",
+     "rot": 3,
+     "r": 1,
+     "c": 0
+    },
+    {
+     "id": "keyboard",
+     "rot": 3,
+     "r": 2,
+     "c": 2
+    },
+    {
+     "id": "postit",
+     "rot": 2,
+     "r": 2,
+     "c": 3
+    },
+    {
+     "id": "binder",
+     "rot": 1,
+     "r": 4,
+     "c": 3
+    },
+    {
+     "id": "calendar",
+     "rot": 0,
+     "r": 5,
+     "c": 0
+    },
+    {
+     "id": "ball",
+     "rot": 1,
+     "r": 5,
+     "c": 5
+    }
+   ],
+   "ways": 105
+  },
+  {
+   "key": "pm",
+   "w": 7,
+   "h": 7,
+   "blocked": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     1
+    ],
+    [
+     2,
+     2
+    ],
+    [
+     3,
+     0
+    ],
+    [
+     3,
+     1
+    ],
+    [
+     3,
+     2
+    ],
+    [
+     5,
+     3
+    ],
+    [
+     6,
+     4
+    ]
+   ],
+   "pieces": [
+    "binder",
+    "binder",
+    "calendar",
+    "keyboard",
+    "laptop",
+    "laptop",
+    "palmrest",
+    "palmrest",
+    "postit",
+    "postit",
+    "timer"
+   ],
+   "solution": [
+    {
+     "id": "laptop",
+     "rot": 2,
+     "r": 0,
+     "c": 2
+    },
+    {
+     "id": "laptop",
+     "rot": 3,
+     "r": 0,
+     "c": 5
+    },
+    {
+     "id": "postit",
+     "rot": 1,
+     "r": 1,
+     "c": 0
+    },
+    {
+     "id": "binder",
+     "rot": 2,
+     "r": 2,
+     "c": 3
+    },
+    {
+     "id": "binder",
+     "rot": 3,
+     "r": 3,
+     "c": 1
+    },
+    {
+     "id": "postit",
+     "rot": 2,
+     "r": 3,
+     "c": 5
+    },
+    {
+     "id": "timer",
+     "rot": 3,
+     "r": 4,
+     "c": 0
+    },
+    {
+     "id": "palmrest",
+     "rot": 2,
+     "r": 5,
+     "c": 0
+    },
+    {
+     "id": "palmrest",
+     "rot": 0,
+     "r": 5,
+     "c": 4
+    },
+    {
+     "id": "keyboard",
+     "rot": 0,
+     "r": 6,
+     "c": 0
+    },
+    {
+     "id": "calendar",
+     "rot": 0,
+     "r": 6,
+     "c": 5
+    }
+   ],
+   "ways": 1591,
+   "rule": {
+    "item": "laptop",
+    "edge": "top",
+    "who": "overtime",
+    "line": "거치대는 맨 윗줄. 눈높이 맞춰야 버틴다."
+   }
+  }
+ ]
+}

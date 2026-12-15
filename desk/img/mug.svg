@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100">
+<title>머그</title>
+<g stroke="#1d1d1f" stroke-linejoin="round" stroke-linecap="round">
+<polyline points="36,22 40,14 36,6" fill="none" stroke-width="4"/>
+<polyline points="52,22 56,14 52,6" fill="none" stroke-width="4"/>
+<ellipse cx="72" cy="56" rx="14" ry="14" fill="none" stroke-width="6"/>
+<rect x="20" y="26" width="50" height="60" rx="9" fill="#ec9357" stroke-width="6"/>
+<ellipse cx="45" cy="30" rx="20" ry="4" fill="#6b3b22" stroke-width="4"/>
+<ellipse cx="45" cy="58" rx="8" ry="8" fill="#f075a8" stroke-width="4"/>
+</g></svg>

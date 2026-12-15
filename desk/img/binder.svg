@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 300" width="200" height="300">
+<title>서류철</title>
+<g stroke="#1d1d1f" stroke-linejoin="round" stroke-linecap="round">
+<rect x="14" y="12" width="72" height="278" rx="10" fill="#1c4054" stroke-width="6"/>
+<rect x="26" y="50" width="48" height="70" rx="5" fill="#ffffff" stroke-width="4"/>
+<polyline points="34,70 66,70" fill="none" stroke-width="4"/>
+<polyline points="34,86 58,86" fill="none" stroke-width="4"/>
+<ellipse cx="50" cy="234" rx="12" ry="12" fill="#ffffff" stroke-width="5"/>
+<rect x="112" y="232" width="76" height="54" rx="4" fill="#ffffff" stroke-width="6"/>
+<rect x="106" y="220" width="76" height="54" rx="4" fill="#ffffff" stroke-width="6"/>
+<polyline points="118,236 168,236" fill="none" stroke-width="4"/>
+<polyline points="118,250 160,250" fill="none" stroke-width="4"/>
+<rect x="160" y="210" width="14" height="34" rx="7" fill="none" stroke-width="4"/>
+</g></svg>

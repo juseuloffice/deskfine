@@ -1,0 +1,76 @@
+#game{max-width:560px;margin:0 auto}
+#game h1{font-size:34px;line-height:1.1;margin:0 0 6px;font-weight:900;letter-spacing:-1px}
+.intro{margin:0 0 14px;font-weight:600}
+.stages{display:flex;gap:8px;margin-bottom:12px}
+.stages button,.tools button{font:inherit;font-size:15px;font-weight:900;min-height:44px;padding:6px 16px;border:3px solid var(--line);border-radius:99px;background:#fff;color:var(--ink);box-shadow:3px 3px 0 var(--line);cursor:pointer}
+.stages button[aria-selected=true]{background:var(--ink);color:#fff;box-shadow:3px 3px 0 var(--pk)}
+.stages button.clear::after{content:" ✓"}
+.rule{margin:0 0 12px;padding:8px 12px;background:#fff;border:3px solid var(--line);border-radius:12px;font-weight:800;box-shadow:3px 3px 0 var(--y)}
+.boardwrap{display:flex;justify-content:center;margin-bottom:14px}
+.board{position:relative;background:#fbf0c4;border:3px solid var(--line);border-radius:10px;box-shadow:5px 5px 0 var(--line);touch-action:none;user-select:none;-webkit-user-select:none;cursor:pointer;box-sizing:content-box}
+.board .cell{position:absolute;border:1px solid #e6d58f}
+.board .box{background:#c89b63;border:3px solid var(--line);border-radius:6px;background-image:linear-gradient(90deg,transparent 44%,#e9c58f 44%,#e9c58f 56%,transparent 56%)}
+.board .hint{background:rgba(240,117,168,.35)}
+.board .bad{background:rgba(29,29,31,.18)}
+.piece{position:absolute;pointer-events:none;filter:drop-shadow(3px 3px 0 #1d1d1f)}
+.piece img{position:absolute;left:0;top:0;transform-origin:0 0;max-width:none}
+.tools{display:flex;gap:10px;justify-content:center;margin-bottom:8px}
+.tools button:disabled{opacity:.4;cursor:default}
+.tools button.alt{background:var(--y)}
+.msg{text-align:center;font-weight:800;min-height:1.6em;margin:0 0 12px}
+.msg.done{background:var(--mint);border:3px solid var(--line);border-radius:12px;padding:8px}
+.tray{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;padding:12px;background:#fff;border:3px solid var(--line);border-radius:14px;min-height:80px}
+.tray button{position:relative;padding:8px;min-width:56px;min-height:56px;border:3px solid var(--line);border-radius:12px;background:#fffaf0;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px;font:inherit;font-size:12px;font-weight:800;color:var(--ink)}
+.tray button[aria-pressed=true]{background:var(--pk);transform:translateY(-3px);box-shadow:3px 3px 0 var(--line)}
+.tray .art{position:relative;flex:none}
+.tray .empty{font-weight:700;color:var(--sub);align-self:center}
+@media(prefers-reduced-motion:reduce){.tray button[aria-pressed=true]{transform:none}}
+.how{margin:0 0 14px;background:#fff;border:3px solid var(--line);border-radius:12px;padding:0 14px;box-shadow:3px 3px 0 var(--sky)}
+.how summary{cursor:pointer;font-weight:900;min-height:44px;display:flex;align-items:center}
+.how ol{margin:0 0 6px;padding-left:22px;font-weight:600}
+.how p{margin:0 0 12px;font-size:14px;color:var(--sub);font-weight:700}
+.tools button[hidden]{display:none}
+.stages{flex-wrap:wrap}
+.tray button{touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.ghost{position:fixed;left:0;top:0;z-index:50;pointer-events:none;opacity:.9;filter:drop-shadow(4px 6px 0 #1d1d1f)}
+.ghost img{position:absolute;left:0;top:0;transform-origin:0 0;max-width:none}
+.meta{display:flex;justify-content:center;gap:12px;margin:0 0 10px;font-weight:900;font-variant-numeric:tabular-nums}
+.meta[hidden]{display:none}
+#hintcount:empty{display:none}
+#hintcount{color:var(--pk)}
+.tools{flex-wrap:wrap}
+.quit{text-align:center;margin:12px 0 0}
+.quit button{font:inherit;font-size:14px;font-weight:800;background:none;border:0;color:var(--sub);text-decoration:underline;cursor:pointer;min-height:44px}
+.quit button[hidden],#play[hidden],.result[hidden]{display:none}
+.result{background:#fff;border:3px solid var(--line);border-radius:16px;box-shadow:5px 5px 0 var(--line);padding:18px 16px;text-align:center}
+.result .rdate{margin:0;font-weight:800;color:var(--sub)}
+.result .rtype{font-size:32px;font-weight:900;margin:6px 0 4px;letter-spacing:-1px}
+.result .rline{margin:0 0 14px;font-weight:700}
+.rtimes{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.rcell{border:3px solid var(--line);border-radius:12px;padding:6px 12px;background:#fffaf0;min-width:64px}
+.rcell span{display:block;font-size:13px;font-weight:800;color:var(--sub)}
+.rcell b{font-size:20px;font-variant-numeric:tabular-nums}
+.rcell.total{background:var(--y)}
+.rcell.miss b{color:var(--sub);font-size:16px}
+.rsub{margin:0 0 14px;font-size:14px;font-weight:700;color:var(--sub)}
+.board.mini{cursor:default}
+.rshare,.rmore{margin:14px 0}
+.result .rh{margin:18px 0 8px;font-size:18px;font-weight:900}
+.ritems{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.ritems a{display:flex;align-items:center;gap:8px;min-height:44px;padding:6px 12px;border:3px solid var(--line);border-radius:99px;background:#fff;color:var(--ink);font-weight:800;text-decoration:none;box-shadow:3px 3px 0 var(--sky)}
+.ritems .art{position:relative;flex:none}
+.result .disc{font-size:12px;color:var(--sub);margin:8px 0 0}
+.rmore .btn{display:inline-flex;align-items:center}
+/* 결과 아래 광고 한 칸: 버튼과 떨어뜨려 실수로 누르지 않게 */
+.adslot{margin:32px auto 0;max-width:560px;min-height:100px;text-align:center}
+.adslot .adlabel{display:block;font-size:11px;color:var(--sub);margin-bottom:4px}
+/* 책상을 끝내면 끝 안내 바로 아래에 다음 버튼을 크게 띄워요 */
+.nextbar{display:grid;gap:12px}
+.nextbar button{font:inherit;width:100%;min-height:60px;margin:0 0 14px;padding:10px 16px;font-size:20px;font-weight:900;letter-spacing:-.5px;border:3px solid var(--line);border-radius:16px;background:var(--pk);color:var(--ink);box-shadow:5px 5px 0 var(--line);cursor:pointer;animation:nudge 1.2s ease-in-out 3}
+.nextbar button.res{background:var(--ink);color:#fff;box-shadow:5px 5px 0 var(--pk)}
+.nextbar button:active{transform:translate(3px,3px);box-shadow:2px 2px 0 var(--line)}
+.nextbar button[hidden]{display:none}
+@keyframes nudge{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+#play.fin .tools,#play.fin .tray{display:none}
+#play.fin .msg.done{font-size:17px;padding:12px}
+@media(prefers-reduced-motion:reduce){.nextbar button{animation:none}}

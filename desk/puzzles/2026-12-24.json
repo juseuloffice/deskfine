@@ -1,0 +1,278 @@
+{
+ "date": "2026-12-24",
+ "level": 4,
+ "intro": "목요일 아침. 박그림 책상에 사은품 상자가 도착했다.",
+ "stages": [
+  {
+   "key": "am",
+   "w": 5,
+   "h": 5,
+   "blocked": [
+    [
+     0,
+     2
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     4,
+     3
+    ],
+    [
+     4,
+     4
+    ]
+   ],
+   "pieces": [
+    "keyboard",
+    "keyboard",
+    "laptop",
+    "palmrest",
+    "postit"
+   ],
+   "solution": [
+    {
+     "id": "laptop",
+     "rot": 1,
+     "r": 0,
+     "c": 0
+    },
+    {
+     "id": "keyboard",
+     "rot": 1,
+     "r": 0,
+     "c": 3
+    },
+    {
+     "id": "keyboard",
+     "rot": 3,
+     "r": 0,
+     "c": 4
+    },
+    {
+     "id": "palmrest",
+     "rot": 1,
+     "r": 2,
+     "c": 2
+    },
+    {
+     "id": "postit",
+     "rot": 0,
+     "r": 3,
+     "c": 0
+    }
+   ],
+   "ways": 6
+  },
+  {
+   "key": "lunch",
+   "w": 6,
+   "h": 6,
+   "blocked": [
+    [
+     0,
+     5
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     3,
+     0
+    ],
+    [
+     4,
+     2
+    ],
+    [
+     5,
+     4
+    ]
+   ],
+   "pieces": [
+    "keyboard",
+    "laptop",
+    "laptop",
+    "mug",
+    "palmrest",
+    "plant",
+    "postit",
+    "postit"
+   ],
+   "solution": [
+    {
+     "id": "laptop",
+     "rot": 2,
+     "r": 0,
+     "c": 0
+    },
+    {
+     "id": "laptop",
+     "rot": 1,
+     "r": 0,
+     "c": 3
+    },
+    {
+     "id": "keyboard",
+     "rot": 1,
+     "r": 1,
+     "c": 5
+    },
+    {
+     "id": "postit",
+     "rot": 3,
+     "r": 2,
+     "c": 1
+    },
+    {
+     "id": "postit",
+     "rot": 0,
+     "r": 3,
+     "c": 3
+    },
+    {
+     "id": "plant",
+     "rot": 3,
+     "r": 4,
+     "c": 0
+    },
+    {
+     "id": "palmrest",
+     "rot": 0,
+     "r": 5,
+     "c": 1
+    },
+    {
+     "id": "mug",
+     "rot": 0,
+     "r": 5,
+     "c": 5
+    }
+   ],
+   "ways": 11
+  },
+  {
+   "key": "pm",
+   "w": 7,
+   "h": 7,
+   "blocked": [
+    [
+     4,
+     2
+    ],
+    [
+     4,
+     4
+    ],
+    [
+     4,
+     5
+    ],
+    [
+     5,
+     0
+    ],
+    [
+     5,
+     4
+    ],
+    [
+     5,
+     5
+    ],
+    [
+     6,
+     0
+    ],
+    [
+     6,
+     1
+    ]
+   ],
+   "pieces": [
+    "binder",
+    "binder",
+    "calendar",
+    "keyboard",
+    "keyboard",
+    "laptop",
+    "laptop",
+    "palmrest",
+    "postit",
+    "postit"
+   ],
+   "solution": [
+    {
+     "id": "laptop",
+     "rot": 3,
+     "r": 0,
+     "c": 0
+    },
+    {
+     "id": "laptop",
+     "rot": 1,
+     "r": 0,
+     "c": 2
+    },
+    {
+     "id": "binder",
+     "rot": 0,
+     "r": 0,
+     "c": 4
+    },
+    {
+     "id": "postit",
+     "rot": 2,
+     "r": 0,
+     "c": 5
+    },
+    {
+     "id": "keyboard",
+     "rot": 1,
+     "r": 2,
+     "c": 6
+    },
+    {
+     "id": "postit",
+     "rot": 1,
+     "r": 3,
+     "c": 0
+    },
+    {
+     "id": "keyboard",
+     "rot": 2,
+     "r": 3,
+     "c": 2
+    },
+    {
+     "id": "binder",
+     "rot": 3,
+     "r": 4,
+     "c": 1
+    },
+    {
+     "id": "palmrest",
+     "rot": 2,
+     "r": 6,
+     "c": 2
+    },
+    {
+     "id": "calendar",
+     "rot": 0,
+     "r": 6,
+     "c": 5
+    }
+   ],
+   "ways": 312,
+   "rule": {
+    "item": "postit",
+    "edge": "top",
+    "who": "marketer",
+    "line": "포스트잇은 맨 윗줄. 아이디어 붙일 자리."
+   }
+  }
+ ]
+}

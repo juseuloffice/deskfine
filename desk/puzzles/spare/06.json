@@ -1,0 +1,284 @@
+{
+ "spare": true,
+ "level": 1,
+ "intro": "정신입이 주문한 상자가 책상을 차지했다.",
+ "stages": [
+  {
+   "key": "am",
+   "w": 5,
+   "h": 5,
+   "blocked": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     0
+    ],
+    [
+     1,
+     1
+    ]
+   ],
+   "pieces": [
+    "calendar",
+    "laptop",
+    "laptop",
+    "palmrest",
+    "palmrest",
+    "timer"
+   ],
+   "solution": [
+    {
+     "id": "laptop",
+     "rot": 2,
+     "r": 0,
+     "c": 2
+    },
+    {
+     "id": "laptop",
+     "rot": 0,
+     "r": 2,
+     "c": 0
+    },
+    {
+     "id": "palmrest",
+     "rot": 1,
+     "r": 2,
+     "c": 3
+    },
+    {
+     "id": "palmrest",
+     "rot": 3,
+     "r": 2,
+     "c": 4
+    },
+    {
+     "id": "calendar",
+     "rot": 2,
+     "r": 4,
+     "c": 0
+    },
+    {
+     "id": "timer",
+     "rot": 1,
+     "r": 4,
+     "c": 2
+    }
+   ],
+   "ways": 192
+  },
+  {
+   "key": "lunch",
+   "w": 6,
+   "h": 6,
+   "blocked": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     2
+    ],
+    [
+     2,
+     5
+    ],
+    [
+     3,
+     5
+    ]
+   ],
+   "pieces": [
+    "binder",
+    "calendar",
+    "calendar",
+    "laptop",
+    "laptop",
+    "palmrest",
+    "postit",
+    "postit"
+   ],
+   "solution": [
+    {
+     "id": "laptop",
+     "rot": 0,
+     "r": 0,
+     "c": 3
+    },
+    {
+     "id": "laptop",
+     "rot": 1,
+     "r": 1,
+     "c": 0
+    },
+    {
+     "id": "binder",
+     "rot": 0,
+     "r": 1,
+     "c": 2
+    },
+    {
+     "id": "calendar",
+     "rot": 2,
+     "r": 2,
+     "c": 3
+    },
+    {
+     "id": "palmrest",
+     "rot": 3,
+     "r": 3,
+     "c": 4
+    },
+    {
+     "id": "postit",
+     "rot": 0,
+     "r": 4,
+     "c": 0
+    },
+    {
+     "id": "postit",
+     "rot": 1,
+     "r": 4,
+     "c": 2
+    },
+    {
+     "id": "calendar",
+     "rot": 1,
+     "r": 4,
+     "c": 5
+    }
+   ],
+   "ways": 1263
+  },
+  {
+   "key": "pm",
+   "w": 7,
+   "h": 7,
+   "blocked": [
+    [
+     0,
+     2
+    ],
+    [
+     0,
+     3
+    ],
+    [
+     0,
+     4
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     3,
+     4
+    ],
+    [
+     6,
+     0
+    ]
+   ],
+   "pieces": [
+    "binder",
+    "calendar",
+    "keyboard",
+    "keyboard",
+    "laptop",
+    "laptop",
+    "palmrest",
+    "palmrest",
+    "plant",
+    "postit",
+    "postit"
+   ],
+   "solution": [
+    {
+     "id": "postit",
+     "rot": 2,
+     "r": 0,
+     "c": 0
+    },
+    {
+     "id": "laptop",
+     "rot": 3,
+     "r": 0,
+     "c": 5
+    },
+    {
+     "id": "laptop",
+     "rot": 2,
+     "r": 1,
+     "c": 2
+    },
+    {
+     "id": "palmrest",
+     "rot": 1,
+     "r": 2,
+     "c": 1
+    },
+    {
+     "id": "palmrest",
+     "rot": 3,
+     "r": 3,
+     "c": 0
+    },
+    {
+     "id": "postit",
+     "rot": 2,
+     "r": 3,
+     "c": 2
+    },
+    {
+     "id": "plant",
+     "rot": 0,
+     "r": 3,
+     "c": 5
+    },
+    {
+     "id": "binder",
+     "rot": 2,
+     "r": 4,
+     "c": 4
+    },
+    {
+     "id": "keyboard",
+     "rot": 0,
+     "r": 5,
+     "c": 1
+    },
+    {
+     "id": "calendar",
+     "rot": 1,
+     "r": 5,
+     "c": 6
+    },
+    {
+     "id": "keyboard",
+     "rot": 2,
+     "r": 6,
+     "c": 1
+    }
+   ],
+   "ways": 2973,
+   "rule": {
+    "item": "keyboard",
+    "edge": "bottom",
+    "who": "dev",
+    "line": "키보드는 맨 아랫줄. 손목 각도 중요해."
+   }
+  }
+ ]
+}

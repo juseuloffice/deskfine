@@ -1,0 +1,273 @@
+{
+ "spare": true,
+ "level": 3,
+ "intro": "옆 팀 상자가 정신입 책상까지 넘어왔다.",
+ "stages": [
+  {
+   "key": "am",
+   "w": 5,
+   "h": 5,
+   "blocked": [
+    [
+     0,
+     3
+    ],
+    [
+     4,
+     3
+    ],
+    [
+     4,
+     4
+    ]
+   ],
+   "pieces": [
+    "keyboard",
+    "laptop",
+    "laptop",
+    "palmrest",
+    "palmrest"
+   ],
+   "solution": [
+    {
+     "id": "laptop",
+     "rot": 0,
+     "r": 0,
+     "c": 0
+    },
+    {
+     "id": "keyboard",
+     "rot": 1,
+     "r": 0,
+     "c": 4
+    },
+    {
+     "id": "palmrest",
+     "rot": 3,
+     "r": 1,
+     "c": 3
+    },
+    {
+     "id": "laptop",
+     "rot": 1,
+     "r": 2,
+     "c": 0
+    },
+    {
+     "id": "palmrest",
+     "rot": 1,
+     "r": 2,
+     "c": 2
+    }
+   ],
+   "ways": 8
+  },
+  {
+   "key": "lunch",
+   "w": 6,
+   "h": 6,
+   "blocked": [
+    [
+     0,
+     4
+    ],
+    [
+     0,
+     5
+    ],
+    [
+     2,
+     2
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     4,
+     4
+    ]
+   ],
+   "pieces": [
+    "ball",
+    "keyboard",
+    "laptop",
+    "laptop",
+    "palmrest",
+    "plant",
+    "postit",
+    "postit"
+   ],
+   "solution": [
+    {
+     "id": "laptop",
+     "rot": 1,
+     "r": 0,
+     "c": 0
+    },
+    {
+     "id": "postit",
+     "rot": 3,
+     "r": 0,
+     "c": 2
+    },
+    {
+     "id": "postit",
+     "rot": 0,
+     "r": 1,
+     "c": 4
+    },
+    {
+     "id": "laptop",
+     "rot": 0,
+     "r": 3,
+     "c": 0
+    },
+    {
+     "id": "plant",
+     "rot": 3,
+     "r": 3,
+     "c": 3
+    },
+    {
+     "id": "palmrest",
+     "rot": 3,
+     "r": 3,
+     "c": 5
+    },
+    {
+     "id": "keyboard",
+     "rot": 2,
+     "r": 5,
+     "c": 0
+    },
+    {
+     "id": "ball",
+     "rot": 2,
+     "r": 5,
+     "c": 4
+    }
+   ],
+   "ways": 51
+  },
+  {
+   "key": "pm",
+   "w": 7,
+   "h": 7,
+   "blocked": [
+    [
+     0,
+     3
+    ],
+    [
+     3,
+     0
+    ],
+    [
+     3,
+     1
+    ],
+    [
+     3,
+     5
+    ],
+    [
+     4,
+     5
+    ],
+    [
+     5,
+     5
+    ]
+   ],
+   "pieces": [
+    "binder",
+    "binder",
+    "keyboard",
+    "keyboard",
+    "laptop",
+    "laptop",
+    "palmrest",
+    "palmrest",
+    "postit",
+    "postit",
+    "timer"
+   ],
+   "solution": [
+    {
+     "id": "laptop",
+     "rot": 3,
+     "r": 0,
+     "c": 0
+    },
+    {
+     "id": "keyboard",
+     "rot": 1,
+     "r": 0,
+     "c": 2
+    },
+    {
+     "id": "binder",
+     "rot": 2,
+     "r": 0,
+     "c": 4
+    },
+    {
+     "id": "keyboard",
+     "rot": 3,
+     "r": 0,
+     "c": 6
+    },
+    {
+     "id": "laptop",
+     "rot": 3,
+     "r": 1,
+     "c": 3
+    },
+    {
+     "id": "binder",
+     "rot": 1,
+     "r": 4,
+     "c": 0
+    },
+    {
+     "id": "postit",
+     "rot": 3,
+     "r": 4,
+     "c": 3
+    },
+    {
+     "id": "palmrest",
+     "rot": 3,
+     "r": 4,
+     "c": 6
+    },
+    {
+     "id": "postit",
+     "rot": 2,
+     "r": 5,
+     "c": 1
+    },
+    {
+     "id": "timer",
+     "rot": 1,
+     "r": 6,
+     "c": 0
+    },
+    {
+     "id": "palmrest",
+     "rot": 2,
+     "r": 6,
+     "c": 3
+    }
+   ],
+   "ways": 1095,
+   "rule": {
+    "item": "palmrest",
+    "edge": "bottom",
+    "who": "freespirit",
+    "line": "팜레스트는 맨 아랫줄. 손목이 편해야지."
+   }
+  }
+ ]
+}

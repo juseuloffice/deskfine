@@ -1,0 +1,280 @@
+{
+ "date": "2027-01-10",
+ "level": 3,
+ "intro": "일요일 출근. 최세일이 반품 상자를 책상에 두고 갔다.",
+ "stages": [
+  {
+   "key": "am",
+   "w": 5,
+   "h": 5,
+   "blocked": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     3
+    ],
+    [
+     1,
+     3
+    ]
+   ],
+   "pieces": [
+    "calendar",
+    "keyboard",
+    "laptop",
+    "laptop",
+    "mug",
+    "palmrest"
+   ],
+   "solution": [
+    {
+     "id": "laptop",
+     "rot": 3,
+     "r": 0,
+     "c": 1
+    },
+    {
+     "id": "keyboard",
+     "rot": 3,
+     "r": 0,
+     "c": 4
+    },
+    {
+     "id": "calendar",
+     "rot": 1,
+     "r": 1,
+     "c": 0
+    },
+    {
+     "id": "palmrest",
+     "rot": 1,
+     "r": 2,
+     "c": 3
+    },
+    {
+     "id": "laptop",
+     "rot": 0,
+     "r": 3,
+     "c": 0
+    },
+    {
+     "id": "mug",
+     "rot": 1,
+     "r": 4,
+     "c": 4
+    }
+   ],
+   "ways": 10
+  },
+  {
+   "key": "lunch",
+   "w": 6,
+   "h": 6,
+   "blocked": [
+    [
+     2,
+     3
+    ],
+    [
+     2,
+     4
+    ],
+    [
+     3,
+     3
+    ],
+    [
+     4,
+     5
+    ],
+    [
+     5,
+     0
+    ]
+   ],
+   "pieces": [
+    "ball",
+    "keyboard",
+    "keyboard",
+    "laptop",
+    "laptop",
+    "palmrest",
+    "plant",
+    "postit"
+   ],
+   "solution": [
+    {
+     "id": "laptop",
+     "rot": 2,
+     "r": 0,
+     "c": 0
+    },
+    {
+     "id": "postit",
+     "rot": 0,
+     "r": 0,
+     "c": 3
+    },
+    {
+     "id": "keyboard",
+     "rot": 3,
+     "r": 0,
+     "c": 5
+    },
+    {
+     "id": "laptop",
+     "rot": 2,
+     "r": 2,
+     "c": 0
+    },
+    {
+     "id": "plant",
+     "rot": 1,
+     "r": 3,
+     "c": 3
+    },
+    {
+     "id": "palmrest",
+     "rot": 2,
+     "r": 4,
+     "c": 0
+    },
+    {
+     "id": "keyboard",
+     "rot": 0,
+     "r": 5,
+     "c": 1
+    },
+    {
+     "id": "ball",
+     "rot": 0,
+     "r": 5,
+     "c": 5
+    }
+   ],
+   "ways": 48
+  },
+  {
+   "key": "pm",
+   "w": 7,
+   "h": 7,
+   "blocked": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     1
+    ],
+    [
+     2,
+     6
+    ],
+    [
+     3,
+     4
+    ],
+    [
+     4,
+     4
+    ],
+    [
+     6,
+     1
+    ]
+   ],
+   "pieces": [
+    "binder",
+    "binder",
+    "keyboard",
+    "keyboard",
+    "laptop",
+    "laptop",
+    "palmrest",
+    "palmrest",
+    "postit",
+    "postit",
+    "timer"
+   ],
+   "solution": [
+    {
+     "id": "laptop",
+     "rot": 1,
+     "r": 0,
+     "c": 2
+    },
+    {
+     "id": "laptop",
+     "rot": 2,
+     "r": 0,
+     "c": 4
+    },
+    {
+     "id": "postit",
+     "rot": 0,
+     "r": 1,
+     "c": 0
+    },
+    {
+     "id": "binder",
+     "rot": 2,
+     "r": 2,
+     "c": 4
+    },
+    {
+     "id": "binder",
+     "rot": 2,
+     "r": 3,
+     "c": 0
+    },
+    {
+     "id": "keyboard",
+     "rot": 1,
+     "r": 3,
+     "c": 2
+    },
+    {
+     "id": "keyboard",
+     "rot": 1,
+     "r": 3,
+     "c": 3
+    },
+    {
+     "id": "timer",
+     "rot": 3,
+     "r": 3,
+     "c": 6
+    },
+    {
+     "id": "palmrest",
+     "rot": 3,
+     "r": 4,
+     "c": 0
+    },
+    {
+     "id": "palmrest",
+     "rot": 3,
+     "r": 4,
+     "c": 6
+    },
+    {
+     "id": "postit",
+     "rot": 0,
+     "r": 5,
+     "c": 4
+    }
+   ],
+   "ways": 269,
+   "rule": {
+    "item": "timer",
+    "edge": "right",
+    "who": "accounting",
+    "line": "타이머는 오른쪽 끝. 마감 시간 보이게."
+   }
+  }
+ ]
+}

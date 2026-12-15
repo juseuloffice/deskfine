@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta name="google-adsense-account" content="ca-pub-3280019622538809">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3280019622538809" crossorigin="anonymous"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="../favicon.png?v=20261208">
+<title>자리 맞추기 | deskfine</title>
+<link rel="canonical" href="https://www.deskfine.com/desk/">
+<meta name="description" content="매일 바뀌는 책상 정리 퍼즐. 머그, 키보드, 화분 같은 책상 물건을 돌려 가며 빈칸 없이 채워요. 출근, 점심, 퇴근 세 책상을 끝내면 오늘의 정리 유형이 나와요.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="deskfine">
+<meta property="og:title" content="자리 맞추기 · deskfine">
+<meta property="og:description" content="매일 바뀌는 책상 정리 퍼즐. 출근, 점심, 퇴근 세 책상을 빈칸 없이 채워 보세요.">
+<meta property="og:url" content="https://www.deskfine.com/desk/">
+<meta property="og:image" content="https://www.deskfine.com/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="자리 맞추기 · deskfine">
+<meta name="twitter:description" content="매일 바뀌는 책상 정리 퍼즐. 출근, 점심, 퇴근 세 책상을 빈칸 없이 채워 보세요.">
+<meta name="twitter:image" content="https://www.deskfine.com/og-cover.png">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-6Q23JJHGC8"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-6Q23JJHGC8');
+</script>
+<link rel="stylesheet" href="../site.css">
+<link rel="stylesheet" href="game.css">
+</head>
+<body>
+<div class="wrap">
+<header class="top"><a class="logo" href="../index.html"><img src="../logo.png" alt="deskfine" height="44"></a><nav class="menu"><a href="../index.html">홈</a><a href="../game.html">직장인 생존기</a><a href="../shop.html">데스크 상점</a><a href="../stories.html">살아가는 이야기</a></nav></header>
+
+<main id="game">
+  <h1>자리 맞추기</h1>
+  <p class="intro" id="intro">책상 불러오는 중…</p>
+  <details class="how">
+    <summary>하는 방법: 물건을 끌어다 놓고, 빈칸 없이 채우기</summary>
+    <ol>
+      <li>서랍의 물건을 책상으로 끌어다 놓아요.</li>
+      <li>물건을 한 번 누르면 골라지고, 한 번 더 누르면 돌아가요.</li>
+      <li>고른 뒤 책상 칸을 눌러도 거기에 놓여요.</li>
+      <li>놓은 물건은 끌어서 옮기거나, 누르면 서랍으로 돌아와요.</li>
+      <li>막히면 힌트를 눌러요. 다음 물건과 자리를 알려 줘요.</li>
+      <li>택배 상자 칸만 빼고 빈칸 없이 채우면 끝.</li>
+    </ol>
+    <p>처음이면 연습 책상부터 해 봐요.</p>
+  </details>
+  <div id="play">
+  <div class="stages" id="stages" role="tablist" aria-label="단계"></div>
+  <p class="rule" id="rule" hidden></p>
+  <div class="meta" id="meta" hidden><span id="clock">시간 0:00</span><span id="hintcount"></span></div>
+  <div class="boardwrap"><div class="board" id="board" aria-label="책상"></div></div>
+  <div class="tools">
+    <button type="button" id="turn" disabled>돌리기</button>
+    <button type="button" id="hint" class="alt">힌트</button>
+    <button type="button" id="reset" class="alt">처음부터</button>
+  </div>
+  <p class="msg" id="msg" aria-live="polite">물건을 책상으로 끌어다 놓아요.</p>
+  <div class="nextbar">
+    <button type="button" id="next" hidden>다음</button>
+    <button type="button" id="resbtn" class="res" hidden>오늘 결과 보기</button>
+  </div>
+  <div class="tray" id="tray" aria-label="서랍"></div>
+  <p class="quit"><button type="button" id="quit" hidden>오늘은 여기까지 하고 결과 보기</button></p>
+  </div>
+  <section class="result" id="result" hidden aria-live="polite"></section>
+</main>
+<footer><span>© deskfine</span><span class="fl"><a href="../privacy.html">개인정보 처리방침</a><a href="mailto:deskfinehelp@gmail.com">제휴·문의 deskfinehelp@gmail.com</a></span><span>상품 링크는 쿠팡 파트너스 제휴 링크이며, 구매 시 일정액의 수수료를 제공받습니다.</span></footer>
+</div>
+<script src="logic.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

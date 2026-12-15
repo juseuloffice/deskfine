@@ -1,0 +1,273 @@
+{
+ "date": "2026-12-19",
+ "level": 3,
+ "intro": "토요일 출근. 이코드 책상에 택배 상자가 올라왔다.",
+ "stages": [
+  {
+   "key": "am",
+   "w": 5,
+   "h": 5,
+   "blocked": [
+    [
+     3,
+     4
+    ],
+    [
+     4,
+     0
+    ],
+    [
+     4,
+     1
+    ]
+   ],
+   "pieces": [
+    "keyboard",
+    "laptop",
+    "laptop",
+    "palmrest",
+    "palmrest"
+   ],
+   "solution": [
+    {
+     "id": "laptop",
+     "rot": 3,
+     "r": 0,
+     "c": 0
+    },
+    {
+     "id": "laptop",
+     "rot": 3,
+     "r": 0,
+     "c": 2
+    },
+    {
+     "id": "palmrest",
+     "rot": 3,
+     "r": 0,
+     "c": 4
+    },
+    {
+     "id": "keyboard",
+     "rot": 2,
+     "r": 3,
+     "c": 0
+    },
+    {
+     "id": "palmrest",
+     "rot": 2,
+     "r": 4,
+     "c": 2
+    }
+   ],
+   "ways": 11
+  },
+  {
+   "key": "lunch",
+   "w": 6,
+   "h": 6,
+   "blocked": [
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     1
+    ],
+    [
+     4,
+     0
+    ],
+    [
+     5,
+     0
+    ],
+    [
+     5,
+     4
+    ]
+   ],
+   "pieces": [
+    "binder",
+    "laptop",
+    "laptop",
+    "palmrest",
+    "palmrest",
+    "postit",
+    "postit",
+    "timer"
+   ],
+   "solution": [
+    {
+     "id": "laptop",
+     "rot": 0,
+     "r": 0,
+     "c": 0
+    },
+    {
+     "id": "laptop",
+     "rot": 3,
+     "r": 0,
+     "c": 3
+    },
+    {
+     "id": "palmrest",
+     "rot": 3,
+     "r": 0,
+     "c": 5
+    },
+    {
+     "id": "binder",
+     "rot": 3,
+     "r": 2,
+     "c": 0
+    },
+    {
+     "id": "postit",
+     "rot": 2,
+     "r": 3,
+     "c": 3
+    },
+    {
+     "id": "palmrest",
+     "rot": 1,
+     "r": 3,
+     "c": 5
+    },
+    {
+     "id": "postit",
+     "rot": 2,
+     "r": 4,
+     "c": 1
+    },
+    {
+     "id": "timer",
+     "rot": 0,
+     "r": 5,
+     "c": 3
+    }
+   ],
+   "ways": 43
+  },
+  {
+   "key": "pm",
+   "w": 7,
+   "h": 7,
+   "blocked": [
+    [
+     0,
+     2
+    ],
+    [
+     0,
+     3
+    ],
+    [
+     4,
+     0
+    ],
+    [
+     4,
+     1
+    ],
+    [
+     4,
+     3
+    ],
+    [
+     4,
+     6
+    ]
+   ],
+   "pieces": [
+    "binder",
+    "binder",
+    "calendar",
+    "calendar",
+    "keyboard",
+    "keyboard",
+    "laptop",
+    "laptop",
+    "palmrest",
+    "postit",
+    "postit"
+   ],
+   "solution": [
+    {
+     "id": "binder",
+     "rot": 2,
+     "r": 0,
+     "c": 0
+    },
+    {
+     "id": "laptop",
+     "rot": 1,
+     "r": 0,
+     "c": 4
+    },
+    {
+     "id": "keyboard",
+     "rot": 1,
+     "r": 0,
+     "c": 6
+    },
+    {
+     "id": "binder",
+     "rot": 0,
+     "r": 1,
+     "c": 0
+    },
+    {
+     "id": "laptop",
+     "rot": 3,
+     "r": 1,
+     "c": 2
+    },
+    {
+     "id": "postit",
+     "rot": 3,
+     "r": 3,
+     "c": 4
+    },
+    {
+     "id": "palmrest",
+     "rot": 1,
+     "r": 4,
+     "c": 2
+    },
+    {
+     "id": "postit",
+     "rot": 2,
+     "r": 5,
+     "c": 0
+    },
+    {
+     "id": "keyboard",
+     "rot": 0,
+     "r": 5,
+     "c": 3
+    },
+    {
+     "id": "calendar",
+     "rot": 2,
+     "r": 6,
+     "c": 3
+    },
+    {
+     "id": "calendar",
+     "rot": 2,
+     "r": 6,
+     "c": 5
+    }
+   ],
+   "ways": 921,
+   "rule": {
+    "item": "palmrest",
+    "edge": "bottom",
+    "who": "freespirit",
+    "line": "팜레스트는 맨 아랫줄. 손목이 편해야지."
+   }
+  }
+ ]
+}

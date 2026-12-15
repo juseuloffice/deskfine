@@ -1,0 +1,284 @@
+{
+ "date": "2027-01-04",
+ "level": 1,
+ "intro": "월요일 아침. 박야근 자리 정리하는 날. 상자는 못 치운다.",
+ "stages": [
+  {
+   "key": "am",
+   "w": 5,
+   "h": 5,
+   "blocked": [
+    [
+     0,
+     0
+    ],
+    [
+     1,
+     0
+    ],
+    [
+     2,
+     0
+    ]
+   ],
+   "pieces": [
+    "calendar",
+    "keyboard",
+    "laptop",
+    "laptop",
+    "mug",
+    "palmrest"
+   ],
+   "solution": [
+    {
+     "id": "laptop",
+     "rot": 0,
+     "r": 0,
+     "c": 1
+    },
+    {
+     "id": "keyboard",
+     "rot": 1,
+     "r": 0,
+     "c": 4
+    },
+    {
+     "id": "laptop",
+     "rot": 3,
+     "r": 2,
+     "c": 1
+    },
+    {
+     "id": "palmrest",
+     "rot": 3,
+     "r": 2,
+     "c": 3
+    },
+    {
+     "id": "calendar",
+     "rot": 3,
+     "r": 3,
+     "c": 0
+    },
+    {
+     "id": "mug",
+     "rot": 2,
+     "r": 4,
+     "c": 4
+    }
+   ],
+   "ways": 122
+  },
+  {
+   "key": "lunch",
+   "w": 6,
+   "h": 6,
+   "blocked": [
+    [
+     2,
+     0
+    ],
+    [
+     3,
+     0
+    ],
+    [
+     4,
+     0
+    ],
+    [
+     4,
+     2
+    ],
+    [
+     5,
+     0
+    ],
+    [
+     5,
+     2
+    ]
+   ],
+   "pieces": [
+    "ball",
+    "calendar",
+    "keyboard",
+    "keyboard",
+    "laptop",
+    "laptop",
+    "plant",
+    "postit"
+   ],
+   "solution": [
+    {
+     "id": "laptop",
+     "rot": 0,
+     "r": 0,
+     "c": 0
+    },
+    {
+     "id": "laptop",
+     "rot": 3,
+     "r": 0,
+     "c": 3
+    },
+    {
+     "id": "keyboard",
+     "rot": 3,
+     "r": 0,
+     "c": 5
+    },
+    {
+     "id": "keyboard",
+     "rot": 3,
+     "r": 2,
+     "c": 1
+    },
+    {
+     "id": "calendar",
+     "rot": 1,
+     "r": 2,
+     "c": 2
+    },
+    {
+     "id": "postit",
+     "rot": 1,
+     "r": 3,
+     "c": 3
+    },
+    {
+     "id": "plant",
+     "rot": 1,
+     "r": 4,
+     "c": 4
+    },
+    {
+     "id": "ball",
+     "rot": 1,
+     "r": 5,
+     "c": 3
+    }
+   ],
+   "ways": 648
+  },
+  {
+   "key": "pm",
+   "w": 7,
+   "h": 7,
+   "blocked": [
+    [
+     2,
+     2
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     3,
+     3
+    ],
+    [
+     5,
+     0
+    ],
+    [
+     6,
+     5
+    ],
+    [
+     6,
+     6
+    ]
+   ],
+   "pieces": [
+    "binder",
+    "calendar",
+    "keyboard",
+    "keyboard",
+    "laptop",
+    "laptop",
+    "palmrest",
+    "palmrest",
+    "plant",
+    "postit",
+    "postit"
+   ],
+   "solution": [
+    {
+     "id": "laptop",
+     "rot": 3,
+     "r": 0,
+     "c": 0
+    },
+    {
+     "id": "laptop",
+     "rot": 2,
+     "r": 0,
+     "c": 2
+    },
+    {
+     "id": "keyboard",
+     "rot": 1,
+     "r": 0,
+     "c": 5
+    },
+    {
+     "id": "keyboard",
+     "rot": 3,
+     "r": 0,
+     "c": 6
+    },
+    {
+     "id": "palmrest",
+     "rot": 3,
+     "r": 2,
+     "c": 4
+    },
+    {
+     "id": "binder",
+     "rot": 1,
+     "r": 3,
+     "c": 0
+    },
+    {
+     "id": "plant",
+     "rot": 2,
+     "r": 4,
+     "c": 1
+    },
+    {
+     "id": "calendar",
+     "rot": 2,
+     "r": 4,
+     "c": 2
+    },
+    {
+     "id": "postit",
+     "rot": 3,
+     "r": 4,
+     "c": 5
+    },
+    {
+     "id": "postit",
+     "rot": 1,
+     "r": 5,
+     "c": 3
+    },
+    {
+     "id": "palmrest",
+     "rot": 2,
+     "r": 6,
+     "c": 0
+    }
+   ],
+   "ways": 2752,
+   "rule": {
+    "item": "palmrest",
+    "edge": "bottom",
+    "who": "freespirit",
+    "line": "팜레스트는 맨 아랫줄. 손목이 편해야지."
+   }
+  }
+ ]
+}

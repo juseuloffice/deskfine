@@ -1,0 +1,277 @@
+{
+ "date": "2027-01-14",
+ "level": 4,
+ "intro": "목요일 아침. 김부장이 반품 상자를 책상에 두고 갔다.",
+ "stages": [
+  {
+   "key": "am",
+   "w": 5,
+   "h": 5,
+   "blocked": [
+    [
+     0,
+     0
+    ],
+    [
+     1,
+     0
+    ],
+    [
+     4,
+     0
+    ]
+   ],
+   "pieces": [
+    "calendar",
+    "keyboard",
+    "laptop",
+    "laptop",
+    "postit"
+   ],
+   "solution": [
+    {
+     "id": "laptop",
+     "rot": 2,
+     "r": 0,
+     "c": 1
+    },
+    {
+     "id": "calendar",
+     "rot": 1,
+     "r": 0,
+     "c": 4
+    },
+    {
+     "id": "laptop",
+     "rot": 2,
+     "r": 2,
+     "c": 0
+    },
+    {
+     "id": "postit",
+     "rot": 3,
+     "r": 2,
+     "c": 3
+    },
+    {
+     "id": "keyboard",
+     "rot": 0,
+     "r": 4,
+     "c": 1
+    }
+   ],
+   "ways": 6
+  },
+  {
+   "key": "lunch",
+   "w": 6,
+   "h": 6,
+   "blocked": [
+    [
+     0,
+     5
+    ],
+    [
+     2,
+     2
+    ],
+    [
+     4,
+     2
+    ],
+    [
+     4,
+     3
+    ],
+    [
+     4,
+     4
+    ],
+    [
+     5,
+     3
+    ]
+   ],
+   "pieces": [
+    "ball",
+    "binder",
+    "calendar",
+    "keyboard",
+    "laptop",
+    "laptop",
+    "palmrest",
+    "postit"
+   ],
+   "solution": [
+    {
+     "id": "laptop",
+     "rot": 3,
+     "r": 0,
+     "c": 0
+    },
+    {
+     "id": "laptop",
+     "rot": 2,
+     "r": 0,
+     "c": 2
+    },
+    {
+     "id": "binder",
+     "rot": 3,
+     "r": 1,
+     "c": 3
+    },
+    {
+     "id": "postit",
+     "rot": 1,
+     "r": 3,
+     "c": 0
+    },
+    {
+     "id": "keyboard",
+     "rot": 2,
+     "r": 3,
+     "c": 2
+    },
+    {
+     "id": "calendar",
+     "rot": 3,
+     "r": 4,
+     "c": 5
+    },
+    {
+     "id": "palmrest",
+     "rot": 0,
+     "r": 5,
+     "c": 0
+    },
+    {
+     "id": "ball",
+     "rot": 2,
+     "r": 5,
+     "c": 4
+    }
+   ],
+   "ways": 20
+  },
+  {
+   "key": "pm",
+   "w": 7,
+   "h": 7,
+   "blocked": [
+    [
+     2,
+     5
+    ],
+    [
+     3,
+     1
+    ],
+    [
+     5,
+     0
+    ],
+    [
+     5,
+     5
+    ],
+    [
+     6,
+     0
+    ],
+    [
+     6,
+     3
+    ]
+   ],
+   "pieces": [
+    "binder",
+    "binder",
+    "calendar",
+    "calendar",
+    "keyboard",
+    "keyboard",
+    "laptop",
+    "laptop",
+    "palmrest",
+    "postit",
+    "postit"
+   ],
+   "solution": [
+    {
+     "id": "laptop",
+     "rot": 2,
+     "r": 0,
+     "c": 0
+    },
+    {
+     "id": "laptop",
+     "rot": 0,
+     "r": 0,
+     "c": 3
+    },
+    {
+     "id": "keyboard",
+     "rot": 1,
+     "r": 0,
+     "c": 6
+    },
+    {
+     "id": "binder",
+     "rot": 0,
+     "r": 2,
+     "c": 0
+    },
+    {
+     "id": "keyboard",
+     "rot": 2,
+     "r": 2,
+     "c": 1
+    },
+    {
+     "id": "binder",
+     "rot": 1,
+     "r": 3,
+     "c": 2
+    },
+    {
+     "id": "calendar",
+     "rot": 3,
+     "r": 3,
+     "c": 5
+    },
+    {
+     "id": "postit",
+     "rot": 0,
+     "r": 4,
+     "c": 3
+    },
+    {
+     "id": "palmrest",
+     "rot": 3,
+     "r": 4,
+     "c": 6
+    },
+    {
+     "id": "postit",
+     "rot": 1,
+     "r": 5,
+     "c": 1
+    },
+    {
+     "id": "calendar",
+     "rot": 0,
+     "r": 6,
+     "c": 4
+    }
+   ],
+   "ways": 367,
+   "rule": {
+    "item": "palmrest",
+    "edge": "bottom",
+    "who": "freespirit",
+    "line": "팜레스트는 맨 아랫줄. 손목이 편해야지."
+   }
+  }
+ ]
+}
