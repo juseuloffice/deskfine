@@ -283,7 +283,7 @@
   },
   {
    "t": "Use It or Lose It PTO",
-   "x": "You have six days of PTO left. They vanish on December 31.",
+   "x": "You have seven days of PTO left. They vanish on December 31.",
    "who": "hr",
    "line": "Unused days don't roll over. Plan now.",
    "c": [
