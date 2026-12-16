@@ -160,7 +160,7 @@
     if (REAL(s.key) && !rec.done[s.key]) startClock(s.key);
     if (s.key === 'tut') coach();
     else if (rec.done[s.key]) say('오늘 이미 정리한 책상이에요. 다시 해도 기록은 그대로예요.');
-    else say('물건을 책상으로 끌어다 놓거나, 고른 뒤 칸을 눌러 놓아요.');
+    else say('물건을 책상으로 끌어다 놓거나 고른 뒤 칸을 눌러 놓아요.');
     draw();
     showClock();
     updateEnd();
@@ -193,7 +193,7 @@
     else if (sel !== null && !fitsAnywhere(sel)) say('이대로는 안 들어가요. 고른 물건을 한 번 더 눌러 돌려요.');
     else if (sel !== null) say('이제 책상으로 끌어다 놓거나 칸을 눌러요. 물건 윗부분이 누른 칸에 와요.');
     else if (!placed) say('연습이에요. 서랍에서 물건 하나를 눌러 골라요.');
-    else say('잘했어요. 놓은 물건은 끌어서 옮기거나, 누르면 서랍으로 돌아와요.');
+    else say('잘했어요. 놓은 물건은 끌어서 옮기거나 누르면 서랍으로 돌아와요.');
   }
 
   function fitCell() {
