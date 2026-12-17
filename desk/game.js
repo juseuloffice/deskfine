@@ -20,6 +20,8 @@
   // 연속 참여: 이 브라우저에만 저장해요. 서버로는 아무것도 보내지 않아요.
   const STREAK_KEY = 'deskfine_desk_streak';
   const REAL = k => k !== 'tut';
+  // GA4: 태그가 없으면 조용히 넘어가요.
+  function track(ev, p) { try { if (window.gtag) window.gtag('event', ev, p); } catch (e) { /* 태그 없음 */ } }
   const DRAG_START = 8; // 손가락이 이만큼(px) 움직여야 끌기로 봐요. 그보다 적으면 그냥 누르기.
   const cleared = new Set();
 
@@ -548,12 +550,21 @@
     const old = btn.textContent;
     const done = t => { btn.textContent = t; setTimeout(() => { btn.textContent = old; }, 2500); };
     Promise.resolve().then(() => {
-      if (navigator.share) return navigator.share({ title: '자리 맞추기', text, url }).then(() => true);
+      if (navigator.share) {
+        return navigator.share({ title: '자리 맞추기', text, url }).then(() => {
+          track('share', { game: 'desk', method: 'web_share', content_type: 'desk_result', item_id: 'desk' });
+          return true;
+        });
+      }
       return false;
     }).catch(err => (err && err.name === 'AbortError') ? true : false).then(shared => {
       if (shared) return;
       const all = text + '\n' + url;
-      (navigator.clipboard ? navigator.clipboard.writeText(all) : Promise.reject()).then(() => done('기록을 복사했어요'), () => done('복사가 안 돼요. 화면을 캡처해 주세요'));
+      (navigator.clipboard ? navigator.clipboard.writeText(all) : Promise.reject())
+        .then(() => {
+          track('share', { game: 'desk', method: 'clipboard', content_type: 'desk_result', item_id: 'desk' });
+          done('기록을 복사했어요');
+        }, () => done('복사가 안 돼요. 화면을 캡처해 주세요'));
     });
   }
 
@@ -637,7 +648,10 @@
       const name = '자리맞추기_' + puzzle.date + '.png';
       const file = new File([blob], name, { type: 'image/png' });
       if (navigator.canShare && navigator.canShare({ files: [file] })) {
-        return navigator.share({ files: [file], title: '자리 맞추기', text: '오늘 책상 정리 결과예요' }).then(() => back(old), () => back(old));
+        return navigator.share({ files: [file], title: '자리 맞추기', text: '오늘 책상 정리 결과예요' }).then(() => {
+          track('share', { game: 'desk', method: 'web_share', content_type: 'desk_image', item_id: 'desk' });
+          back(old);
+        }, () => back(old));
       }
       // 공유가 안 되는 화면은 저장. 미리보기 페이지에서는 Claude 저장 기능을 써요.
       const cl = window.claude && window.claude.use ? Promise.resolve().then(() => window.claude.use('downloads')).catch(() => null) : Promise.resolve(null);
@@ -770,6 +784,10 @@
       updateEnd();
       const d = rec.done[s.key];
       const keys = ['am', 'lunch', 'pm'];
+      track('game_finish', {
+        game: 'desk', stage: s.key, seconds: +(d.ms / 1000).toFixed(1), hints: d.hints,
+        daily_done: keys.every(k2 => rec.done[k2])
+      });
       if (keys.every(k => rec.done[k])) {
         const total = keys.reduce((n, k) => n + rec.done[k].ms, 0), hints = keys.reduce((n, k) => n + rec.done[k].hints, 0);
         say('오늘 책상 셋 다 정리했어요. 합계 ' + fmt(total) + (hints ? ', 힌트 ' + hints + '번' : ', 힌트 없이') + '.', true);
