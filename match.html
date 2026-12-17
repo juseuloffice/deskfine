@@ -676,7 +676,7 @@ function finishGame(won){
   stamp.textContent = won ? "🎉 칼퇴 성공!" : "⏰ 시간 종료!";
   var pairsLeft = remainingCount() / 2;
   $("resTitle").textContent = won
-    ? (combo >= 5 ? "책상 위 0.1초 컷 정리왕" : "책상 위 싹 비움")
+    ? (combo >= 5 ? "콤보 다섯 번, 책상 싹 비움" : "책상 위 싹 비움")
     : (cleared >= 18 ? pairsLeft + "쌍 남았다. 아깝네." : "오늘 업무 시간은 여기까지");
   $("resDesc").innerHTML = won
     ? "<b>" + used + "초</b> 만에 24쌍을 다 지웠다.<br>" + (timeLeft ? "남은 " + timeLeft + "초까지 보너스로 챙겼다." : "정각에 딱 맞춰 끝냈다.")
@@ -745,7 +745,7 @@ function fallbackCopy(text){
   var btn = $("btn-share");
   copyText(text).then(function(){
     track("share", { method: "clipboard", content_type: "match_result", item_id: "office_match" });
-    btn.textContent = "✅ 복사했어요! 붙여넣기 하세요";
+    btn.textContent = "기록을 복사했어요";
     showToast("기록을 복사했어요. 카톡에 붙여넣기만 하면 돼요.");
     setTimeout(function(){ btn.textContent = "📣 내 기록 공유하기"; }, 2600);
   }).catch(function(){
