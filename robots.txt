@@ -2,3 +2,4 @@ User-agent: *
 Allow: /
 
 Sitemap: https://www.deskfine.com/sitemap.xml
+#DaumWebMasterTool:f70f6082181ed9b0a7c13f764e542a76836a16f17d99113bf5ee2ceb73a9377d:NL+/hHI9BCi+CkEzk7qTug==
