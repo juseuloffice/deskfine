@@ -181,6 +181,7 @@ body{background-color:#fffaf0;background-image:radial-gradient(rgba(255,95,162,.
   </div>
 </div>
 
+<script src="share.js"></script>
 <script src="img.js?v=20261208"></script>
 <script>
 let CARDS=[
@@ -474,7 +475,7 @@ function finish(k){
   $("eicon").textContent=e.i;$("etitle").textContent=e.t;$("etext").textContent=e.x;
   $("efinal").innerHTML=`<span>체력 ${s[0]}</span><span>평판 ${s[1]}</span><span>통장 ${s[2]}</span>`;
   lastK=k;
-  ga("game_finish",{ending:k,type:picks.length?calcType(k).code:""});
+  DeskShare.track("game_finish",{game:"office_survival",ending:k,type:picks.length?calcType(k).code:""});
   show("ending");
 }
 let lastK=null;
@@ -517,7 +518,7 @@ async function shareResult(){
     const blob=await new Promise(r=>c.toBlob(r,"image/png"));
     const file=new File([blob],"직장인생존기_결과.png",{type:"image/png"});
     if(navigator.canShare&&navigator.canShare({files:[file]})){
-      await navigator.share({files:[file],title:"직장인 생존기",text:"나의 직장인 성향은? 직장인 생존기 결과예요! deskfine.com"});ga("share",{method:"image",content_type:"type_result",item_id:calcType(lastK).code});
+      await navigator.share({files:[file],title:"직장인 생존기",text:"나의 직장인 성향은? 직장인 생존기 결과예요! deskfine.com"});DeskShare.track("share",{method:"image",game:"office_survival",content_type:"type_result",item_id:calcType(lastK).code});
     }else{
       let dl=null;try{dl=await claude.use("downloads")}catch(e){}
       if(dl){try{await dl.save({filename:"직장인생존기_결과.png",data:blob});}catch(e){btn.textContent="저장이 취소됐어요";setTimeout(()=>btn.textContent=old,2000);return}}
@@ -527,17 +528,15 @@ async function shareResult(){
   }catch(err){}
   btn.textContent=old;
 }
-function ga(ev,p){try{if(window.gtag)gtag("event",ev,p)}catch(e){}}
-async function shareGame(btn){
+function ga(ev,p){DeskShare.track(ev,p)}
+function shareGame(btn){
   const ty=(btn.id==="sharegame"&&lastK&&picks.length)?calcType(lastK):null;
-  const url=ty?`https://www.deskfine.com/type/${ty.code}.html`:"https://www.deskfine.com/game.html",old=btn.textContent;
+  const url=ty?`https://www.deskfine.com/type/${ty.code}.html`:"https://www.deskfine.com/game.html";
   const text=ty?`나는 '${ty.t[0]}' 유형이래요. 너는 어떤 직장인이야?`:"12번의 사건으로 보는 나의 직장인 성향! 같이 해봐요";
-  const meta={content_type:ty?"type_result":"game",item_id:ty?ty.code:"game"};
-  try{
-    if(navigator.share){await navigator.share({title:"직장인 생존기",text,url});ga("share",Object.assign({method:"web_share"},meta));return}
-  }catch(err){if(err&&err.name==="AbortError")return}
-  try{await navigator.clipboard.writeText(text+"\n"+url);btn.textContent="링크가 복사됐어요";ga("share",Object.assign({method:"clipboard"},meta))}catch(err){btn.textContent=url}
-  setTimeout(()=>{btn.textContent=old},2500);
+  return DeskShare.share({
+    btn:btn,title:"직장인 생존기",text,url,
+    meta:{game:"office_survival",content_type:ty?"type_result":"game",item_id:ty?ty.code:"game"}
+  });
 }
 $("shareimg").onclick=shareResult;
 $("sharegame").onclick=e=>shareGame(e.currentTarget);

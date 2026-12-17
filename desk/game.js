@@ -17,7 +17,11 @@
   let links = {};
   const KEYS = ['am', 'lunch', 'pm'];
   const SITE = 'https://www.deskfine.com/desk/';
+  // 연속 참여: 이 브라우저에만 저장해요. 서버로는 아무것도 보내지 않아요.
+  const STREAK_KEY = 'deskfine_desk_streak';
   const REAL = k => k !== 'tut';
+  // GA4: 태그가 없으면 조용히 넘어가요.
+  function track(ev, p) { try { if (window.gtag) window.gtag('event', ev, p); } catch (e) { /* 태그 없음 */ } }
   const DRAG_START = 8; // 손가락이 이만큼(px) 움직여야 끌기로 봐요. 그보다 적으면 그냥 누르기.
   const cleared = new Set();
 
@@ -127,6 +131,7 @@
   function start() {
     loadRec();
     $('intro').textContent = puzzle.intro;
+    updateStreakBadge();
     stages = [TUT].concat(puzzle.stages);
     const tabs = $('stages');
     tabs.textContent = '';
@@ -368,6 +373,46 @@
     };
   }
 
+  function dayBefore(iso) {
+    const [y, m, d] = iso.split('-').map(Number);
+    const t = new Date(Date.UTC(y, m - 1, d));
+    t.setUTCDate(t.getUTCDate() - 1);
+    return t.toISOString().slice(0, 10);
+  }
+
+  function readStreak() {
+    try {
+      const v = JSON.parse(localStorage.getItem(STREAK_KEY) || 'null');
+      if (v && typeof v.last === 'string' && typeof v.count === 'number' && v.count > 0) return v;
+    } catch (e) { /* 저장값이 깨져 있으면 새로 시작해요 */ }
+    return { last: '', count: 0 };
+  }
+
+  // 오늘 퍼즐 날짜 기준으로 연속 일수를 셉니다. 하루를 건너뛰면 1부터 다시 세요.
+  function markStreak() {
+    const today = puzzle && puzzle.date;
+    if (!today) return readStreak();
+    const st = readStreak();
+    if (st.last === today) return st;
+    const count = st.last === dayBefore(today) ? st.count + 1 : 1;
+    const next = { last: today, count };
+    try { localStorage.setItem(STREAK_KEY, JSON.stringify(next)); } catch (e) { /* 저장 못 해도 게임은 그대로 */ }
+    return next;
+  }
+
+  function updateStreakBadge() {
+    const el2 = $('streak');
+    if (!el2) return;
+    const st = readStreak();
+    if (puzzle && st.last === puzzle.date && st.count >= 2) {
+      el2.textContent = '🔥 ' + st.count + '일 연속 참여 중';
+      el2.hidden = false;
+    } else {
+      el2.textContent = '';
+      el2.hidden = true;
+    }
+  }
+
   function dateLabel() {
     const [y, m, d] = puzzle.date.split('-').map(Number);
     const dow = '일월화수목금토'[new Date(Date.UTC(y, m - 1, d)).getUTCDay()];
@@ -505,12 +550,21 @@
     const old = btn.textContent;
     const done = t => { btn.textContent = t; setTimeout(() => { btn.textContent = old; }, 2500); };
     Promise.resolve().then(() => {
-      if (navigator.share) return navigator.share({ title: '자리 맞추기', text, url }).then(() => true);
+      if (navigator.share) {
+        return navigator.share({ title: '자리 맞추기', text, url }).then(() => {
+          track('share', { game: 'desk', method: 'web_share', content_type: 'desk_result', item_id: 'desk' });
+          return true;
+        });
+      }
       return false;
     }).catch(err => (err && err.name === 'AbortError') ? true : false).then(shared => {
       if (shared) return;
       const all = text + '\n' + url;
-      (navigator.clipboard ? navigator.clipboard.writeText(all) : Promise.reject()).then(() => done('기록을 복사했어요'), () => done('복사가 안 돼요. 화면을 캡처해 주세요'));
+      (navigator.clipboard ? navigator.clipboard.writeText(all) : Promise.reject())
+        .then(() => {
+          track('share', { game: 'desk', method: 'clipboard', content_type: 'desk_result', item_id: 'desk' });
+          done('기록을 복사했어요');
+        }, () => done('복사가 안 돼요. 화면을 캡처해 주세요'));
     });
   }
 
@@ -594,7 +648,10 @@
       const name = '자리맞추기_' + puzzle.date + '.png';
       const file = new File([blob], name, { type: 'image/png' });
       if (navigator.canShare && navigator.canShare({ files: [file] })) {
-        return navigator.share({ files: [file], title: '자리 맞추기', text: '오늘 책상 정리 결과예요' }).then(() => back(old), () => back(old));
+        return navigator.share({ files: [file], title: '자리 맞추기', text: '오늘 책상 정리 결과예요' }).then(() => {
+          track('share', { game: 'desk', method: 'web_share', content_type: 'desk_image', item_id: 'desk' });
+          back(old);
+        }, () => back(old));
       }
       // 공유가 안 되는 화면은 저장. 미리보기 페이지에서는 Claude 저장 기능을 써요.
       const cl = window.claude && window.claude.use ? Promise.resolve().then(() => window.claude.use('downloads')).catch(() => null) : Promise.resolve(null);
@@ -722,9 +779,15 @@
       rec.done[s.key] = { ms: rec.acc[s.key] || 0, hints: rec.hints[s.key] || 0, backs: rec.backs[s.key] || 0 };
       rec.layout[s.key] = desk.pieces.map(p => ({ id: p.id, rot: p.rot, r: p.placed[0], c: p.placed[1] }));
       saveRec();
+      markStreak();
+      updateStreakBadge();
       updateEnd();
       const d = rec.done[s.key];
       const keys = ['am', 'lunch', 'pm'];
+      track('game_finish', {
+        game: 'desk', stage: s.key, seconds: +(d.ms / 1000).toFixed(1), hints: d.hints,
+        daily_done: keys.every(k2 => rec.done[k2])
+      });
       if (keys.every(k => rec.done[k])) {
         const total = keys.reduce((n, k) => n + rec.done[k].ms, 0), hints = keys.reduce((n, k) => n + rec.done[k].hints, 0);
         say('오늘 책상 셋 다 정리했어요. 합계 ' + fmt(total) + (hints ? ', 힌트 ' + hints + '번' : ', 힌트 없이') + '.', true);

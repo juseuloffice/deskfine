@@ -16,16 +16,16 @@
 <meta property="og:title" content="부장님 몰래 칼퇴하기 · deskfine">
 <meta property="og:description" content="부장님이 뒤돌아볼 때 손을 떼세요. 짐을 싸서 18:00 정각에 사무실을 빠져나가는 퇴근 타이밍 미니게임.">
 <meta property="og:url" content="https://www.deskfine.com/escape.html">
-<meta property="og:image" content="https://www.deskfine.com/og-cover.png">
+<meta property="og:image" content="https://www.deskfine.com/og-escape.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="deskfine — 평범함을 거부하는 MZ 오피스 놀이터">
+<meta property="og:image:alt" content="부장님 몰래 칼퇴하기 — 18:00 정각 퇴근 타이밍 게임, deskfine">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:locale:alternate" content="en_US"><meta property="og:locale:alternate" content="ja_JP">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="부장님 몰래 칼퇴하기 · deskfine">
 <meta name="twitter:description" content="부장님이 뒤돌아볼 때 손을 떼세요. 짐을 싸서 18:00 정각에 사무실을 빠져나가는 퇴근 타이밍 미니게임.">
-<meta name="twitter:image" content="https://www.deskfine.com/og-cover.png">
+<meta name="twitter:image" content="https://www.deskfine.com/og-escape.png">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"VideoGame","name":"부장님 몰래 칼퇴하기","url":"https://www.deskfine.com/escape.html","description":"부장님이 뒤돌아볼 때 손을 떼고 18:00 정각에 사무실을 빠져나가는 퇴근 타이밍 미니게임.","image":"https://www.deskfine.com/og-escape.png","inLanguage":"ko","genre":["Casual","Timing"],"gamePlatform":"Web browser","applicationCategory":"Game","playMode":"SinglePlayer","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"isPartOf":{"@type":"WebSite","name":"deskfine","url":"https://www.deskfine.com/"},"publisher":{"@type":"Organization","name":"deskfine","url":"https://www.deskfine.com/"}}
 </script>
@@ -197,6 +197,7 @@
       </div>
 
       <button class="btn-primary" id="btn-replay" type="button">다시 칼퇴 도전하기 🔄</button>
+      <button class="btn-ghost" id="btn-share" type="button">결과 공유하기</button>
       <a class="btn-ghost" href="game.html">직장인 생존기 한 판 하고 가기</a>
     </div>
   </div>
@@ -212,6 +213,7 @@
 <footer><span>© deskfine</span><span class="fl"><a href="privacy.html">개인정보 처리방침</a><a href="mailto:deskfinehelp@gmail.com">제휴·문의 deskfinehelp@gmail.com</a></span><span>상품 링크는 쿠팡 파트너스 제휴 링크이며, 구매 시 일정액의 수수료를 제공받습니다.</span></footer>
 </div>
 
+<script src="share.js"></script>
 <script>
 (function(){
 "use strict";
@@ -637,6 +639,26 @@ document.addEventListener('contextmenu', function(e){
 });
 
 updateIntroStreakBadge();
+
+/* 결과 공유: 판 결과에 따라 문구를 만들고 공통 스크립트로 보내요. */
+(function(){
+  var btn = $('btn-share');
+  if (!btn) return;
+  btn.addEventListener('click', function(){
+    var d = lastResultData || {};
+    var text;
+    if (lastOutcome === 'win') {
+      text = '오늘 칼퇴 성공. ' + (d.elapsed || '?') + '초 만에 짐 싸고 18:00 정각에 나왔어. '
+           + (d.streak > 1 ? d.streak + '연속. ' : '') + '너는 몇 초에 나갈 수 있어?';
+    } else {
+      text = '칼퇴 실패. ' + (d.turns || '?') + '번째 뒤돌아보기에서 걸렸어. 너는 몇 번 만에 성공해?';
+    }
+    DeskShare.share({
+      btn: btn, title: '부장님 몰래 칼퇴하기', text: text, url: 'https://www.deskfine.com/escape.html',
+      meta: { game: 'escape', content_type: 'escape_result', item_id: 'escape' }
+    });
+  });
+})();
 })();
 </script>
 <script src="lang.js" defer></script></body>

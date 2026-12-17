@@ -74,6 +74,18 @@ def esc(s):
     return html.escape(s, quote=True)
 
 
+def link_types(text, types, skip=None):
+    """본문에 나오는 유형 이름(코드 + 이름)을 해당 유형 페이지로 연결한다."""
+    out = esc(text)
+    for code, name, desc, kind in sorted(types, key=lambda t: -len(t[1])):
+        if code == skip:
+            continue
+        needle = esc(code + " " + name)
+        if needle in out:
+            out = out.replace(needle, '<a href="%s.html">%s</a>' % (code, needle))
+    return out
+
+
 def font(size, bold=True):
     return ImageFont.truetype(FONT if bold else FONT_R, size, index=KR)
 
@@ -179,6 +191,7 @@ HEAD = """<!DOCTYPE html><html lang="ko"><head>
 .tlist a small{{display:block;color:var(--sub);font-weight:800}}
 .tlist a.on{{background:var(--y)}}
 .tlist a p{{margin:4px 0 0;font-size:13px;color:var(--sub)}}
+.tp p a{{font-weight:800;text-decoration:underline;text-underline-offset:3px}}
 @media(max-width:640px){{.tp{{padding:20px}}.tp h1{{font-size:30px}}}}
 </style>
 </head><body><div class="wrap">
@@ -238,7 +251,7 @@ def main():
         else:
             body.append('<p>%s</p>' % esc(HOW.get(code, "")))
         for para in extra.get(code, []):
-            body.append("<p>%s</p>" % esc(para))
+            body.append("<p>%s</p>" % link_types(para, types, code))
         body.append('<img class="og" src="og/%s.png" alt="%s 유형 결과 카드" width="1200" height="630" loading="lazy">' % (code, esc(name)))
         share_text = "나는 '%s' 유형이래요. 너는 어떤 직장인이야?" % name
         body.append('<div class="tcta"><a class="btn" href="../game.html">나도 테스트하기</a>'
