@@ -144,6 +144,7 @@
         • Tap <b>two tiles in a row</b> and a line links them.<br>
         • The line can bend <b>at most twice</b> and cannot pass another tile.<br>
         • Match again within 2.6 seconds for a <b>combo bonus</b>.<br>
+        • Each pair is worth <b>100 points</b>, +30 per combo step, and leftover time turns into bonus points.<br>
         • If no pair can be linked, the board <b>reshuffles itself</b>. You get 3 hints and 2 shuffles.
       </div>
       <button class="btn-primary" id="btn-start" type="button">Start matching (90s)</button>
@@ -182,7 +183,7 @@
   <div id="view-result" class="gview hide">
     <div class="gbox result">
       <div class="stamp" id="resStamp">🎉 Clocked out!</div>
-      <h2 class="rtitle" id="resTitle">Desk perfectly cleared</h2>
+      <h2 class="rtitle" id="resTitle" tabindex="-1">Desk perfectly cleared</h2>
       <p class="rdesc" id="resDesc"></p>
 
       <div class="scorebox">
@@ -230,7 +231,7 @@ var TILES = [
   { name:"Glasses", bg:"#FFEAD5", svg:'<svg viewBox="0 0 48 48" fill="none"><circle cx="15" cy="26" r="8" fill="#FFF" stroke="#141414" stroke-width="3.2"/><circle cx="33" cy="26" r="8" fill="#FFF" stroke="#141414" stroke-width="3.2"/><path d="M23 26h2M7 24l4-10M41 24l-4-10" stroke="#141414" stroke-width="3" stroke-linecap="round"/></svg>' },
   { name:"Pencil", bg:"#F1F5F9", svg:'<svg viewBox="0 0 48 48" fill="none"><path d="M13 38L33 10l6 5-20 23-8 2 2-2Z" fill="#FFD83D" stroke="#141414" stroke-width="3" stroke-linejoin="round"/><path d="M29 15l6 5" stroke="#141414" stroke-width="3"/></svg>' },
   { name:"Clock", bg:"#FCE7F3", svg:'<svg viewBox="0 0 48 48" fill="none"><circle cx="24" cy="26" r="14" fill="#FFF" stroke="#141414" stroke-width="3.2"/><path d="M24 18v8l5 4" stroke="#FF5FA2" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M11 11l5-3M37 11l-5-3" stroke="#141414" stroke-width="3" stroke-linecap="round"/></svg>' },
-  { name:"Tumbler", bg:"#E0F2FE", svg:'<svg viewBox="0 0 48 48" fill="none"><rect x="14" y="10" width="20" height="29" rx="10" fill="#72C8FF" stroke="#141414" stroke-width="3.2"/><path d="M24 10v11M14 21h20" stroke="#141414" stroke-width="2.8"/></svg>' },
+  { name:"Mouse", bg:"#E0F2FE", svg:'<svg viewBox="0 0 48 48" fill="none"><rect x="14" y="10" width="20" height="29" rx="10" fill="#72C8FF" stroke="#141414" stroke-width="3.2"/><path d="M24 10v11M14 21h20" stroke="#141414" stroke-width="2.8"/></svg>' },
   { name:"Cup", bg:"#FFE4E6", svg:'<svg viewBox="0 0 48 48" fill="none"><path d="M10 17h28l-3 22H13l-3-22Z" fill="#FFF" stroke="#141414" stroke-width="3" stroke-linejoin="round"/><path d="M11 24h26v6H12l-1-6Z" fill="#FF5FA2" stroke="#141414" stroke-width="2.6"/><path d="M9 17h30" stroke="#141414" stroke-width="3.5" stroke-linecap="round"/></svg>' }
 ];
 
@@ -480,6 +481,18 @@ function drawPath(pts){
   setTimeout(function(){ pathSvg.innerHTML = ""; }, 240);
 }
 
+function focusTile(r, c){
+  var el = gridEl.querySelector('[data-rc="' + r + '-' + c + '"]');
+  if (el) el.focus();
+}
+function focusFirstTile(){
+  for (var r = 1; r <= ROWS; r++){
+    for (var c = 1; c <= COLS; c++){
+      if (board[r][c] !== null){ focusTile(r, c); return; }
+    }
+  }
+}
+
 function render(){
   gridEl.innerHTML = "";
   for (var r = 1; r <= ROWS; r++){
@@ -497,6 +510,7 @@ function render(){
         btn.className = "tile";
         btn.style.background = t.bg;
         btn.setAttribute("aria-label", t.name + ", row " + r + ", column " + c);
+        btn.setAttribute("data-rc", r + "-" + c);
         if (selected && selected[0] === r && selected[1] === c){
           btn.classList.add("sel");
           btn.setAttribute("aria-pressed", "true");
@@ -505,7 +519,9 @@ function render(){
           btn.classList.add("hinted");
         }
         btn.innerHTML = t.svg;
-        (function(rr, cc){ btn.addEventListener("click", function(){ onTileTap(rr, cc); }); })(r, c);
+        (function(rr, cc){
+          btn.addEventListener("click", function(ev){ onTileTap(rr, cc, !!ev && ev.detail === 0); });
+        })(r, c);
       }
       gridEl.appendChild(btn);
     }
@@ -521,7 +537,7 @@ function render(){
   shuffleBtn.setAttribute("aria-label", "Shuffle, " + shuffles + " left");
 }
 
-function onTileTap(r, c){
+function onTileTap(r, c, fromKeyboard){
   if (!playing || board[r][c] === null) return;
   hintedPair = [];
 
@@ -529,12 +545,14 @@ function onTileTap(r, c){
     selected = [r, c];
     beep(520, 0.05);
     render();
+    if (fromKeyboard) focusTile(r, c);
     return;
   }
   var sr = selected[0], sc = selected[1];
   if (sr === r && sc === c){
     selected = null;
     render();
+    if (fromKeyboard) focusTile(r, c);
     return;
   }
 
@@ -553,6 +571,7 @@ function onTileTap(r, c){
     board[r][c] = null;
     selected = null;
     render();
+    if (fromKeyboard) focusFirstTile();
 
     if (remainingCount() === 0){
       finishGame(true);
@@ -566,6 +585,7 @@ function onTileTap(r, c){
   beep(260, 0.06);
   selected = [r, c];
   render();
+  if (fromKeyboard) focusTile(r, c);
 }
 
 function updateTimerUI(){
@@ -665,6 +685,7 @@ function finishGame(won){
 
   setView("result");
   render();
+  try { $("resTitle").focus(); } catch(e){}
   track("match_end", { game: "office_match", result: won ? "win" : "timeout", score: score, cleared: cleared, seconds: used });
 }
 
