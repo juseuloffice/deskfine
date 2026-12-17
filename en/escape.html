@@ -204,6 +204,7 @@
 <footer><span>© deskfine</span><span class="fl"><a href="privacy.html">Privacy Policy</a><a href="mailto:deskfinehelp@gmail.com">Contact: deskfinehelp@gmail.com</a></span><span>Made by one person, one desk at a time.</span></footer>
 </div>
 
+<script src="../share.js"></script>
 <script>
 (function(){
 "use strict";
@@ -629,10 +630,7 @@ document.addEventListener('contextmenu', function(e){
 });
 
 updateIntroStreakBadge();
-})();
-</script>
-<script src="../share.js"></script>
-<script>
+
 /* Share the result: build the line from what just happened and send it through the shared helper. */
 (function(){
   var btn = $('btn-share');
@@ -651,6 +649,7 @@ updateIntroStreakBadge();
       meta: { game: 'escape', content_type: 'escape_result', item_id: 'escape' }
     });
   });
+})();
 })();
 </script>
 <script src="../lang.js" defer></script></body>
