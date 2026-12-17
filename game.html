@@ -5,7 +5,7 @@
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3280019622538809" crossorigin="anonymous"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="icon" href="favicon.png?v=20261208"><title>직장인 생존기</title><link rel="alternate" hreflang="ko" href="https://www.deskfine.com/game.html"><link rel="alternate" hreflang="en" href="https://www.deskfine.com/en/game.html"><link rel="alternate" hreflang="x-default" href="https://www.deskfine.com/game.html">
+<link rel="icon" href="favicon.png?v=20261208"><title>직장인 생존기 · 직장인 성향 테스트 | deskfine</title><link rel="alternate" hreflang="ko" href="https://www.deskfine.com/game.html"><link rel="alternate" hreflang="en" href="https://www.deskfine.com/en/game.html"><link rel="alternate" hreflang="x-default" href="https://www.deskfine.com/game.html">
 <link rel="canonical" href="https://www.deskfine.com/game.html">
 <meta name="description" content="12번의 사건으로 알아보는 나의 직장인 성향과 오늘의 운세. 결과를 이미지로 저장해 공유할 수 있어요.">
 <meta property="og:type" content="website">
@@ -159,7 +159,7 @@ body{background-color:#fffaf0;background-image:radial-gradient(rgba(255,95,162,.
     <p class="title" id="etitle"></p>
     <p class="text" id="etext"></p>
     <div class="fx" id="efinal" style="justify-content:center"></div>
-    <div id="ptype" class="ptype"></div><div id="fortune" class="fortune"></div><button class="primary" id="shareimg">결과 공유하기</button><button class="ghost" id="sharegame">공유하기</button>
+    <div id="ptype" class="ptype"></div><div id="fortune" class="fortune"></div><button class="primary" id="shareimg">결과 공유하기</button><button class="ghost" id="sharegame">결과 링크 보내기</button>
     <button class="ghost" id="again">다시 출근하기</button>
     <div style="margin-top:16px;font-size:13px;color:var(--sub)">수집한 엔딩 <span id="count2">0</span> / 5</div>
     <div class="book" id="book2"></div>
@@ -416,7 +416,7 @@ function typeHtml(k){
   if(!picks.length)return"";
   const r=calcType(k);
   const ax=r.L?`<div class="ax">${r.L.map((v,i)=>`<span>${AX[i][v*2]} ${AX[i][v*2+1]}</span>`).join("")}</div>`:`<div class="ax"><span>${r.special?"특이 타입":"보너스 타입"}</span></div>`;
-  return `<small style="margin:0 0 4px">나의 직장인 성향</small><div class="code">${r.code}</div><div class="nm">${r.t[0]}</div><p class="ds">${r.t[1]}</p>${ax}<small>선택 경향으로 보는 재미용 유형입니다. (총 ${Object.keys(TYPES).length+Object.keys(SPECIAL).length}가지)</small>`;
+  return `<small style="margin:0 0 4px">나의 직장인 성향</small><div class="code">${r.code}</div><div class="nm">${r.t[0]}</div><p class="ds">${r.t[1]}</p>${ax}<small>선택 경향으로 보는 재미용 유형입니다. (총 ${Object.keys(TYPES).length+Object.keys(SPECIAL).length}가지) <a href="type/${r.code}.html">내 유형 자세히</a> · <a href="type/">전체 유형</a></small>`;
 }
 function begin(){
   s=[60,50,50];picks=[];pickIdx=[];deck=shuffle(CARDS).slice(0,TURNS);turn=0;locked=false;
@@ -459,6 +459,7 @@ function finish(k){
   $("eicon").textContent=e.i;$("etitle").textContent=e.t;$("etext").textContent=e.x;
   $("efinal").innerHTML=`<span>체력 ${s[0]}</span><span>평판 ${s[1]}</span><span>통장 ${s[2]}</span>`;
   lastK=k;
+  ga("game_finish",{ending:k,type:picks.length?calcType(k).code:""});
   show("ending");
 }
 let lastK=null;
@@ -491,7 +492,7 @@ async function resultCanvas(){
   g.font=`400 26px ${F}`;g.fillStyle="#c9902b";g.fillText(`총운 ${starsOf(avg)}`,W/2,y+82);
   g.font=`400 20px ${F}`;g.fillStyle="#555";
   g.fillText(`건강 ${starsOf(s[0])}  직장 ${starsOf(s[1])}  금전 ${starsOf(s[2])}`,W/2,y+120);
-  g.fillStyle="#999";g.font=`400 18px ${F}`;g.fillText("나는 어떤 직장인일까? 직장인 생존기에서 확인해 보세요",W/2,H-62);
+  g.fillStyle="#999";g.font=`400 18px ${F}`;g.fillText("나는 어떤 직장인일까? deskfine.com 직장인 생존기",W/2,H-62);
   return c;
 }
 async function shareResult(){
@@ -501,7 +502,7 @@ async function shareResult(){
     const blob=await new Promise(r=>c.toBlob(r,"image/png"));
     const file=new File([blob],"직장인생존기_결과.png",{type:"image/png"});
     if(navigator.canShare&&navigator.canShare({files:[file]})){
-      await navigator.share({files:[file],title:"직장인 생존기",text:"나의 직장인 성향은? 직장인 생존기 결과예요!"});
+      await navigator.share({files:[file],title:"직장인 생존기",text:"나의 직장인 성향은? 직장인 생존기 결과예요! deskfine.com"});ga("share",{method:"image",content_type:"type_result",item_id:calcType(lastK).code});
     }else{
       let dl=null;try{dl=await claude.use("downloads")}catch(e){}
       if(dl){try{await dl.save({filename:"직장인생존기_결과.png",data:blob});}catch(e){btn.textContent="저장이 취소됐어요";setTimeout(()=>btn.textContent=old,2000);return}}
@@ -511,12 +512,16 @@ async function shareResult(){
   }catch(err){}
   btn.textContent=old;
 }
+function ga(ev,p){try{if(window.gtag)gtag("event",ev,p)}catch(e){}}
 async function shareGame(btn){
-  const url="https://claude.ai/artifact/9GsGEh9pd92BEHUSNbc2pp",old=btn.textContent;
+  const ty=(btn.id==="sharegame"&&lastK&&picks.length)?calcType(lastK):null;
+  const url=ty?`https://www.deskfine.com/type/${ty.code}.html`:"https://www.deskfine.com/game.html",old=btn.textContent;
+  const text=ty?`나는 '${ty.t[0]}' 유형이래요. 너는 어떤 직장인이야?`:"12번의 사건으로 보는 나의 직장인 성향! 같이 해봐요";
+  const meta={content_type:ty?"type_result":"game",item_id:ty?ty.code:"game"};
   try{
-    if(navigator.share){await navigator.share({title:"직장인 생존기",text:"12번의 사건으로 보는 나의 직장인 성향! 같이 해봐요",url});return}
+    if(navigator.share){await navigator.share({title:"직장인 생존기",text,url});ga("share",Object.assign({method:"web_share"},meta));return}
   }catch(err){if(err&&err.name==="AbortError")return}
-  try{await navigator.clipboard.writeText(url);btn.textContent="링크가 복사됐어요"}catch(err){btn.textContent=url}
+  try{await navigator.clipboard.writeText(text+"\n"+url);btn.textContent="링크가 복사됐어요";ga("share",Object.assign({method:"clipboard"},meta))}catch(err){btn.textContent=url}
   setTimeout(()=>{btn.textContent=old},2500);
 }
 $("shareimg").onclick=shareResult;
