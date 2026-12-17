@@ -13,12 +13,13 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="deskfine — 평범함을 거부하는 MZ 오피스 놀이터">
 <meta property="og:locale" content="en_US">
-<meta property="og:locale:alternate" content="ko_KR">
+<meta property="og:locale:alternate" content="ko_KR"><meta property="og:locale:alternate" content="ja_JP">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="deskfine · Not your average office playground">
 <meta name="twitter:description" content="Desk items, an office survival game, and stories for the workday.">
 <meta name="twitter:image" content="https://www.deskfine.com/og-cover.png">
-<link rel="alternate" hreflang="ko" href="https://www.deskfine.com/index.html"><link rel="alternate" hreflang="en" href="https://www.deskfine.com/en/index.html"><link rel="alternate" hreflang="x-default" href="https://www.deskfine.com/index.html"><!-- Google tag (gtag.js) -->
+<link rel="alternate" hreflang="ko" href="https://www.deskfine.com/index.html"><link rel="alternate" hreflang="en" href="https://www.deskfine.com/en/index.html"><link rel="alternate" hreflang="ja" href="https://www.deskfine.com/ja/index.html"><link rel="alternate" hreflang="x-default" href="https://www.deskfine.com/index.html">
+<!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-6Q23JJHGC8"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
@@ -37,7 +38,7 @@
 @media(max-width:860px){.cards .card.wide{grid-template-columns:1fr}.cards .card.wide .btn{justify-self:start}}
 </style>
 </head><body><div class="wrap">
-<header class="top"><a class="logo" href="index.html"><img src="../logo.png" alt="deskfine" height="44"></a><nav class="menu"><a href="index.html" class=on>Home</a><a href="game.html">Office Survival</a><a href="games.html">Mini Games</a><a href="stories.html">Stories</a></nav><div class="lang" role="group" aria-label="Language"><a href="../index.html" hreflang="ko" title="한국어">KO</a><a class="on" aria-current="true">EN</a></div></header>
+<header class="top"><a class="logo" href="index.html"><img src="../logo.png" alt="deskfine" height="44"></a><nav class="menu"><a href="index.html" class=on>Home</a><a href="game.html">Office Survival</a><a href="games.html">Mini Games</a><a href="stories.html">Stories</a></nav><details class="lang"><summary aria-label="Language: English"><svg class="globe" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5c2.8 2.9 4.2 6 4.2 9.5s-1.4 6.6-4.2 9.5c-2.8-2.9-4.2-6-4.2-9.5s1.4-6.6 4.2-9.5z"/></svg><span>EN</span><svg class="caret" width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M2 4.2l4 4 4-4"/></svg></summary><div class="lang-menu"><a href="../index.html" hreflang="ko" lang="ko">한국어</a><a href="index.html" hreflang="en" lang="en" aria-current="true">English</a><a href="../ja/index.html" hreflang="ja" lang="ja">日本語</a></div></details></header>
 <div class="hero"><div><h1>Mondays may be ordinary,<br>but my desk is <em>anything but</em></h1><p>Play a round of Office Survival, read a few stories to get you through the day, and hang out in a playground for people who refuse to be ordinary at work.</p><div class="cta"><a class="btn" href="game.html">Clock in</a><a class="btn alt" href="stories.html">Read stories</a></div></div><div class="art"><img src="../hero-desk.png" alt="deskfine desk items illustration" width="640" height="640"></div><div class="pow">NO NORMAL!</div></div>
 <div class="strip"><div><b>12 turns</b><span>events per run</span></div><div><b>25 types</b><span>office personalities</span></div><div><b>Daily</b><span>fresh event cards</span></div></div>
 <div class="sec"><h2>What you can play with now</h2></div>
@@ -45,6 +46,7 @@
 <div class="card"><span class="tag">GAME</span><h3>Office Survival</h3><p>Twelve events reveal your office type and today's fortune. Share your result as an image.</p><a class="btn" href="game.html">Clock in</a></div>
 <div class="card"><span class="tag">STORY</span><h3>Life at the Desk</h3><p>A line from the commute home, lunch gossip, how payday feels. Quick reads, and you can leave your own.</p><a class="btn alt" href="stories.html">Read stories</a></div>
 <div class="card wide"><div class="txt"><span class="tag">MINI GAME</span><h3>Sneak Out Before Boss Sees</h3><p>Hold to pack, let go the moment the boss turns, and hit the door at 6 PM sharp.</p></div><a class="btn" href="escape.html">Try to escape</a></div>
+<div class="card wide"><div class="txt"><span class="tag">MINI GAME</span><h3>Office Match</h3><p>Link two office items with a line that bends at most twice. Clear all 24 pairs in 90 seconds and clock out early.</p></div><a class="btn" href="match.html">Clear the desk</a></div>
 </div>
 <div class="quote"><span id="ol">"I'm fine" usually means they are not.</span><small>One-liner of the day</small></div>
 <div class="sec"><h2>Recent stories</h2><a href="stories.html">See all →</a></div>
@@ -76,4 +78,4 @@ fetch("stories.json",{cache:"no-store"}).then(function(r){return r.ok?r.json():P
   }).join("");
 }).catch(function(){});
 })();
-</script></body></html>
+</script><script src="../lang.js" defer></script></body></html>
