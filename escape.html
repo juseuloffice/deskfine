@@ -204,6 +204,7 @@
 <footer><span>© deskfine</span><span class="fl"><a href="privacy.html">개인정보 처리방침</a><a href="mailto:deskfinehelp@gmail.com">제휴·문의 deskfinehelp@gmail.com</a></span><span>상품 링크는 쿠팡 파트너스 제휴 링크이며, 구매 시 일정액의 수수료를 제공받습니다.</span></footer>
 </div>
 
+<script src="share.js"></script>
 <script>
 (function(){
 "use strict";
@@ -629,10 +630,7 @@ document.addEventListener('contextmenu', function(e){
 });
 
 updateIntroStreakBadge();
-})();
-</script>
-<script src="share.js"></script>
-<script>
+
 /* 결과 공유: 판 결과에 따라 문구를 만들고 공통 스크립트로 보내요. */
 (function(){
   var btn = $('btn-share');
@@ -651,6 +649,7 @@ updateIntroStreakBadge();
       meta: { game: 'escape', content_type: 'escape_result', item_id: 'escape' }
     });
   });
+})();
 })();
 </script>
 <script src="lang.js" defer></script></body>

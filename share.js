@@ -48,6 +48,9 @@
     var text = opts.text || '';
     var url = opts.url || location.href;
     var meta = opts.meta || {};
+    var isEn = (((d.documentElement && d.documentElement.lang) || '').toLowerCase().indexOf('en') === 0);
+    var copiedMsg = opts.copied || (isEn ? 'Link copied' : '링크가 복사됐어요');
+    var failMsg = opts.failed || (isEn ? "Couldn't copy. Press and hold the address to copy." : '복사가 안 돼요. 주소를 길게 눌러 복사해 주세요');
 
     function done(method) {
       var p = { method: method };
@@ -58,9 +61,9 @@
     function viaClipboard() {
       return copy(text + (url ? '\n' + url : '')).then(function () {
         done('clipboard');
-        flash(btn, '링크가 복사됐어요');
+        flash(btn, copiedMsg);
       }).catch(function () {
-        flash(btn, url, 4000);
+        flash(btn, failMsg, 4000);
       });
     }
 
