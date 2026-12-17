@@ -117,7 +117,7 @@
  #g{max-width:100%}
  #g .gbox{padding:16px;border-radius:16px}
  #g .gtitle{font-size:20px}
- #g .board{padding:7px;border-radius:14px}
+ #g .board{padding:10px;border-radius:14px}
  #g .board-grid{gap:4px}
  #g .tile{border-radius:8px;padding:3px;box-shadow:0 1.5px 0 var(--line)}
  #g .stat-val{font-size:18px}
@@ -138,7 +138,7 @@
   <div id="view-intro" class="gview">
     <div class="gbox">
       <h2 class="gtitle">Tidy the desk in <em>90 seconds</em></h2>
-      <p class="desc">From the mug that rolled out of the drawer to the loose paper clips.<br>Link the matching items and clear the whole desk.</p>
+      <p class="desc">From the mug that rolled out of the drawer to the loose paper clips.<br>Link the matching items and the desk clears out.</p>
       <div class="rule-card">
         <b>💡 How to play</b><br>
         • Tap <b>two tiles in a row</b> and a line links them.<br>
@@ -168,7 +168,7 @@
     <div class="timer-wrap"><div class="timer-fill" id="timerFill"></div></div>
 
     <div class="board" id="boardWrap">
-      <div class="board-grid" id="grid" role="grid" aria-label="Office Match board"></div>
+      <div class="board-grid" id="grid" role="group" aria-label="Office Match board"></div>
       <svg class="path" id="pathSvg" aria-hidden="true"></svg>
     </div>
 
@@ -182,8 +182,8 @@
   <!-- 3. result -->
   <div id="view-result" class="gview hide">
     <div class="gbox result">
-      <div class="stamp" id="resStamp">🎉 Clocked out!</div>
-      <h2 class="rtitle" id="resTitle" tabindex="-1">Desk perfectly cleared</h2>
+      <div class="stamp" id="resStamp">🎉 Clocked out</div>
+      <h2 class="rtitle" id="resTitle" tabindex="-1">Desk wiped clean</h2>
       <p class="rdesc" id="resDesc"></p>
 
       <div class="scorebox">
@@ -379,7 +379,7 @@ function reshuffleBoard(notify){
   selected = null;
   hintedPair = [];
   render();
-  if (notify) showToast("No pair left to link, so the board reshuffled itself!");
+  if (notify) showToast("No pair left to link, so the board reshuffled itself");
 }
 
 /* Find a path with at most 2 bends (BFS; the one-cell border counts as empty space) */
@@ -448,19 +448,27 @@ function findValidPair(){
 }
 
 /* ---------- view ---------- */
+/* The .path SVG is positioned against the .board padding box, so subtract the 3px border (clientLeft/clientTop).
+   Points on the border cells (r=0/9, c=0/7) sit 5px inside the padding box so overflow:hidden never clips them. */
+var PATH_EDGE = 5;
 function cellCenter(r, c){
   var first = gridEl.firstElementChild;
   if (!first) return [0, 0];
   var w = first.offsetWidth, h = first.offsetHeight;
-  var cs = window.getComputedStyle(gridEl);
-  var gapX = parseFloat(cs.columnGap) || 0;
-  var gapY = parseFloat(cs.rowGap) || 0;
-  var gr = gridEl.getBoundingClientRect();
-  var wr = boardWrap.getBoundingClientRect();
-  return [
-    gr.left - wr.left + (c - 1) * (w + gapX) + w / 2,
-    gr.top - wr.top + (r - 1) * (h + gapY) + h / 2
-  ];
+  var cs = window.getComputedStyle(gridEl), bs = window.getComputedStyle(boardWrap);
+  var gapX = parseFloat(cs.columnGap) || 0, gapY = parseFloat(cs.rowGap) || 0;
+  var padX = parseFloat(bs.paddingLeft) || 0, padY = parseFloat(bs.paddingTop) || 0;
+  var gr = gridEl.getBoundingClientRect(), wr = boardWrap.getBoundingClientRect();
+  var ox = wr.left + boardWrap.clientLeft, oy = wr.top + boardWrap.clientTop;
+  var x = c === 0 ? gr.left - ox - padX / 2
+        : c === COLS + 1 ? gr.right - ox + padX / 2
+        : gr.left - ox + (c - 1) * (w + gapX) + w / 2;
+  var y = r === 0 ? gr.top - oy - padY / 2
+        : r === ROWS + 1 ? gr.bottom - oy + padY / 2
+        : gr.top - oy + (r - 1) * (h + gapY) + h / 2;
+  x = Math.max(PATH_EDGE, Math.min(boardWrap.clientWidth - PATH_EDGE, x));
+  y = Math.max(PATH_EDGE, Math.min(boardWrap.clientHeight - PATH_EDGE, y));
+  return [x, y];
 }
 
 function drawPath(pts){
@@ -563,7 +571,7 @@ function onTileTap(r, c, fromKeyboard){
     lastMatchAt = now;
     var gained = 100 + (combo - 1) * 30;
     score += gained;
-    if (combo >= 2) showToast(combo + " combo! +" + gained + " pts");
+    if (combo >= 2) showToast(combo + " combo +" + gained + " pts");
     beep(680 + Math.min(combo, 6) * 60, 0.09, "triangle");
 
     drawPath(path);
@@ -665,15 +673,16 @@ function finishGame(won){
 
   var stamp = $("resStamp");
   stamp.className = won ? "stamp" : "stamp lose";
-  stamp.textContent = won ? "🎉 Clocked out!" : "⏰ Time's up!";
+  stamp.textContent = won ? "🎉 Clocked out" : "⏰ Time's up";
+  var pairsLeft = remainingCount() / 2;
   $("resTitle").textContent = won
-    ? (combo >= 5 ? "Desk-clearing champion" : "Desk perfectly cleared")
-    : (cleared >= 18 ? "So close!" : "That's a wrap on this run");
+    ? (combo >= 5 ? "Desk-clearing champion" : "Desk wiped clean")
+    : (cleared >= 18 ? pairsLeft + " pairs left. So close." : "That's a wrap on this run");
   $("resDesc").innerHTML = won
-    ? "<b>" + used + "s</b> to clear all 24 pairs.<br>" + (timeLeft ? "You banked the last " + timeLeft + "s as bonus." : "Finished right on the buzzer!")
-    : "<b>" + (remainingCount() / 2) + " pairs</b> left. One more run and you'll have the rhythm.";
+    ? "<b>" + used + "s</b> to clear all 24 pairs.<br>" + (timeLeft ? "You banked the last " + timeLeft + "s as bonus." : "Finished right on the buzzer.")
+    : (cleared >= 18 ? "One more run and your hands will remember it." : "<b>" + pairsLeft + " pairs</b> left. One more run and your hands will remember it.");
   $("resScore").textContent = score + " pts";
-  $("resBest").textContent = isRecord ? "🏆 New best!" : "Best " + bestScore + " pts";
+  $("resBest").textContent = isRecord ? "🏆 New best" : "Best " + bestScore + " pts";
   $("resPairs").textContent = cleared + " / 24";
   $("resTime").textContent = used + "s";
   $("resBonus").textContent = bonus ? "+" + bonus + " pts" : "-";
@@ -686,14 +695,14 @@ function finishGame(won){
   setView("result");
   render();
   try { $("resTitle").focus(); } catch(e){}
-  track("match_end", { game: "office_match", result: won ? "win" : "timeout", score: score, cleared: cleared, seconds: used });
+  track("game_finish", { game: "office_match", result: won ? "win" : "timeout", score: score, cleared: cleared, seconds: used });
 }
 
 /* ---------- share ---------- */
 function shareText(){
   var used = TOTAL_TIME - timeLeft;
   var cleared = (48 - remainingCount()) / 2;
-  return "I scored " + score + " on Office Match: " + cleared + "/24 pairs cleared in " + used + "s. Bet you can beat it 👉 " + SHARE_URL;
+  return "Office Match " + score + " pts, " + cleared + "/24 pairs cleared in " + used + "s. How many seconds do you need?\n" + SHARE_URL;
 }
 
 function copyText(text){
@@ -718,9 +727,11 @@ function copyText(text){
 
 function onShare(){
   var text = shareText();
-  track("match_share", { game: "office_match", score: score, method: navigator.share ? "native" : "clipboard" });
   if (navigator.share){
     navigator.share({ title: "Office Match · deskfine", text: text, url: SHARE_URL })
+      .then(function(){
+        track("share", { method: "web_share", content_type: "match_result", item_id: "office_match" });
+      })
       .catch(function(err){
         if (err && err.name === "AbortError") return;
         fallbackCopy(text);
@@ -733,8 +744,9 @@ function onShare(){
 function fallbackCopy(text){
   var btn = $("btn-share");
   copyText(text).then(function(){
-    btn.textContent = "✅ Copied! Paste it anywhere";
-    showToast("Score copied. Paste it in a chat or a story!");
+    track("share", { method: "clipboard", content_type: "match_result", item_id: "office_match" });
+    btn.textContent = "✅ Copied. Paste it anywhere";
+    showToast("Score copied. Paste it in a chat or a story");
     setTimeout(function(){ btn.textContent = "📣 Share my score"; }, 2600);
   }).catch(function(){
     showToast("Copy failed. Please copy the link from the address bar.");
@@ -761,7 +773,7 @@ shuffleBtn.addEventListener("click", function(){
   if (!playing || shuffles <= 0) return;
   shuffles--;
   reshuffleBoard(false);
-  showToast("Board shuffled!");
+  showToast("Board shuffled");
   beep(480, 0.08);
 });
 

@@ -117,7 +117,7 @@
  #g{max-width:100%}
  #g .gbox{padding:16px;border-radius:16px}
  #g .gtitle{font-size:20px}
- #g .board{padding:7px;border-radius:14px}
+ #g .board{padding:10px;border-radius:14px}
  #g .board-grid{gap:4px}
  #g .tile{border-radius:8px;padding:3px;box-shadow:0 1.5px 0 var(--line)}
  #g .stat-val{font-size:18px}
@@ -138,7 +138,7 @@
   <div id="view-intro" class="gview">
     <div class="gbox">
       <h2 class="gtitle">90초 안에 <em>책상 정리</em></h2>
-      <p class="desc">서랍에서 굴러나온 머그컵부터 클립까지.<br>같은 용품끼리 이어서 책상 위를 싹 비워 보세요.</p>
+      <p class="desc">서랍에서 굴러나온 머그컵부터 클립까지.<br>같은 용품끼리 이으면 책상이 비어 가요.</p>
       <div class="rule-card">
         <b>💡 조작법</b><br>
         • 타일 두 개를 <b>차례로 누르면</b> 선으로 이어져요.<br>
@@ -168,7 +168,7 @@
     <div class="timer-wrap"><div class="timer-fill" id="timerFill"></div></div>
 
     <div class="board" id="boardWrap">
-      <div class="board-grid" id="grid" role="grid" aria-label="오피스 짝맞추기 보드"></div>
+      <div class="board-grid" id="grid" role="group" aria-label="오피스 짝맞추기 보드"></div>
       <svg class="path" id="pathSvg" aria-hidden="true"></svg>
     </div>
 
@@ -183,7 +183,7 @@
   <div id="view-result" class="gview hide">
     <div class="gbox result">
       <div class="stamp" id="resStamp">🎉 칼퇴 성공!</div>
-      <h2 class="rtitle" id="resTitle" tabindex="-1">책상 위 완벽 정리</h2>
+      <h2 class="rtitle" id="resTitle" tabindex="-1">책상 위 싹 비움</h2>
       <p class="rdesc" id="resDesc"></p>
 
       <div class="scorebox">
@@ -448,19 +448,27 @@ function findValidPair(){
 }
 
 /* ---------- 화면 ---------- */
+/* .path(SVG)는 .board의 패딩 박스 기준이므로 테두리 3px(clientLeft/clientTop)을 빼고 계산한다.
+   테두리 바깥 칸(r=0·9, c=0·7)의 점은 패딩 안쪽 5px에 두어 overflow:hidden에 잘리지 않게 한다. */
+var PATH_EDGE = 5;
 function cellCenter(r, c){
   var first = gridEl.firstElementChild;
   if (!first) return [0, 0];
   var w = first.offsetWidth, h = first.offsetHeight;
-  var cs = window.getComputedStyle(gridEl);
-  var gapX = parseFloat(cs.columnGap) || 0;
-  var gapY = parseFloat(cs.rowGap) || 0;
-  var gr = gridEl.getBoundingClientRect();
-  var wr = boardWrap.getBoundingClientRect();
-  return [
-    gr.left - wr.left + (c - 1) * (w + gapX) + w / 2,
-    gr.top - wr.top + (r - 1) * (h + gapY) + h / 2
-  ];
+  var cs = window.getComputedStyle(gridEl), bs = window.getComputedStyle(boardWrap);
+  var gapX = parseFloat(cs.columnGap) || 0, gapY = parseFloat(cs.rowGap) || 0;
+  var padX = parseFloat(bs.paddingLeft) || 0, padY = parseFloat(bs.paddingTop) || 0;
+  var gr = gridEl.getBoundingClientRect(), wr = boardWrap.getBoundingClientRect();
+  var ox = wr.left + boardWrap.clientLeft, oy = wr.top + boardWrap.clientTop;
+  var x = c === 0 ? gr.left - ox - padX / 2
+        : c === COLS + 1 ? gr.right - ox + padX / 2
+        : gr.left - ox + (c - 1) * (w + gapX) + w / 2;
+  var y = r === 0 ? gr.top - oy - padY / 2
+        : r === ROWS + 1 ? gr.bottom - oy + padY / 2
+        : gr.top - oy + (r - 1) * (h + gapY) + h / 2;
+  x = Math.max(PATH_EDGE, Math.min(boardWrap.clientWidth - PATH_EDGE, x));
+  y = Math.max(PATH_EDGE, Math.min(boardWrap.clientHeight - PATH_EDGE, y));
+  return [x, y];
 }
 
 function drawPath(pts){
@@ -666,12 +674,13 @@ function finishGame(won){
   var stamp = $("resStamp");
   stamp.className = won ? "stamp" : "stamp lose";
   stamp.textContent = won ? "🎉 칼퇴 성공!" : "⏰ 시간 종료!";
+  var pairsLeft = remainingCount() / 2;
   $("resTitle").textContent = won
-    ? (combo >= 5 ? "책상 위 0.1초 컷 정리왕" : "책상 위 완벽 정리")
-    : (cleared >= 18 ? "거의 다 했어요!" : "오늘 업무 시간은 여기까지");
+    ? (combo >= 5 ? "책상 위 0.1초 컷 정리왕" : "책상 위 싹 비움")
+    : (cleared >= 18 ? pairsLeft + "쌍 남았다. 아깝네." : "오늘 업무 시간은 여기까지");
   $("resDesc").innerHTML = won
-    ? "<b>" + used + "초</b> 만에 24쌍을 다 지웠어요.<br>" + (timeLeft ? "남은 " + timeLeft + "초까지 보너스로 챙겼어요!" : "정각에 딱 맞춰 끝냈어요!")
-    : "남은 짝 <b>" + (remainingCount() / 2) + "쌍</b>! 한 판 더 하면 감이 잡혀요.";
+    ? "<b>" + used + "초</b> 만에 24쌍을 다 지웠다.<br>" + (timeLeft ? "남은 " + timeLeft + "초까지 보너스로 챙겼다." : "정각에 딱 맞춰 끝냈다.")
+    : (cleared >= 18 ? "한 판 더 하면 손이 기억한다." : "남은 짝 <b>" + pairsLeft + "쌍</b>. 한 판 더 하면 손이 기억한다.");
   $("resScore").textContent = score + "점";
   $("resBest").textContent = isRecord ? "🏆 새 최고 기록!" : "최고 기록 " + bestScore + "점";
   $("resPairs").textContent = cleared + " / 24";
@@ -686,14 +695,14 @@ function finishGame(won){
   setView("result");
   render();
   try { $("resTitle").focus(); } catch(e){}
-  track("match_end", { game: "office_match", result: won ? "win" : "timeout", score: score, cleared: cleared, seconds: used });
+  track("game_finish", { game: "office_match", result: won ? "win" : "timeout", score: score, cleared: cleared, seconds: used });
 }
 
 /* ---------- 공유 ---------- */
 function shareText(){
   var used = TOTAL_TIME - timeLeft;
   var cleared = (48 - remainingCount()) / 2;
-  return "오피스 짝맞추기 " + score + "점! " + used + "초 만에 " + cleared + "/24쌍 정리했어요. 너도 해봐요 👉 " + SHARE_URL;
+  return "오피스 짝맞추기 " + score + "점, " + used + "초에 " + cleared + "/24쌍 정리. 너는 몇 초 걸려?\n" + SHARE_URL;
 }
 
 function copyText(text){
@@ -718,9 +727,11 @@ function copyText(text){
 
 function onShare(){
   var text = shareText();
-  track("match_share", { game: "office_match", score: score, method: navigator.share ? "native" : "clipboard" });
   if (navigator.share){
     navigator.share({ title: "오피스 짝맞추기 · deskfine", text: text, url: SHARE_URL })
+      .then(function(){
+        track("share", { method: "web_share", content_type: "match_result", item_id: "office_match" });
+      })
       .catch(function(err){
         if (err && err.name === "AbortError") return;
         fallbackCopy(text);
@@ -733,8 +744,9 @@ function onShare(){
 function fallbackCopy(text){
   var btn = $("btn-share");
   copyText(text).then(function(){
+    track("share", { method: "clipboard", content_type: "match_result", item_id: "office_match" });
     btn.textContent = "✅ 복사했어요! 붙여넣기 하세요";
-    showToast("기록을 복사했어요. 카톡·인스타에 붙여넣어 보세요!");
+    showToast("기록을 복사했어요. 카톡에 붙여넣기만 하면 돼요.");
     setTimeout(function(){ btn.textContent = "📣 내 기록 공유하기"; }, 2600);
   }).catch(function(){
     showToast("복사가 안 됐어요. 주소창의 링크를 복사해 주세요.");
