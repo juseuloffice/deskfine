@@ -6,9 +6,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="../favicon.png?v=20261208"><title>Office Survival · deskfine</title>
-<link rel="alternate" hreflang="ko" href="https://www.deskfine.com/game.html">
-<link rel="alternate" hreflang="en" href="https://www.deskfine.com/en/game.html">
-<link rel="alternate" hreflang="x-default" href="https://www.deskfine.com/game.html">
+<link rel="alternate" hreflang="ko" href="https://www.deskfine.com/game.html"><link rel="alternate" hreflang="en" href="https://www.deskfine.com/en/game.html"><link rel="alternate" hreflang="ja" href="https://www.deskfine.com/ja/game.html"><link rel="alternate" hreflang="x-default" href="https://www.deskfine.com/game.html">
 <link rel="canonical" href="https://www.deskfine.com/en/game.html">
 <meta name="description" content="Twelve office events reveal your work persona and today's fortune.">
 <meta property="og:type" content="website">
@@ -21,7 +19,7 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="deskfine — 평범함을 거부하는 MZ 오피스 놀이터">
 <meta property="og:locale" content="en_US">
-<meta property="og:locale:alternate" content="ko_KR">
+<meta property="og:locale:alternate" content="ko_KR"><meta property="og:locale:alternate" content="ja_JP">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Office Survival · deskfine">
 <meta name="twitter:description" content="Twelve office events reveal your work persona and today's fortune.">
@@ -101,13 +99,21 @@ header.top nav.menu a{border:3px solid #1d1d1f;border-radius:99px;padding:5px 16
 header.top nav.menu a:nth-child(1):hover{background:#eccf56}header.top nav.menu a:nth-child(2):hover{background:#f075a8}header.top nav.menu a:nth-child(3):hover{background:#63c3e1}header.top nav.menu a:nth-child(4):hover{background:#72ddcd}
 header.top nav.menu a:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 #1d1d1f}
 header.top nav.menu a.on{background:#1d1d1f;color:#fff;box-shadow:3px 3px 0 #f075a8}
-header.top .lang{display:inline-flex;border:3px solid #1d1d1f;border-radius:99px;overflow:hidden;background:#fff;box-shadow:3px 3px 0 #1d1d1f;font-size:13px;font-weight:900;flex:none}
-header.top .lang a{padding:5px 12px;text-decoration:none;color:#1d1d1f;white-space:nowrap}
-header.top .lang a+a{border-left:3px solid #1d1d1f}
-header.top .lang a.on{background:#1d1d1f;color:#fff}
-header.top .lang a[href]:hover{background:#eccf56}
+header.top .lang{position:relative;flex:none;font-size:13px;font-weight:900}
+header.top .lang summary{display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border:3px solid #1d1d1f;border-radius:99px;background:#fff;box-shadow:3px 3px 0 #1d1d1f;color:#1d1d1f;cursor:pointer;list-style:none;white-space:nowrap;-webkit-user-select:none;user-select:none}
+header.top .lang summary::-webkit-details-marker{display:none}
+header.top .lang summary:hover,header.top .lang[open] summary{background:#eccf56}
+header.top .lang summary:focus-visible{outline:3px solid #63c3e1;outline-offset:2px}
+header.top .lang svg{display:block;flex:none}
+header.top .lang .caret{transition:transform .15s}
+header.top .lang[open] .caret{transform:rotate(180deg)}
+header.top .lang-menu{position:absolute;right:0;top:calc(100% + 8px);z-index:60;min-width:156px;padding:6px;background:#fff;border:3px solid #1d1d1f;border-radius:14px;box-shadow:4px 4px 0 #1d1d1f}
+header.top .lang-menu a{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:42px;padding:0 12px;border-radius:9px;color:#1d1d1f;text-decoration:none;font-size:14px;font-weight:800}
+header.top .lang-menu a:hover{background:#fff1b8}
+header.top .lang-menu a[aria-current]{background:#1d1d1f;color:#fff}
+header.top .lang-menu a[aria-current]::after{content:"✓";font-weight:900}
 @media(max-width:900px){header.top .logo{order:1}header.top .lang{order:2;margin-left:auto}header.top nav.menu{order:3;width:100%;margin-left:0}}
-@media(max-width:640px){header.top{padding:8px 12px;gap:10px}header.top .logo img{height:38px}header.top .lang{font-size:12.5px}header.top .lang a{padding:4px 10px}header.top nav.menu{gap:6px}header.top nav.menu a{padding:4px 12px;font-size:13px;box-shadow:2px 2px 0 #1d1d1f;flex:1 1 40%;text-align:center}}
+@media(max-width:640px){header.top{padding:8px 12px;gap:10px}header.top .logo img{height:38px}header.top .lang{font-size:12.5px}header.top .lang summary{padding:4px 10px}header.top nav.menu{gap:6px}header.top nav.menu a{padding:4px 12px;font-size:13px;box-shadow:2px 2px 0 #1d1d1f;flex:1 1 40%;text-align:center}}
 /* 게임 본문은 .wrap과 같은 좌우 여백을 쓰고, 글줄이 너무 길어지지 않게 840px 칼럼으로 중앙 정렬 */
 .wrap>:not(header.top){max-width:840px;margin-left:auto;margin-right:auto}
 
@@ -138,7 +144,7 @@ body{background-color:#fffaf0;background-image:radial-gradient(rgba(255,95,162,.
 </head>
 <body>
 <div class="wrap">
-<header class="top"><a class="logo" href="index.html"><img src="../logo.png" alt="deskfine" height="44"></a><nav class="menu"><a href="index.html">Home</a><a href="game.html" class=on>Office Survival</a><a href="games.html">Mini Games</a><a href="stories.html">Stories</a></nav><div class="lang" role="group" aria-label="Language"><a href="../game.html" hreflang="ko" title="한국어">KO</a><a class="on" aria-current="true">EN</a></div></header>
+<header class="top"><a class="logo" href="index.html"><img src="../logo.png" alt="deskfine" height="44"></a><nav class="menu"><a href="index.html">Home</a><a href="game.html" class=on>Office Survival</a><a href="games.html">Mini Games</a><a href="stories.html">Stories</a></nav><details class="lang"><summary aria-label="Language: English"><svg class="globe" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5c2.8 2.9 4.2 6 4.2 9.5s-1.4 6.6-4.2 9.5c-2.8-2.9-4.2-6-4.2-9.5s1.4-6.6 4.2-9.5z"/></svg><span>EN</span><svg class="caret" width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M2 4.2l4 4 4-4"/></svg></summary><div class="lang-menu"><a href="../game.html" hreflang="ko" lang="ko">한국어</a><a href="game.html" hreflang="en" lang="en" aria-current="true">English</a><a href="../ja/game.html" hreflang="ja" lang="ja">日本語</a></div></details></header>
   <h1 id="h1"></h1>
   <p class="sub" id="sub"></p>
   <p class="sub" id="today" style="margin-top:-10px"></p>
@@ -437,5 +443,5 @@ fetch("data.json",{cache:"no-store"}).then(r=>r.ok?r.json():Promise.reject()).th
 }).catch(()=>{$("today").textContent=STR.loadFail});
 </script>
 <div class="gfoot"><a href="privacy.html">Privacy Policy</a> · <a href="mailto:deskfinehelp@gmail.com">Contact: deskfinehelp@gmail.com</a></div>
-</body>
+<script src="../lang.js" defer></script></body>
 </html>

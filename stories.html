@@ -13,11 +13,12 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="deskfine — 평범함을 거부하는 MZ 오피스 놀이터">
 <meta property="og:locale" content="ko_KR">
-<meta property="og:locale:alternate" content="en_US">
+<meta property="og:locale:alternate" content="en_US"><meta property="og:locale:alternate" content="ja_JP">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="살아가는 이야기 · deskfine">
 <meta name="twitter:description" content="퇴근길 한 줄, 점심시간 수다, 월급날 마음. 직장인이 짧게 읽고 가는 이야기.">
-<meta name="twitter:image" content="https://www.deskfine.com/og-cover.png"><link rel="alternate" hreflang="ko" href="https://www.deskfine.com/stories.html"><link rel="alternate" hreflang="en" href="https://www.deskfine.com/en/stories.html"><link rel="alternate" hreflang="x-default" href="https://www.deskfine.com/stories.html"><style>
+<meta name="twitter:image" content="https://www.deskfine.com/og-cover.png"><link rel="alternate" hreflang="ko" href="https://www.deskfine.com/stories.html"><link rel="alternate" hreflang="en" href="https://www.deskfine.com/en/stories.html"><link rel="alternate" hreflang="ja" href="https://www.deskfine.com/ja/stories.html"><link rel="alternate" hreflang="x-default" href="https://www.deskfine.com/stories.html">
+<style>
 .nb{max-width:900px;margin:0 auto 10px}
 .nbhead{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:0 2px 14px}
 .label{display:inline-block;background:#fff;border:2.5px solid #18181b;border-radius:99px;padding:2px 14px;font-weight:900;font-size:12px;letter-spacing:1.2px;transform:rotate(-1.5deg);box-shadow:3px 3px 0 #18181b}
@@ -68,7 +69,7 @@
   gtag('config', 'G-6Q23JJHGC8');
 </script>
 </head><body><div class="wrap">
-<header class="top"><a class="logo" href="index.html"><img src="logo.png" alt="deskfine" height="44"></a><nav class="menu"><a href="index.html">홈</a><a href="game.html">직장인 생존기</a><a href="games.html">미니게임</a><a href="shop.html">데스크 상점</a><a href="stories.html" class=on>살아가는 이야기</a></nav><div class="lang" role="group" aria-label="Language"><a class="on" aria-current="true">KO</a><a href="en/stories.html" hreflang="en" title="English">EN</a></div></header>
+<header class="top"><a class="logo" href="index.html"><img src="logo.png" alt="deskfine" height="44"></a><nav class="menu"><a href="index.html">홈</a><a href="game.html">직장인 생존기</a><a href="games.html">미니게임</a><a href="shop.html">데스크 상점</a><a href="stories.html" class=on>살아가는 이야기</a></nav><details class="lang"><summary aria-label="언어 선택: 한국어"><svg class="globe" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5c2.8 2.9 4.2 6 4.2 9.5s-1.4 6.6-4.2 9.5c-2.8-2.9-4.2-6-4.2-9.5s1.4-6.6 4.2-9.5z"/></svg><span>KO</span><svg class="caret" width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M2 4.2l4 4 4-4"/></svg></summary><div class="lang-menu"><a href="stories.html" hreflang="ko" lang="ko" aria-current="true">한국어</a><a href="en/stories.html" hreflang="en" lang="en">English</a><a href="ja/stories.html" hreflang="ja" lang="ja">日本語</a></div></details></header>
 <div class="hero sm mint"><h1>살아가는 이야기</h1><p>포스트잇 한 장씩 읽어 보세요. 나도 한 장 남겨 보세요.</p></div>
 <div style="height:26px"></div>
 <div class="nb"><div class="nbhead"><span class="label">DESKFINE NOTE</span><div class="count" id="count"></div></div><div class="paper" id="paper"></div><div class="pager" id="pager"></div></div>
@@ -139,4 +140,4 @@ document.getElementById("paper").addEventListener("click",async ev=>{
   }
 });
 fetch("stories.json",{cache:"no-store"}).then(r=>r.ok?r.json():[]).then(d=>{SAMPLES=Array.isArray(d)?d:[]}).catch(()=>{SAMPLES=[]}).then(loadPosts).finally(merge);
-</script></body></html>
+</script><script src="lang.js" defer></script></body></html>
