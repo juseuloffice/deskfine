@@ -3,11 +3,11 @@
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3280019622538809" crossorigin="anonymous"></script>
 <link rel="canonical" href="https://www.deskfine.com/ja/games.html">
 <link rel="alternate" hreflang="ko" href="https://www.deskfine.com/games.html"><link rel="alternate" hreflang="en" href="https://www.deskfine.com/en/games.html"><link rel="alternate" hreflang="ja" href="https://www.deskfine.com/ja/games.html"><link rel="alternate" hreflang="x-default" href="https://www.deskfine.com/games.html">
-<meta name="description" content="3分あればひと勝負。部長をかわして、デスクを片づけよう。">
+<meta name="description" content="3分あればひと勝負。部長をかわして、デスクを片づけて、同じ用品をそろえよう。">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="deskfine">
 <meta property="og:title" content="ミニゲーム · deskfine">
-<meta property="og:description" content="3分あればひと勝負。部長をかわして、デスクを片づけよう。">
+<meta property="og:description" content="3分あればひと勝負。部長をかわして、デスクを片づけて、同じ用品をそろえよう。">
 <meta property="og:url" content="https://www.deskfine.com/ja/games.html">
 <meta property="og:image" content="https://www.deskfine.com/og-cover.png">
 <meta property="og:image:width" content="1200">
@@ -17,7 +17,7 @@
 <meta property="og:locale:alternate" content="ko_KR"><meta property="og:locale:alternate" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="ミニゲーム · deskfine">
-<meta name="twitter:description" content="3分あればひと勝負。部長をかわして、デスクを片づけよう。">
+<meta name="twitter:description" content="3分あればひと勝負。部長をかわして、デスクを片づけて、同じ用品をそろえよう。">
 <meta name="twitter:image" content="https://www.deskfine.com/og-cover.png"><!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-6Q23JJHGC8"></script>
 <script>
@@ -28,14 +28,13 @@
   gtag('config', 'G-6Q23JJHGC8');
 </script>
 <style>
-/* 미니게임 모음: 게임 카드는 한 줄 두 개, 준비 중 카드는 아래에 한 줄 */
-.cards.games{grid-template-columns:repeat(2,1fr)}
-.cards.games .card.soon{grid-column:1/-1}
+/* ミニゲーム一覧: カードは1行3枚 */
+.cards.games{grid-template-columns:repeat(3,1fr)}
 /* 메뉴에 이미 미니게임이 켜져 있으니 제목은 박스 없이 가볍게, 카드 색은 제목과 겹치지 않게 */
 .intro{margin:6px 4px 22px}
 .intro h1{margin:0 0 4px;font-size:30px;line-height:1.25;letter-spacing:-1px;font-weight:900}
 .intro p{margin:0;font-size:15px;font-weight:600;color:var(--sub)}
-.cards.games .card:nth-child(1){background:var(--y)}.cards.games .card:nth-child(2){background:var(--sky)}
+.cards.games .card:nth-child(1){background:var(--y)}.cards.games .card:nth-child(2){background:var(--sky)}.cards.games .card:nth-child(3){background:var(--mint)}
 @media(max-width:640px){.intro h1{font-size:24px}}
 @media(max-width:860px){.cards.games{grid-template-columns:1fr}}
 </style>
@@ -45,7 +44,7 @@
 <div class="cards games">
 <div class="card"><span class="tag">タイミングゲーム</span><h3>部長にバレずに定時ダッシュ</h3><p>長押しで荷物をまとめて、部長がふり向いたらすぐ手を離す。18時ちょうどにドアを目指そう。</p><a class="btn" href="escape.html">脱出してみる</a></div>
 <div class="card"><span class="tag">毎日のパズル · いまは韓国語のみ</span><h3>デスク片づけパズル</h3><p>マグカップ、キーボード、観葉植物を回して、デスクのすき間を全部うめよう。出社から退勤まで1日3ラウンド。</p><a class="btn" href="../desk/">今日のデスクを片づける</a></div>
-<div class="card soon"><span class="tag">近日公開</span><h3>次のゲーム</h3><p>仕事の合間にこっそり遊べるゲームを、もうひとつ準備中です。</p></div>
+<div class="card"><span class="tag">絵合わせ · いまは韓国語のみ</span><h3>オフィス絵合わせ</h3><p>同じオフィス用品を2回まで折れる線でつないで消す90秒パズル。24組そろえると定時ダッシュ成功。</p><a class="btn" href="../match.html">絵合わせを始める</a></div>
 </div>
 <footer><span>© deskfine</span><span class="fl"><a href="privacy.html">プライバシーポリシー</a><a href="mailto:deskfinehelp@gmail.com">お問い合わせ: deskfinehelp@gmail.com</a></span><span>ひとりで、ひとつのデスクからつくっています。</span></footer>
 </div><script src="../lang.js" defer></script></body></html>
