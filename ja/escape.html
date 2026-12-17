@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta name="google-adsense-account" content="ca-pub-3280019622538809">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3280019622538809" crossorigin="anonymous"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" href="../favicon.png?v=20261208">
+<title>部長にバレずに定時ダッシュ · deskfine</title>
+<link rel="stylesheet" href="../site.css">
+<link rel="canonical" href="https://www.deskfine.com/ja/escape.html">
+<link rel="alternate" hreflang="ko" href="https://www.deskfine.com/escape.html"><link rel="alternate" hreflang="en" href="https://www.deskfine.com/en/escape.html"><link rel="alternate" hreflang="ja" href="https://www.deskfine.com/ja/escape.html"><link rel="alternate" hreflang="x-default" href="https://www.deskfine.com/escape.html">
+<meta name="description" content="長押しで荷物をまとめて、部長がふり向いたら手を離す。18時ちょうどに定時ダッシュ。2連勝でハプニングが4つ解放されます。">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="deskfine">
+<meta property="og:title" content="部長にバレずに定時ダッシュ · deskfine">
+<meta property="og:description" content="長押しで荷物をまとめて、部長がふり向いたら手を離す。18時ちょうどに定時ダッシュ。">
+<meta property="og:url" content="https://www.deskfine.com/ja/escape.html">
+<meta property="og:image" content="https://www.deskfine.com/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="deskfine — ふつうじゃないオフィスの遊び場">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:locale:alternate" content="ko_KR"><meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="部長にバレずに定時ダッシュ · deskfine">
+<meta name="twitter:description" content="長押しで荷物をまとめて、部長がふり向いたら手を離す。18時ちょうどに定時ダッシュ。">
+<meta name="twitter:image" content="https://www.deskfine.com/og-cover.png">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-6Q23JJHGC8"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-6Q23JJHGC8');
+</script>
+<style>
+/* Escape mini-game styles, layered on ../site.css and scoped to #g so nothing leaks into site pages */
+#g{max-width:560px;margin:0 auto 36px;word-break:normal;overflow-wrap:break-word}
+#g .gview{display:flex;flex-direction:column}
+#g .hide{display:none!important}
+#g .gbox{background:#fff;border:3px solid var(--line);border-radius:20px;padding:22px;box-shadow:6px 6px 0 var(--line);margin-bottom:16px}
+#g .gtitle{font-size:24px;margin:0 0 8px;font-weight:900;letter-spacing:-.5px;text-align:center;line-height:1.3}
+#g .gtitle em{font-style:normal;background:var(--pk);color:#fff;padding:1px 10px;border:3px solid var(--line);border-radius:10px;display:inline-block;transform:rotate(-2deg);box-shadow:3px 3px 0 var(--line)}
+#g .desc{font-size:15px;color:var(--sub);margin:12px 0 20px;line-height:1.65;text-align:center;font-weight:600}
+#g .rule-card{background:var(--bg);border:2px dashed var(--line);border-radius:14px;padding:14px 16px;font-size:14px;text-align:left;margin-bottom:22px;line-height:1.75;font-weight:600}
+#g .rule-card b{font-weight:900}
+#g .streak-badge{display:block;font-size:12.5px;font-weight:900;background:var(--or);color:#fff;border:2px solid var(--line);border-radius:99px;padding:4px 12px;box-shadow:2px 2px 0 var(--line);margin:0 auto 14px;text-align:center;width:fit-content;max-width:100%}
+#g .btn-primary{display:block;width:100%;padding:16px;font-size:18px;font-weight:900;color:#fff;background:var(--ink);border:3px solid var(--line);border-radius:16px;box-shadow:4px 4px 0 var(--pk);cursor:pointer;transition:transform .08s,box-shadow .08s;text-align:center;text-decoration:none;line-height:1.4;font-family:inherit}
+#g .btn-primary:hover{transform:translate(-1px,-1px);box-shadow:5px 5px 0 var(--pk)}
+#g .btn-primary:active{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--pk)}
+#g .btn-ghost{display:block;width:100%;padding:12px;font-size:14px;font-weight:800;color:var(--ink);background:#fff;border:2px solid var(--line);border-radius:12px;box-shadow:2px 2px 0 var(--line);cursor:pointer;text-align:center;text-decoration:none;margin-top:10px;box-sizing:border-box}
+#g .btn-ghost:hover{background:var(--y)}
+#g .note{font-size:12px;color:var(--sub);margin:14px 0 0;text-align:center;font-weight:600}
+
+/* progress + clock */
+#g .progress-wrap{background:#fff;border:3px solid var(--line);border-radius:16px;padding:10px 14px;box-shadow:4px 4px 0 var(--line);margin-bottom:12px}
+#g .progress-meta{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:13px;font-weight:900;margin-bottom:6px}
+#g .clock-badge{font-size:12.5px;font-weight:900;background:var(--y);border:2px solid var(--line);border-radius:10px;padding:3px 9px;box-shadow:2px 2px 0 var(--line);display:inline-flex;align-items:center;gap:4px;white-space:nowrap;flex-shrink:0}
+#g .progress-bar{width:100%;height:18px;background:#eee;border:2px solid var(--line);border-radius:99px;overflow:hidden}
+#g .progress-fill{width:0%;height:100%;background:linear-gradient(90deg,var(--mint),var(--y),var(--pk));border-radius:99px;transition:width .1s ease-out}
+
+/* office stage */
+#g .stage{background:#fff;border:3px solid var(--line);border-radius:20px;padding:16px;box-shadow:6px 6px 0 var(--line);display:flex;flex-direction:column;justify-content:space-between;position:relative;min-height:300px;overflow:hidden;margin-bottom:14px}
+#g .alert-banner{position:relative;padding:8px;border:2px solid var(--line);border-radius:10px;font-weight:900;font-size:13px;text-align:center;transition:background .2s;z-index:10}
+#g .alert-safe{background:var(--mint);color:#115544}
+#g .alert-warn{background:var(--y);color:#885500;animation:gPulse .5s infinite alternate}
+#g .alert-danger{background:#ff4757;color:#fff;animation:gShake .2s infinite}
+@keyframes gPulse{0%{transform:scale(1)}100%{transform:scale(1.02)}}
+@keyframes gShake{0%{transform:translateX(-2px)}50%{transform:translateX(2px)}100%{transform:translateX(-2px)}}
+#g .twist-toast{position:absolute;top:52px;left:12px;right:12px;background:#1d1d1f;color:#fff;border:2px solid var(--y);border-radius:12px;padding:8px 12px;font-size:12.5px;font-weight:900;text-align:center;z-index:12;box-shadow:4px 4px 0 rgba(0,0,0,.25);animation:gPopIn .18s ease-out}
+@keyframes gPopIn{0%{transform:translateY(-6px) scale(.95);opacity:0}100%{transform:translateY(0) scale(1);opacity:1}}
+#g .boss-area{text-align:center;margin-top:20px}
+#g .boss-bubble{display:inline-block;background:#fff;border:2px solid var(--line);border-radius:14px;padding:6px 14px;font-size:13px;font-weight:900;box-shadow:3px 3px 0 var(--line);margin-bottom:8px;min-height:32px;transition:all .15s}
+#g .boss-avatar{width:136px;height:136px;margin:0 auto;border:3px solid var(--line);border-radius:20px;overflow:hidden;display:flex;align-items:center;justify-content:center;box-shadow:5px 5px 0 var(--line);transition:transform .12s,background .12s;background:var(--sky)}
+#g .boss-avatar img{width:100%;height:100%;object-fit:cover;display:block}
+#g .boss-warn{background:var(--y);transform:rotate(3deg) scale(1.04)}
+#g .boss-turn{background:#ff4757;transform:rotate(-3deg) scale(1.08);box-shadow:6px 6px 0 var(--line)}
+#g .player-area{display:flex;align-items:center;gap:12px;text-align:left;margin-top:18px;padding:10px 12px;border:3px solid var(--line);border-radius:16px;background:var(--bg);box-shadow:3px 3px 0 var(--line)}
+#g .player-avatar{width:76px;height:76px;flex-shrink:0;border:3px solid var(--line);border-radius:14px;overflow:hidden;background:var(--mint);transition:transform .1s}
+#g .player-avatar img{width:100%;height:100%;object-fit:cover;display:block}
+#g .player-info{flex:1;min-width:0}
+#g .player-role{display:inline-block;font-size:11px;font-weight:900;background:var(--y);border:2px solid var(--line);border-radius:99px;padding:1px 8px;margin-bottom:4px}
+#g .player-status{font-size:13.5px;font-weight:900;color:var(--ink);line-height:1.45}
+#g .player-packing{animation:gWiggle .2s infinite alternate}
+@keyframes gWiggle{0%{transform:rotate(-6deg) scale(1.08)}100%{transform:rotate(6deg) scale(1.08)}}
+#g .touch-btn{width:100%;padding:22px 16px;font-size:20px;font-weight:900;color:#fff;background:var(--pk);border:3px solid var(--line);border-radius:18px;box-shadow:5px 5px 0 var(--line);cursor:pointer;transition:transform .06s,box-shadow .06s,background .1s;text-align:center;outline:none;font-family:inherit;-webkit-tap-highlight-color:transparent;touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+#g .touch-btn:active,#g .touch-btn.pressed{background:#d05080;transform:translate(3px,3px);box-shadow:2px 2px 0 var(--line)}
+#g .btn-hint{font-size:12px;font-weight:700;display:block;margin-top:4px;opacity:.95}
+
+/* result */
+#g .result-box{text-align:center}
+#g .result-stamp{display:inline-block;padding:6px 18px;font-size:15px;font-weight:900;border:3px solid var(--line);border-radius:99px;transform:rotate(-3deg);box-shadow:3px 3px 0 var(--line);margin-bottom:12px}
+#g .stamp-win{background:var(--mint);color:#0f5132}
+#g .stamp-lose{background:#ff4757;color:#fff}
+#g .result-title{font-size:26px;font-weight:900;margin:0 0 10px;line-height:1.35}
+#g .result-desc{font-size:15px;color:var(--sub);line-height:1.65;margin:0 0 20px;font-weight:600}
+#g .result-stat-table{background:var(--bg);border:2px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:20px;text-align:left;font-size:13.5px}
+#g .result-stat-table div{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:6px 0;border-bottom:1px dashed #ccc}
+#g .result-stat-table div:last-child{border-bottom:none}
+#g .result-stat-table span{color:var(--sub);white-space:nowrap;flex-shrink:0;font-weight:700}
+#g .result-stat-table b{color:var(--ink);text-align:right;font-weight:900}
+@media(max-width:520px){
+ #g{max-width:100%}
+ #g .gbox{padding:16px}
+ #g .gtitle{font-size:21px}
+ #g .boss-avatar{width:112px;height:112px}
+ #g .player-avatar{width:64px;height:64px}
+ #g .player-status{font-size:12.5px}
+ #g .touch-btn{font-size:17px;padding:18px 12px}
+ #g .result-title{font-size:22px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top"><a class="logo" href="index.html"><img src="../logo.png" alt="deskfine" height="44"></a><nav class="menu"><a href="index.html">ホーム</a><a href="game.html">会社員サバイバル</a><a href="games.html" class=on>ミニゲーム</a><a href="stories.html">ストーリー</a></nav><details class="lang"><summary aria-label="言語：日本語"><svg class="globe" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5c2.8 2.9 4.2 6 4.2 9.5s-1.4 6.6-4.2 9.5c-2.8-2.9-4.2-6-4.2-9.5s1.4-6.6 4.2-9.5z"/></svg><span>JA</span><svg class="caret" width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M2 4.2l4 4 4-4"/></svg></summary><div class="lang-menu"><a href="../escape.html" hreflang="ko" lang="ko">한국어</a><a href="../en/escape.html" hreflang="en" lang="en">English</a><a href="escape.html" hreflang="ja" lang="ja" aria-current="true">日本語</a></div></details></header>
+
+<div class="hero sm"><h1>部長にバレずに<em>定時ダッシュ</em></h1><p>いまは17:58、定時まであと2分。バレないように荷物をまとめて、18:00ちょうどにドアを出よう。</p></div>
+
+<div id="g">
+
+  <!-- 1. intro -->
+  <div id="view-intro" class="gview">
+    <div class="gbox">
+      <div id="intro-streak" class="streak-badge hide">連勝 0 · ハプニングあり</div>
+      <h2 class="gtitle">18:00の<em>タイミング</em>ゲーム</h2>
+      <p class="desc">いまは17:58…<br>こっそり荷物をまとめて、時計が変わった瞬間に会社を出よう。</p>
+      <div class="rule-card">
+        <b>遊び方</b><br>
+        • <b>ボタンを長押し</b>すると荷物がまとまり、ゲージがたまります。<br>
+        • <b>部長がふり向いたら手を離して</b>、仕事中のふりをしましょう。<br>
+        • PCでは<b>スペースキー</b>を長押し。
+      </div>
+      <button class="btn-primary" id="btn-start" type="button">こっそり帰り支度をはじめる</button>
+      <p class="note">2連勝すると、次の回からハプニングが4つ起こります。連勝記録はこのブラウザにだけ保存されます。</p>
+    </div>
+  </div>
+
+  <!-- 2. playing -->
+  <div id="view-game" class="gview hide">
+    <div class="progress-wrap">
+      <div class="progress-meta">
+        <span id="progress-label">帰り支度</span>
+        <span class="clock-badge"><span id="clock-text">17:58</span></span>
+        <span id="progress-percent">0%</span>
+      </div>
+      <div class="progress-bar">
+        <div class="progress-fill" id="progress-fill"></div>
+      </div>
+    </div>
+
+    <div class="stage">
+      <div id="alert-banner" class="alert-banner alert-safe">安全：部長は書類を読んでいます</div>
+      <div id="twist-toast" class="twist-toast hide"></div>
+
+      <div class="boss-area">
+        <div id="boss-bubble" class="boss-bubble">カタカタカタ…（仕事中）</div>
+        <div id="boss-avatar" class="boss-avatar">
+          <img id="boss-img" src="../assets/escape-game/boss-safe.webp" alt="書類を読んでいる部長" width="136" height="136">
+        </div>
+      </div>
+
+      <div class="player-area">
+        <div id="player-avatar" class="player-avatar">
+          <img id="player-img" src="../assets/escape-game/player-work.webp" alt="仕事中のふりをするあなた" width="76" height="76">
+        </div>
+        <div class="player-info">
+          <span id="player-role" class="player-role">あなた（新人エンジニア）</span>
+          <div id="player-status" class="player-status">まじめな社員のふりでタイピング中…</div>
+        </div>
+      </div>
+    </div>
+
+    <button id="touch-btn" class="touch-btn" type="button" aria-label="長押しで帰り支度">
+      <span id="touch-btn-main">長押しで帰り支度</span>
+      <span id="touch-btn-hint" class="btn-hint">（押して支度・離して仕事のふり）</span>
+    </button>
+  </div>
+
+  <!-- 3. result -->
+  <div id="view-result" class="gview hide">
+    <div class="gbox result-box">
+      <div id="result-stamp" class="result-stamp stamp-win">脱出成功</div>
+      <h2 id="result-title" class="result-title">音のしないオフィス忍者</h2>
+      <p id="result-desc" class="result-desc">部長に気づかれず、音もなく抜け出しました。<br>今夜は焼き鳥です。</p>
+
+      <div class="result-stat-table">
+        <div><span id="lbl-time">クリアタイム</span><b id="res-time">6.4秒</b></div>
+        <div><span>部長のふり向き</span><b id="res-turns">3回かわした</b></div>
+        <div><span>今夜のごはん</span><b id="res-dinner">焼き鳥とビール</b></div>
+        <div><span>明日の自分へ</span><b id="res-quote">「明日のことは明日の自分にまかせた」</b></div>
+      </div>
+
+      <button class="btn-primary" id="btn-replay" type="button">もう一度脱出する</button>
+      <a class="btn-ghost" href="game.html">会社員サバイバルで遊ぶ</a>
+    </div>
+  </div>
+
+</div>
+
+<footer><span>© deskfine</span><span class="fl"><a href="privacy.html">プライバシーポリシー</a><a href="mailto:deskfinehelp@gmail.com">お問い合わせ: deskfinehelp@gmail.com</a></span><span>ひとりで、ひとつのデスクからつくっています。</span></footer>
+</div>
+
+<script>
+(function(){
+"use strict";
+
+var L = {
+  playerRole: 'あなた（新人エンジニア）',
+  playerWork: 'まじめな社員のふりでタイピング中…',
+  playerPack: 'カバンのチャックを閉めて、コートを手に。ゲージアップ。',
+  clockEnd: '18:00 定時',
+  streak2: function(n){ return '連勝 ' + n + ' · ハプニングあり'; },
+  streak1: '連勝 1 · あと1勝でハプニング解放',
+  twistStart: function(n){ return '連勝 ' + n + ' · ハプニングが起こります'; },
+  twistZipper: 'カバンのチャックがひっかかった。支度が遅くなる。',
+  twistFeint: '物音に気づいて、部長が急にふり向く。',
+  twistMsg: 'ピコン。「帰る前にちょっとだけ直してくれる？」見なかったことに。',
+  twistCoffee: 'チャンス。部長がコーヒーを買いに行った。支度スピードアップ。',
+  alertSafe: '安全：部長は書類を読んでいます',
+  alertWarn: '注意：部長が首をかしげています',
+  alertTurn: '危険：ふり向いた。手を離して。',
+  safeMsgs: [
+    'カタカタカタ。報告書チェック中。',
+    'ふむ、今月の数字は悪くないな。',
+    'ズズッ。ぬるくなったインスタントコーヒー。',
+    'なんか今日モニター暗くない？'
+  ],
+  warnMsgs: [
+    'いま、チャックの音がしたような…',
+    'あれ、あのファイルどこいった？',
+    'ゴホン、ゴホン。',
+    'あっちで誰か動いてる？',
+    'みんな今日はがんばってるなあ…'
+  ],
+  turnMsgs: [
+    'おい。何してるの？',
+    '現行犯だな。もう帰り支度？',
+    'まだ18時になってないよ。',
+    '目が合った。完全に。'
+  ],
+  winStamp: function(n){ return n >= 2 ? n + '連勝' : '18:00 脱出'; },
+  winTitle: function(n, elapsed, turns){
+    if (n >= 4) return 'オフィスの伝説（' + n + '連勝）';
+    if (n === 3) return 'ハプニング突破のプロ';
+    if (n === 2) return '2連勝 · 次からハプニング';
+    if (elapsed < 8) return '電光石火の定時ダッシュ';
+    if (turns >= 5) return '鋼のメンタル';
+    return '音のしないオフィス忍者';
+  },
+  winDesc: function(n, elapsed){
+    if (n >= 3) return 'ハプニングを全部かわして、<b>' + elapsed + '秒</b>でロビーに到着。<br>部長はもうあきらめています。';
+    if (n === 2) return '<b>' + elapsed + '秒</b>でロビーに到着。次の回からハプニングが起こります。';
+    return '<b>' + elapsed + '秒</b>でロビーに到着。部長はまだ書類を読んでいます。<br>あと1勝で<b>ハプニング</b>が解放されます。';
+  },
+  winTime: function(elapsed){ return elapsed + '秒'; },
+  winTurns: function(turns, n){ return turns + '回かわした（' + n + '連勝）'; },
+  winDinner: '焼き鳥とビール',
+  winQuote: '「明日のことは明日の自分にまかせた」',
+  loseStamp: '部長に見つかった',
+  loseTitle: '「ちょっといいかな？」',
+  loseDesc: function(prev){
+    return prev >= 2
+      ? 'おしい。' + prev + '連勝はここでストップ。<br>「手が空いてるなら、議事録いっしょに見ようか」'
+      : 'カバンをつかんだ瞬間、目が合いました。<br>「手が空いてるなら、議事録いっしょに見ようか」';
+  },
+  loseTime: function(pct){ return pct + '%'; },
+  loseTurns: function(turns){ return turns + '回目のふり向きで発覚（連勝リセット）'; },
+  loseDinner: '自販機の缶コーヒー',
+  loseQuote: '「明日こそ絶対に定時で帰る…」'
+};
+var IMG = {
+  safe: '../assets/escape-game/boss-safe.webp',
+  warn: '../assets/escape-game/boss-warn.webp',
+  turn: '../assets/escape-game/boss-turn.webp',
+  work: '../assets/escape-game/player-work.webp',
+  pack: '../assets/escape-game/player-pack.webp'
+};
+
+var STREAK_KEY = 'deskfine_escape_streak';
+
+var isPlaying = false;
+var isPressing = false;
+var progress = 0;
+var bossState = 'safe';
+var bossTimer = null;
+var gameLoopTimer = null;
+var startTime = 0;
+var totalTurns = 0;
+var winStreak = Number(localStorage.getItem(STREAK_KEY) || '0');
+if (!isFinite(winStreak)) winStreak = 0;
+var packSpeedMultiplier = 1;
+var twistTimer = null;
+var twistToastTimer = null;
+var activeTwist = null;
+
+var AudioCtx = window.AudioContext || window.webkitAudioContext;
+var audioCtx = null;
+function playBeep(freq, type, duration){
+  try {
+    if (!AudioCtx) return;
+    if (!audioCtx) audioCtx = new AudioCtx();
+    var osc = audioCtx.createOscillator();
+    var gain = audioCtx.createGain();
+    osc.type = type || 'sine';
+    osc.frequency.value = freq;
+    gain.gain.setValueAtTime(0.08, audioCtx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + (duration || 0.1));
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    osc.start();
+    osc.stop(audioCtx.currentTime + (duration || 0.1));
+  } catch(e){}
+}
+
+function $(id){ return document.getElementById(id); }
+var viewIntro = $('view-intro');
+var viewGame = $('view-game');
+var viewResult = $('view-result');
+var clockText = $('clock-text');
+var progressPercent = $('progress-percent');
+var progressFill = $('progress-fill');
+var alertBanner = $('alert-banner');
+var twistToast = $('twist-toast');
+var introStreak = $('intro-streak');
+var bossBubble = $('boss-bubble');
+var bossAvatar = $('boss-avatar');
+var bossImg = $('boss-img');
+var playerAvatar = $('player-avatar');
+var playerImg = $('player-img');
+var playerStatus = $('player-status');
+var touchBtn = $('touch-btn');
+
+function pick(arr){ return arr[Math.floor(Math.random() * arr.length)]; }
+
+function setView(view){
+  viewIntro.classList.add('hide');
+  viewGame.classList.add('hide');
+  viewResult.classList.add('hide');
+  if (view === 'intro') viewIntro.classList.remove('hide');
+  if (view === 'game') viewGame.classList.remove('hide');
+  if (view === 'result') viewResult.classList.remove('hide');
+}
+
+function updateIntroStreakBadge(){
+  if (winStreak >= 2) {
+    introStreak.classList.remove('hide');
+    introStreak.textContent = L.streak2(winStreak);
+  } else if (winStreak === 1) {
+    introStreak.classList.remove('hide');
+    introStreak.textContent = L.streak1;
+  } else {
+    introStreak.classList.add('hide');
+  }
+}
+
+function showTwistToast(msg, duration){
+  clearTimeout(twistToastTimer);
+  twistToast.textContent = msg;
+  twistToast.classList.remove('hide');
+  twistToastTimer = setTimeout(function(){ twistToast.classList.add('hide'); }, duration || 2200);
+}
+
+function triggerRandomTwist(){
+  if (!isPlaying || winStreak < 2) return;
+  var roll = Math.random();
+  if (roll < 0.28) {
+    activeTwist = 'zipper';
+    packSpeedMultiplier = 0.45;
+    showTwistToast(L.twistZipper);
+    playBeep(330, 'square', 0.12);
+    setTimeout(function(){
+      if (activeTwist === 'zipper') { activeTwist = null; packSpeedMultiplier = 1; }
+    }, 2200);
+  } else if (roll < 0.54) {
+    if (bossState === 'safe') {
+      activeTwist = 'feint';
+      showTwistToast(L.twistFeint);
+      setBossState('warn');
+      clearTimeout(bossTimer);
+      bossTimer = setTimeout(function(){
+        if (!isPlaying) return;
+        setBossState('turn');
+        activeTwist = null;
+        scheduleNextBossAction();
+      }, 450);
+    }
+  } else if (roll < 0.78) {
+    showTwistToast(L.twistMsg);
+    playBeep(600, 'sine', 0.08);
+  } else {
+    if (bossState === 'safe') {
+      activeTwist = 'coffee';
+      packSpeedMultiplier = 1.45;
+      showTwistToast(L.twistCoffee);
+      clearTimeout(bossTimer);
+      bossTimer = setTimeout(function(){
+        if (!isPlaying) return;
+        if (activeTwist === 'coffee') { activeTwist = null; packSpeedMultiplier = 1; }
+        scheduleNextBossAction();
+      }, 2400);
+    }
+  }
+}
+
+function startGame(){
+  setView('game');
+  isPlaying = true;
+  isPressing = false;
+  progress = 0;
+  totalTurns = 0;
+  packSpeedMultiplier = 1;
+  activeTwist = null;
+  clearTimeout(twistTimer);
+  clearTimeout(twistToastTimer);
+  twistToast.classList.add('hide');
+  startTime = Date.now();
+  clockText.textContent = '17:58';
+  touchBtn.classList.remove('pressed');
+  playerAvatar.classList.remove('player-packing');
+  playerImg.src = IMG.work;
+  playerStatus.textContent = L.playerWork;
+  updateProgress(0);
+  setBossState('safe');
+  if (winStreak >= 2) {
+    showTwistToast(L.twistStart(winStreak), 2000);
+    twistTimer = setInterval(function(){
+      if (isPlaying && Math.random() < 0.65) triggerRandomTwist();
+    }, 3600);
+  }
+  scheduleNextBossAction();
+  startGameLoop();
+}
+
+function updateProgress(val){
+  progress = Math.min(100, Math.max(0, val));
+  progressPercent.textContent = Math.floor(progress) + '%';
+  progressFill.style.width = progress + '%';
+  if (progress < 40) clockText.textContent = '17:58';
+  else if (progress < 80) clockText.textContent = '17:59';
+  else clockText.textContent = L.clockEnd;
+  if (progress >= 100) winGame();
+}
+
+function setBossState(state, silent){
+  bossState = state;
+  bossAvatar.className = 'boss-avatar';
+  alertBanner.className = 'alert-banner';
+
+  if (state === 'safe') {
+    bossImg.src = IMG.safe;
+    bossImg.alt = '書類を読んでいる部長';
+    bossBubble.textContent = pick(L.safeMsgs);
+    alertBanner.classList.add('alert-safe');
+    alertBanner.textContent = L.alertSafe;
+  } else if (state === 'warn') {
+    bossAvatar.classList.add('boss-warn');
+    bossImg.src = IMG.warn;
+    bossImg.alt = '首をかしげる部長';
+    bossBubble.textContent = pick(L.warnMsgs);
+    alertBanner.classList.add('alert-warn');
+    alertBanner.textContent = L.alertWarn;
+    if (!silent) playBeep(440, 'triangle', 0.15);
+  } else if (state === 'turn') {
+    if (!silent) totalTurns++;
+    bossAvatar.classList.add('boss-turn');
+    bossImg.src = IMG.turn;
+    bossImg.alt = 'ふり向く部長';
+    bossBubble.textContent = pick(L.turnMsgs);
+    alertBanner.classList.add('alert-danger');
+    alertBanner.textContent = L.alertTurn;
+    if (!silent) playBeep(880, 'sawtooth', 0.2);
+    if (!silent && isPressing) failGame();
+  }
+}
+
+function scheduleNextBossAction(){
+  if (!isPlaying) return;
+  clearTimeout(bossTimer);
+
+  if (bossState === 'safe') {
+    var baseTime = Math.max(1200, 3000 - (progress * 15));
+    bossTimer = setTimeout(function(){
+      if (!isPlaying) return;
+      setBossState('warn');
+      scheduleNextBossAction();
+    }, baseTime + Math.random() * 800);
+  } else if (bossState === 'warn') {
+    bossTimer = setTimeout(function(){
+      if (!isPlaying) return;
+      setBossState('turn');
+      scheduleNextBossAction();
+    }, winStreak >= 2 ? 550 : 800);
+  } else if (bossState === 'turn') {
+    bossTimer = setTimeout(function(){
+      if (!isPlaying) return;
+      setBossState('safe');
+      scheduleNextBossAction();
+    }, 1000 + Math.random() * 800);
+  }
+}
+
+function startGameLoop(){
+  clearInterval(gameLoopTimer);
+  gameLoopTimer = setInterval(function(){
+    if (!isPlaying || !isPressing) return;
+    if (bossState === 'turn') { failGame(); return; }
+    updateProgress(progress + (0.65 * packSpeedMultiplier));
+    if (Math.random() < 0.2) playBeep(520, 'sine', 0.05);
+  }, 50);
+}
+
+function handlePressStart(e){
+  if (e && e.cancelable) e.preventDefault();
+  if (!isPlaying) return;
+  isPressing = true;
+  touchBtn.classList.add('pressed');
+  playerAvatar.classList.add('player-packing');
+  playerImg.src = IMG.pack;
+  playerImg.alt = '帰り支度をするあなた';
+  playerStatus.textContent = L.playerPack;
+  if (bossState === 'turn') failGame();
+}
+
+function handlePressEnd(e){
+  if (e && e.cancelable) e.preventDefault();
+  if (!isPlaying) return;
+  isPressing = false;
+  touchBtn.classList.remove('pressed');
+  playerAvatar.classList.remove('player-packing');
+  playerImg.src = IMG.work;
+  playerImg.alt = '仕事中のふりをするあなた';
+  playerStatus.textContent = L.playerWork;
+}
+
+var lastOutcome = null;
+var lastResultData = null;
+
+function renderResult(){
+  if (lastOutcome === 'win' && lastResultData) {
+    $('lbl-time').textContent = 'クリアタイム';
+    $('result-stamp').className = 'result-stamp stamp-win';
+    $('result-stamp').textContent = L.winStamp(lastResultData.streak);
+    $('result-title').textContent = L.winTitle(lastResultData.streak, lastResultData.elapsed, lastResultData.turns);
+    $('result-desc').innerHTML = L.winDesc(lastResultData.streak, lastResultData.elapsed);
+    $('res-time').textContent = L.winTime(lastResultData.elapsed);
+    $('res-turns').textContent = L.winTurns(lastResultData.turns, lastResultData.streak);
+    $('res-dinner').textContent = L.winDinner;
+    $('res-quote').textContent = L.winQuote;
+  } else if (lastOutcome === 'lose' && lastResultData) {
+    $('lbl-time').textContent = '発覚した地点';
+    $('result-stamp').className = 'result-stamp stamp-lose';
+    $('result-stamp').textContent = L.loseStamp;
+    $('result-title').textContent = L.loseTitle;
+    $('result-desc').innerHTML = L.loseDesc(lastResultData.prevStreak);
+    $('res-time').textContent = L.loseTime(lastResultData.pct);
+    $('res-turns').textContent = L.loseTurns(lastResultData.turns);
+    $('res-dinner').textContent = L.loseDinner;
+    $('res-quote').textContent = L.loseQuote;
+  }
+}
+
+function winGame(){
+  isPlaying = false;
+  isPressing = false;
+  clearInterval(gameLoopTimer);
+  clearInterval(twistTimer);
+  clearTimeout(bossTimer);
+  winStreak += 1;
+  try { localStorage.setItem(STREAK_KEY, String(winStreak)); } catch(e){}
+  updateIntroStreakBadge();
+  playBeep(659, 'sine', 0.15);
+  setTimeout(function(){ playBeep(880, 'sine', 0.3); }, 150);
+  lastOutcome = 'win';
+  lastResultData = {
+    elapsed: ((Date.now() - startTime) / 1000).toFixed(1),
+    turns: totalTurns,
+    streak: winStreak
+  };
+  renderResult();
+  setView('result');
+}
+
+function failGame(){
+  isPlaying = false;
+  isPressing = false;
+  clearInterval(gameLoopTimer);
+  clearInterval(twistTimer);
+  clearTimeout(bossTimer);
+  var prevStreak = winStreak;
+  winStreak = 0;
+  try { localStorage.setItem(STREAK_KEY, '0'); } catch(e){}
+  updateIntroStreakBadge();
+  playBeep(220, 'sawtooth', 0.4);
+  lastOutcome = 'lose';
+  lastResultData = { pct: progress.toFixed(0), turns: totalTurns, prevStreak: prevStreak };
+  renderResult();
+  setView('result');
+}
+
+$('btn-start').addEventListener('click', startGame);
+$('btn-replay').addEventListener('click', startGame);
+
+touchBtn.addEventListener('touchstart', handlePressStart, { passive: false });
+touchBtn.addEventListener('touchend', handlePressEnd, { passive: false });
+touchBtn.addEventListener('touchcancel', handlePressEnd, { passive: false });
+touchBtn.addEventListener('mousedown', handlePressStart);
+window.addEventListener('mouseup', handlePressEnd);
+window.addEventListener('blur', handlePressEnd);
+
+window.addEventListener('keydown', function(e){
+  if (e.code === 'Space' && !e.repeat && isPlaying) handlePressStart(e);
+});
+window.addEventListener('keyup', function(e){
+  if (e.code === 'Space' && isPlaying) handlePressEnd(e);
+});
+document.addEventListener('contextmenu', function(e){
+  if (isPlaying && touchBtn.contains(e.target)) e.preventDefault();
+});
+
+// preload so state changes never flash
+[IMG.safe, IMG.warn, IMG.turn, IMG.work, IMG.pack].forEach(function(src){
+  var img = new Image();
+  img.src = src;
+});
+
+updateIntroStreakBadge();
+})();
+</script>
+<script src="../lang.js" defer></script></body>
+</html>
