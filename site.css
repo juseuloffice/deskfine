@@ -94,3 +94,4 @@ footer .fl{display:flex;gap:14px;flex-wrap:wrap}footer .fl a{color:var(--ink);fo
 @media(max-width:640px){.doc{padding:4px 16px 18px}.doc table,.doc tbody,.doc tr,.doc td,.doc th{font-size:13px}}
 /* 일본어 페이지: 한자 모양이 일본식으로 나오도록 일본어 글꼴을 먼저 쓰고, 맑은 고딕은 대체 글꼴로 둠 */
 html[lang="ja"] body{font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic","YuGothic","Meiryo","맑은 고딕","Malgun Gothic",sans-serif}
+html[lang="ja"] body{line-break:strict}
