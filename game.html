@@ -534,8 +534,8 @@ function ga(ev,p){DeskShare.track(ev,p)}
 function shareGame(btn){
   const ty=(btn.id==="sharegame"&&lastK&&picks.length)?calcType(lastK):null;
   const url=ty?`https://www.deskfine.com/type/${ty.code}.html`:"https://www.deskfine.com/game.html";
-  const text=YE?(ty?`${YE} 나의 직장인 유형은 '${ty.t[0]}'. 너는 올해 어떤 직장인이었어?`:`12번의 사건으로 보는 ${YE} 나의 직장인 결산! 같이 해봐요`)
-    :(ty?`나는 '${ty.t[0]}' 유형이래요. 너는 어떤 직장인이야?`:"12번의 사건으로 보는 나의 직장인 성향! 같이 해봐요");
+  const text=YE?(ty?`${YE} 나의 직장인 유형은 '${ty.t[0]}'. 너는 올해 어떤 직장인이었어?`:`12번의 사건으로 본 ${YE} 내 직장인 결산. 너도 해 볼래?`)
+    :(ty?`나는 '${ty.t[0]}' 유형이래. 너는 어떤 직장인이야?`:"12번의 사건으로 본 내 직장인 성향. 너도 해 볼래?");
   return DeskShare.share({
     btn:btn,title:"직장인 생존기",text,url,
     meta:{game:"office_survival",content_type:ty?"type_result":"game",item_id:ty?ty.code:"game"}
@@ -559,7 +559,7 @@ fetch("data.json",{cache:"no-store"}).then(r=>r.ok?r.json():Promise.reject()).th
 <section class="doc tips">
 <h2>직장인 생존기, 이렇게 고르면 결과가 달라져요</h2>
 <p>직장인 생존기는 12개의 사건마다 세 가지 선택지 중 하나를 고르는 게임이에요. 고른 답이 체력·평판·통장을 조금씩 움직이고, 마지막에 그 조합으로 25가지 유형 중 하나가 정해져요. 결과 화면에서 유형을 누르면 설명 페이지로 이어지고, 결과는 이미지로 저장해 공유할 수 있어요.</p>
-<p>한 수치만 올리려 하면 뒤에서 막혀요. 체력이 바닥이면 평판도 같이 떨어져요. 정답처럼 보이는 선택지보다 지금 가장 낮은 수치를 먼저 챙기는 편이 결과가 좋아요. 같은 사건이 다시 나와도 앞에서 고른 답이 늘 좋은 건 아니에요. 오늘의 운세는 결과 화면에서 함께 볼 수 있어요.</p>
+<p>한 수치만 올리려 하면 뒤에서 막혀요. 체력이 0이 되면 그 자리에서 끝나요. 정답처럼 보이는 선택지보다 지금 가장 낮은 수치를 먼저 챙기는 편이 결과가 좋아요. 같은 사건이 다시 나와도 앞에서 고른 답이 늘 좋은 건 아니에요. 오늘의 운세는 결과 화면에서 함께 볼 수 있어요.</p>
 </section>
 
 <div class="gfoot"><a href="privacy.html">개인정보 처리방침</a> · <a href="mailto:deskfinehelp@gmail.com">제휴·문의 deskfinehelp@gmail.com</a></div>

@@ -390,12 +390,12 @@
 
   // 오늘 퍼즐 날짜 기준으로 연속 일수를 셉니다. 하루를 건너뛰면 1부터 다시 세요.
   function markStreak() {
-    const today = puzzle && puzzle.date;
-    if (!today) return readStreak();
+    const pdate = puzzle && puzzle.date;
+    if (!pdate || pdate !== today()) return readStreak();
     const st = readStreak();
-    if (st.last === today) return st;
-    const count = st.last === dayBefore(today) ? st.count + 1 : 1;
-    const next = { last: today, count };
+    if (st.last === pdate) return st;
+    const count = st.last === dayBefore(pdate) ? st.count + 1 : 1;
+    const next = { last: pdate, count };
     try { localStorage.setItem(STREAK_KEY, JSON.stringify(next)); } catch (e) { /* 저장 못 해도 게임은 그대로 */ }
     return next;
   }
