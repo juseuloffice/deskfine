@@ -1,0 +1,52 @@
+name: story header sync (temporary)
+on:
+  push:
+    branches: ['fix/issue-18-and-story-header']
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: apply
+        run: |
+          python3 - <<'PY'
+          import glob, io, os, sys
+          OLD = '<div class="lang" role="group" aria-label="Language"><a class="on" aria-current="true">KO</a><a href="../en/stories.html" hreflang="en" title="English">EN</a></div>'
+          src = io.open('stories.html', encoding='utf-8').read()
+          i = src.index('<details class="lang">')
+          j = src.index('</details>', i) + 10
+          BASE = src[i:j]          def block(name):
+              b = BASE.replace('href="stories.html"', 'href="' + name + '"')
+              b = b.replace('href="en/stories.html"', 'href="../en/stories.html"')
+              return b.replace('href="ja/stories.html"', 'href="../ja/stories.html"')
+          def rd(p): return io.open(p, encoding='utf-8').read()
+          def wr(p, s): io.open(p, 'w', encoding='utf-8', newline='').write(s)          files = sorted(glob.glob('stories/*.html'))
+          if len(files) != 18: sys.exit('story count %d' % len(files))
+          for p in files:
+              s = rd(p)
+              if s.count(OLD) != 1: sys.exit('header in ' + p)
+              s = s.replace(OLD, block(os.path.basename(p)))
+              s = s.replace('</div></body></html>', '</div><script src="../lang.js" defer></script></body></html>')
+              wr(p, s)
+          gp = 'tools/gen_story_pages.py'
+          g = rd(gp)
+          if g.count(OLD) != 1: sys.exit('gen header')
+          g = g.replace(OLD, block('{slug}.html'))
+          k = 'color=COLORS[i % len(COLORS)])'
+          if g.count(k) != 1: sys.exit('gen call')
+          g = g.replace(k, 'color=COLORS[i % len(COLORS)], slug=slug)')
+          wr(gp, g)
+          if os.path.exists('.github/workflows/s18.yml'):
+              os.remove('.github/workflows/s18.yml')
+          print('applied')
+          PY
+          git add -A
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "이야기 18편 헤더를 지구본 드롭다운(details.lang)으로 정리"
+          git push
+
+
