@@ -147,7 +147,7 @@ HEAD = """<!DOCTYPE html><html lang="ko"><head>
 """
 
 FOOT = """<footer><span>© deskfine</span><span class="fl"><a href="../privacy.html">개인정보 처리방침</a><a href="mailto:deskfinehelp@gmail.com">제휴·문의 deskfinehelp@gmail.com</a></span><span>상품 소개에 제휴 링크가 포함되면 해당 상품에 안내 문구가 표시돼요.</span></footer>
-</div></body></html>
+</div><script src="../lang.js" defer></script></body></html>
 """
 
 COLORS = ["#FFF7D6", "#E6F8F0", "#FFEBF1", "#E6F3FF", "#F3ECFF"]
