@@ -1,0 +1,303 @@
+#!/usr/bin/env python3
+"""stories.json 의 글마다 정적 페이지(stories/<슬러그>.html)를 만든다.
+
+이야기 목록(stories.html)은 자바스크립트로 stories.json 을 그려 왔기 때문에
+검색 로봇이 글 본문을 읽기 어려웠다. 글마다 고유 주소를 가진 정적 페이지를 만들어
+검색 유입과 공유 미리보기를 받을 수 있게 한다.
+
+    python3 tools/gen_story_pages.py
+
+- 슬러그는 stories.json 의 "slug" 를 쓴다. 없으면 title 로 만든다.
+- 페이지 설명(desc)과 본문 뒤 한 줄(tip)은 아래 DESC / TIP 에서 읽는다.
+  새 글을 넣을 때 여기에 한 줄씩 추가하면 된다.
+- 사이트맵(sitemap.xml)의 stories/<슬러그>.html 항목도 함께 맞춘다.
+"""
+import html
+import json
+import os
+import re
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+SITE = "https://www.deskfine.com"
+TODAY = "2026-12-17"
+
+# 슬러그별 페이지 설명 (검색 결과에 보이는 한두 줄)
+DESC = {
+    "winter-desk-by-temperature":
+        "히터 아래는 여름, 창가 자리는 한겨울. 온열매트부터 발토시까지, 손끝이 굳지 않는 12월 사무실 책상 세팅법.",
+    "monitor-brightness-eye-distance":
+        "모니터 밝기, 간접조명, 팔 하나 거리. 하루 여덟 시간 화면을 보면서 눈이 덜 아팠으면 해서 바꾼 세 가지.",
+    "three-pm-desert-hour":
+        "점심은 소화되고 퇴근은 멀고, 눈꺼풀만 무거운 오후 세 시. 억지로 설득하지 말고 20분을 기다리는 법.",
+    "monday-first-15-minutes":
+        "금요일에 덮어 둔 서류부터 굳은 커피 자국까지. 월요일 아침 15분, 책상부터 치운다.",
+    "cables-subtract-not-tie":
+        "충전기 둘, 이어폰, 모니터, 정체불명의 선 하나. 케이블 정리의 핵심은 묶는 게 아니라 줄이는 것.",
+    "three-minutes-before-leaving":
+        "모니터를 끄고, 창을 열고, 내일 할 일을 세 줄. 퇴근 전 3분이 다음 날 아침을 바꾼다.",
+    "monday-852-am":
+        "지하철에서 내려 회사까지 400미터. 오늘 하루 중 가장 조용한 시간, 이어폰 속 노래 한 곡 이야기.",
+    "lunch-menu-politics":
+        "'아무거나 좋아요'는 사실 가장 어려운 주문이다. 오늘도 세 명이 동시에 괜찮다고 했고, 결국 어제 그 집.",
+    "payday-feeling":
+        "통장에 숫자가 찍히는 순간은 기쁜데, 일주일 뒤 반으로 줄어 있는 건 왜 놀랍지 않을까.",
+    "after-the-meeting":
+        "한 시간 회의가 끝나고 노트에 남은 건 '다음 주까지' 하나. 누가, 무엇을, 은 끝내 나오지 않았다.",
+    "desk-five-minutes-before-leaving":
+        "식은 커피, 접힌 포스트잇, 내일의 나에게 남긴 메모. 내일의 나한테 메모 한 장 남기고 일어난다.",
+    "friday-4pm":
+        "시계가 4시를 넘기면 업무 시간이 다르게 흐른다. 주말까지 두 시간, 그 사실이 모두를 너그럽게 만든다.",
+}
+
+# 본문 뒤에 붙는 한 줄. (앞 문장, 링크 글자, 링크 주소, 뒤 문장)
+TIP = {
+    "winter-desk-by-temperature":
+        ("손이 시린 쪽에 둘 담요나 머그워머 같은 겨울 소품은 ",
+         "데스크 상점", "../shop.html", "에 모여 있어요."),
+    "monitor-brightness-eye-distance":
+        ("화면 뒤에 둘 작은 조명이나 눈이 편한 소품도 ",
+         "데스크 상점", "../shop.html", "에 있어요."),
+    "three-pm-desert-hour":
+        ("세 시에 손을 잠깐 움직이면 ",
+         "미니게임", "../games.html", " 한 판에 3분이 금방 가요."),
+    "monday-first-15-minutes":
+        ("정리한 책상 기분을 이어 가기 좋은 ",
+         "직장인 생존기", "../game.html", "도 한 판 있어요."),
+    "cables-subtract-not-tie":
+        ("정리하고 남은 선을 담을 정리용품은 ",
+         "데스크 상점", "../shop.html", "에 있어요."),
+    "three-minutes-before-leaving":
+        ("퇴근 전 3분이 남는다면 오늘 하루를 ",
+         "직장인 생존기", "../game.html", "로 한 번 되짚어 볼 수 있어요."),
+    "monday-852-am":
+        ("출근길에 오늘의 사건이 궁금할 때는 ",
+         "직장인 생존기", "../game.html", "가 한 판 있어요."),
+    "lunch-menu-politics":
+        ("점심 메뉴를 정하다 지쳤다면 오후엔 ",
+         "미니게임", "../games.html", "으로 3분쯤 쉬어 갈 수 있어요."),
+    "payday-feeling":
+        ("월급날의 작은 사치로 책상 위에 둘 것을 찾는다면 ",
+         "데스크 상점", "../shop.html", "에 모여 있어요."),
+    "after-the-meeting":
+        ("회의가 남긴 '다음 주까지'를 잠깐 잊고 싶다면 ",
+         "직장인 생존기", "../game.html", "가 한 판 있어요."),
+    "desk-five-minutes-before-leaving":
+        ("내일의 나에게 남길 메모를 다 썼다면 ",
+         "미니게임", "../games.html", "으로 오늘을 마무리할 수 있어요."),
+    "friday-4pm":
+        ("금요일 오후 4시, 남은 두 시간은 ",
+         "미니게임", "../games.html", " 한 판으로 넘길 수 있어요."),
+}
+
+DAY = {"MON": "월요일", "TUE": "화요일", "WED": "수요일", "THU": "목요일", "FRI": "금요일"}
+
+HEAD = """<!DOCTYPE html><html lang="ko"><head>
+<meta name="google-adsense-account" content="ca-pub-3280019622538809"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3280019622538809" crossorigin="anonymous"></script>
+<title>{title}</title><link rel="icon" href="../favicon.png?v=20261208"><link rel="stylesheet" href="../site.css">
+<link rel="canonical" href="{url}">
+<link rel="alternate" hreflang="ko" href="{url}">
+<link rel="alternate" hreflang="x-default" href="{url}">
+<meta name="description" content="{desc}">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="deskfine">
+<meta property="og:title" content="{ogt}">
+<meta property="og:description" content="{desc}">
+<meta property="og:url" content="{url}">
+<meta property="og:image" content="{img}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="deskfine — 평범함을 거부하는 MZ 오피스 놀이터">
+<meta property="og:locale" content="ko_KR">
+<meta property="article:published_time" content="{date}">
+<meta property="article:section" content="{section}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{ogt}">
+<meta name="twitter:description" content="{desc}">
+<meta name="twitter:image" content="{img}">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-6Q23JJHGC8"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}gtag('js',new Date());gtag('config','G-6Q23JJHGC8');</script>
+<script type="application/ld+json">{ld}</script>
+<style>
+.pw{{max-width:780px;margin:0 auto}}
+.crumb{{font-size:12.5px;font-weight:800;color:var(--sub);margin:0 2px 12px}}
+.crumb a{{text-decoration:none;border-bottom:2px solid var(--line)}}
+.post{{background:#fff;border:3px solid var(--line);border-radius:20px;box-shadow:8px 8px 0 var(--line);padding:30px 32px 26px;margin-bottom:26px}}
+.post .pm{{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:12.5px;font-weight:800;color:#54545c;margin-bottom:10px}}
+.post .pm b{{border:2px solid var(--line);border-radius:99px;padding:1px 10px;background:{color};color:var(--ink);font-size:11.5px;letter-spacing:.3px}}
+.post h1{{font-size:34px;line-height:1.28;letter-spacing:-1px;margin:0 0 16px;font-weight:900;word-break:keep-all}}
+.post .bd p{{margin:0 0 16px;font-size:16.5px;line-height:1.85;word-break:keep-all}}
+.post .bd p:last-child{{margin-bottom:0}}
+.post .sig{{text-align:right;color:#5b5b64;font-weight:700;font-size:13px;margin:16px 0 0}}
+.post .tip{{margin-top:22px;padding:14px 16px;background:#F1FFFB;border:2.5px solid var(--line);border-radius:12px;font-size:14.5px;font-weight:700;line-height:1.7;word-break:keep-all}}
+.post .tip a{{font-weight:900;color:var(--navy)}}
+.pnav{{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:26px}}
+.pnav a{{flex:1 1 220px;text-decoration:none;background:#fff;border:3px solid var(--line);border-radius:14px;padding:10px 16px;box-shadow:4px 4px 0 var(--line);font-weight:900;font-size:14px;word-break:keep-all}}
+.pnav a small{{display:block;color:var(--sub);font-weight:700;font-size:11.5px;margin-bottom:2px}}
+.pnav a.next{{text-align:right}}
+.ix{{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}}
+.ix a{{display:block;text-decoration:none;color:var(--ink);border:3px solid var(--line);border-radius:16px;padding:14px 18px;box-shadow:5px 5px 0 var(--line);font-weight:900;word-break:keep-all}}
+.ix a span{{display:block;font-size:12.5px;font-weight:700;color:#3b3b42;margin-top:4px}}
+.ix a:nth-child(1){{background:#FFF7D6}}.ix a:nth-child(2){{background:#E6F8F0}}
+.ix a:nth-child(3){{background:#E6F3FF}}.ix a:nth-child(4){{background:#FFEBF1}}
+@media(max-width:640px){{.post{{padding:22px 18px 20px;box-shadow:5px 5px 0 var(--line)}}.post h1{{font-size:26px}}.post .bd p{{font-size:16px}}.ix{{grid-template-columns:1fr}}}}
+</style>
+</head><body><div class="wrap">
+<header class="top"><a class="logo" href="../index.html"><img src="../logo.png" alt="deskfine" height="44"></a><nav class="menu"><a href="../index.html">홈</a><a href="../game.html">직장인 생존기</a><a href="../games.html">미니게임</a><a href="../shop.html">데스크 상점</a><a href="../stories.html" class=on>살아가는 이야기</a></nav><div class="lang" role="group" aria-label="Language"><a class="on" aria-current="true">KO</a><a href="../en/stories.html" hreflang="en" title="English">EN</a></div></header>
+"""
+
+FOOT = """<footer><span>© deskfine</span><span class="fl"><a href="../privacy.html">개인정보 처리방침</a><a href="mailto:deskfinehelp@gmail.com">제휴·문의 deskfinehelp@gmail.com</a></span><span>상품 소개에 제휴 링크가 포함되면 해당 상품에 안내 문구가 표시돼요.</span></footer>
+</div></body></html>
+"""
+
+COLORS = ["#FFF7D6", "#E6F8F0", "#FFEBF1", "#E6F3FF", "#F3ECFF"]
+
+
+def esc(s):
+    return html.escape(s, quote=True)
+
+
+def sentences(body):
+    return [s for s in re.split(r"(?<=[.!?])\s+", body.strip()) if s]
+
+
+def paragraphs(body, target=160):
+    out, cur = [], ""
+    for s in sentences(body):
+        if cur and len(cur) + len(s) + 1 > target and len(cur) > 90:
+            out.append(cur)
+            cur = s
+        else:
+            cur = (cur + " " + s) if cur else s
+    if cur:
+        out.append(cur)
+    if len(out) == 1 and len(out[0]) > 320:  # 너무 길면 반으로
+        half = len(out[0]) // 2
+        cut = out[0].rfind("다. ", 0, half + 80)
+        if cut > 0:
+            out = [out[0][:cut + 2].strip(), out[0][cut + 3:].strip()]
+    return out
+
+
+def slugify(title):
+    table = {
+        "겨울 책상 세팅, 온도부터": "winter-desk-by-temperature",
+        "모니터 밝기와 눈의 거리": "monitor-brightness-eye-distance",
+        "오후 세 시의 사막 시간": "three-pm-desert-hour",
+        "월요일 오전 15분의 힘": "monday-first-15-minutes",
+        "케이블은 묶지 말고 줄인다": "cables-subtract-not-tie",
+        "퇴근 전 3분, 책상 리셋": "three-minutes-before-leaving",
+        "월요일 아침 8시 52분": "monday-852-am",
+        "점심 메뉴 정하기의 정치학": "lunch-menu-politics",
+        "월급날의 마음": "payday-feeling",
+        "회의가 끝나고 남은 것": "after-the-meeting",
+        "퇴근 5분 전의 책상": "desk-five-minutes-before-leaving",
+        "금요일 오후 4시": "friday-4pm",
+    }
+    return table[title]
+
+
+def main():
+    path = os.path.join(ROOT, "stories.json")
+    stories = json.load(open(path, encoding="utf-8"))
+    out_dir = os.path.join(ROOT, "stories")
+    os.makedirs(out_dir, exist_ok=True)
+
+    # 목록(stories.html)과 같은 순서: 날짜 내림차순, 같은 날짜는 원래 순서 유지
+    order = sorted(range(len(stories)), key=lambda i: (-int(stories[i]["date"].replace("-", "")), i))
+
+    made = []
+    for i, idx in enumerate(order):
+        s = stories[idx]
+        slug = s.get("slug") or slugify(s["title"])
+        url = "%s/stories/%s.html" % (SITE, slug)
+        img = SITE + "/og-cover.png"
+        date = s["date"]
+        date_ko = "%s.%s.%s" % (date[0:4], date[5:7], date[8:10])
+        section = s.get("tag") or "직장인 일기"
+        desc = DESC[slug]
+        title = "%s · deskfine 이야기" % s["title"]
+        ogt = "%s · 살아가는 이야기" % s["title"]
+        ld = json.dumps({
+            "@context": "https://schema.org",
+            "@graph": [
+                {
+                    "@type": "Article",
+                    "headline": s["title"],
+                    "description": desc,
+                    "datePublished": date,
+                    "dateModified": TODAY,
+                    "inLanguage": "ko",
+                    "articleSection": section,
+                    "author": {"@type": "Organization", "name": s.get("sig", "deskfine")},
+                    "publisher": {"@type": "Organization", "name": "deskfine",
+                                  "logo": {"@type": "ImageObject", "url": SITE + "/logo.png"}},
+                    "image": img,
+                    "mainEntityOfPage": {"@type": "WebPage", "@id": url},
+                    "isPartOf": {"@type": "WebSite", "name": "deskfine", "url": SITE + "/"},
+                },
+                {
+                    "@type": "BreadcrumbList",
+                    "itemListElement": [
+                        {"@type": "ListItem", "position": 1, "name": "홈", "item": SITE + "/"},
+                        {"@type": "ListItem", "position": 2, "name": "살아가는 이야기", "item": SITE + "/stories.html"},
+                        {"@type": "ListItem", "position": 3, "name": s["title"], "item": url},
+                    ],
+                },
+            ],
+        }, ensure_ascii=False)
+        body = [HEAD.format(title=esc(title), url=url, desc=esc(desc), ogt=esc(ogt), img=img,
+                            ld=ld, date=date, section=esc(section), color=COLORS[i % len(COLORS)])]
+        body.append('<div class="pw">')
+        body.append('<p class="crumb"><a href="../index.html">홈</a> › <a href="../stories.html">살아가는 이야기</a> › %s</p>' % esc(s["title"]))
+        body.append('<article class="post">')
+        meta = [date_ko]
+        if s.get("day"):
+            meta.append(DAY.get(s["day"], s["day"]))
+        meta_html = " · ".join(meta)
+        body.append('<div class="pm"><b>%s</b><span>%s</span></div>' % (esc(section), esc(meta_html)))
+        body.append("<h1>%s</h1>" % esc(s["title"]))
+        body.append('<div class="bd">')
+        for p in paragraphs(s["body"]):
+            body.append("<p>%s</p>" % esc(p))
+        body.append("</div>")
+        body.append('<p class="sig">- %s</p>' % esc(s.get("sig", "deskfine 직장인 일기")))
+        pre, label, href, post = TIP[slug]
+        body.append('<p class="tip">%s<a href="%s">%s</a>%s</p>' % (pre, href, esc(label), post))
+        body.append("</article>")
+        # 이전 / 다음 글
+        body.append('<nav class="pnav">')
+        if i > 0:
+            prev = stories[order[i - 1]]
+            body.append('<a href="%s.html"><small>← 이전 글</small>%s</a>' % (prev["slug"], esc(prev["title"])))
+        if i < len(order) - 1:
+            nxt = stories[order[i + 1]]
+            body.append('<a class="next" href="%s.html"><small>다음 글 →</small>%s</a>' % (nxt["slug"], esc(nxt["title"])))
+        body.append("</nav>")
+        body.append('<div class="sec"><h2>여기서 더 놀기</h2><a href="../stories.html">이야기 전체 보기 →</a></div>')
+        body.append('<div class="ix">')
+        body.append('<a href="../game.html">직장인 생존기<span>12번의 회사 사건으로 오늘의 나 알아보기</span></a>')
+        body.append('<a href="../games.html">미니게임<span>쉬는 시간 3분이면 한 판</span></a>')
+        body.append('<a href="../shop.html">데스크 상점<span>책상 위에 둘 소품 둘러보기</span></a>')
+        body.append('<a href="../stories.html">살아가는 이야기<span>포스트잇처럼 짧은 글 더 보기</span></a>')
+        body.append("</div></div>")
+        body.append(FOOT)
+        open(os.path.join(out_dir, slug + ".html"), "w", encoding="utf-8").write("\n".join(body))
+        made.append((slug, s["title"], url))
+
+    # sitemap.xml: 기존 stories/<슬러그>.html 항목을 지우고 새로 넣는다
+    sp = os.path.join(ROOT, "sitemap.xml")
+    xml = open(sp, encoding="utf-8").read()
+    xml = re.sub(r'\n  <url>\n    <loc>%s/stories/[^<]+</loc>.*?</url>' % re.escape(SITE), "", xml, flags=re.S)
+    block = []
+    for slug, title, url in made:
+        block.append("  <url>\n    <loc>%s</loc>\n    <lastmod>%s</lastmod>\n    <changefreq>monthly</changefreq>\n    <priority>0.6</priority>\n  </url>" % (url, TODAY))
+    xml = xml.replace("</urlset>", "\n".join(block) + "\n</urlset>")
+    xml = re.sub(r'(<loc>%s/stories\.html</loc>\s*<lastmod>)[^<]+' % re.escape(SITE),
+                 r'\g<1>' + TODAY, xml)
+    open(sp, "w", encoding="utf-8").write(xml)
+    print("이야기 정적 페이지 %d개 생성: %s" % (len(made), ", ".join(m[0] for m in made)))
+
+
+if __name__ == "__main__":
+    main()
