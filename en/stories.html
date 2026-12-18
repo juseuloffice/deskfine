@@ -1,5 +1,6 @@
 <!DOCTYPE html><html lang="en"><head>
-<meta name="google-adsense-account" content="ca-pub-3280019622538809"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>deskfine · Stories</title><link rel="alternate" hreflang="ko" href="https://www.deskfine.com/stories.html"><link rel="alternate" hreflang="en" href="https://www.deskfine.com/en/stories.html"><link rel="alternate" hreflang="x-default" href="https://www.deskfine.com/stories.html"><link rel="icon" href="../favicon.png?v=20261208"><link rel="stylesheet" href="../site.css">
+<meta name="google-adsense-account" content="ca-pub-3280019622538809"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>deskfine · Stories</title><link rel="alternate" hreflang="ko" href="https://www.deskfine.com/stories.html"><link rel="alternate" hreflang="en" href="https://www.deskfine.com/en/stories.html"><link rel="alternate" hreflang="ja" href="https://www.deskfine.com/ja/stories.html"><link rel="alternate" hreflang="x-default" href="https://www.deskfine.com/stories.html">
+<link rel="icon" href="../favicon.png?v=20261208"><link rel="stylesheet" href="../site.css">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3280019622538809" crossorigin="anonymous"></script>
 <link rel="canonical" href="https://www.deskfine.com/en/stories.html">
 <meta name="description" content="Short office stories to read on the way home.">
@@ -13,7 +14,7 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="deskfine — 평범함을 거부하는 MZ 오피스 놀이터">
 <meta property="og:locale" content="en_US">
-<meta property="og:locale:alternate" content="ko_KR">
+<meta property="og:locale:alternate" content="ko_KR"><meta property="og:locale:alternate" content="ja_JP">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Stories · deskfine">
 <meta name="twitter:description" content="Short office stories to read on the way home.">
@@ -68,7 +69,7 @@
   gtag('config', 'G-6Q23JJHGC8');
 </script>
 </head><body><div class="wrap">
-<header class="top"><a class="logo" href="index.html"><img src="../logo.png" alt="deskfine" height="44"></a><nav class="menu"><a href="index.html">Home</a><a href="game.html">Office Survival</a><a href="games.html">Mini Games</a><a href="stories.html" class=on>Stories</a></nav><div class="lang" role="group" aria-label="Language"><a href="../stories.html" hreflang="ko" title="한국어">KO</a><a class="on" aria-current="true">EN</a></div></header>
+<header class="top"><a class="logo" href="index.html"><img src="../logo.png" alt="deskfine" height="44"></a><nav class="menu"><a href="index.html">Home</a><a href="game.html">Office Survival</a><a href="games.html">Mini Games</a><a href="stories.html" class=on>Stories</a></nav><details class="lang"><summary aria-label="Language: English"><svg class="globe" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5c2.8 2.9 4.2 6 4.2 9.5s-1.4 6.6-4.2 9.5c-2.8-2.9-4.2-6-4.2-9.5s1.4-6.6 4.2-9.5z"/></svg><span>EN</span><svg class="caret" width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M2 4.2l4 4 4-4"/></svg></summary><div class="lang-menu"><a href="../stories.html" hreflang="ko" lang="ko">한국어</a><a href="stories.html" hreflang="en" lang="en" aria-current="true">English</a><a href="../ja/stories.html" hreflang="ja" lang="ja">日本語</a></div></details></header>
 <div class="hero sm mint"><h1>Life at the Desk</h1><p>Read one sticky note at a time. Leave one of your own, too.</p></div>
 <div style="height:26px"></div>
 <div class="nb"><div class="nbhead"><span class="label">DESKFINE NOTE</span><div class="count" id="count"></div></div><div class="paper" id="paper"></div><div class="pager" id="pager"></div></div>
@@ -139,4 +140,4 @@ document.getElementById("paper").addEventListener("click",async ev=>{
   }
 });
 fetch("stories.json",{cache:"no-store"}).then(r=>r.ok?r.json():[]).then(d=>{SAMPLES=Array.isArray(d)?d:[]}).catch(()=>{SAMPLES=[]}).then(loadPosts).finally(merge);
-</script></body></html>
+</script><script src="../lang.js" defer></script></body></html>
