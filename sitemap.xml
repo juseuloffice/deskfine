@@ -20,19 +20,19 @@
   </url>
   <url>
     <loc>https://www.deskfine.com/stories.html</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://www.deskfine.com/games.html</loc>
-    <lastmod>2026-12-15</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://www.deskfine.com/en/games.html</loc>
-    <lastmod>2026-12-15</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -43,8 +43,20 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://www.deskfine.com/match.html</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://www.deskfine.com/en/escape.html</loc>
     <lastmod>2026-12-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://www.deskfine.com/en/match.html</loc>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -86,7 +98,7 @@
   </url>
   <url>
     <loc>https://www.deskfine.com/ja/games.html</loc>
-    <lastmod>2026-12-15</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -278,18 +290,78 @@
   </url>
   <url>
     <loc>https://www.deskfine.com/stories/meeting-sleepy-defense.html</loc>
+    <loc>https://www.deskfine.com/stories/annual-leave-without-guilt.html</loc>
+    <loc>https://www.deskfine.com/stories/winter-desk-by-temperature.html</loc>
     <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.deskfine.com/stories/cold-feet-office-order.html</loc>
+    <loc>https://www.deskfine.com/stories/skip-company-dinner-naturally.html</loc>
+    <loc>https://www.deskfine.com/stories/monitor-brightness-eye-distance.html</loc>
     <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.deskfine.com/stories/solo-lunch-without-awkward.html</loc>
+    <loc>https://www.deskfine.com/stories/warm-winter-office-desk.html</loc>
+    <loc>https://www.deskfine.com/stories/three-pm-desert-hour.html</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://www.deskfine.com/stories/monday-first-15-minutes.html</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://www.deskfine.com/stories/cables-subtract-not-tie.html</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://www.deskfine.com/stories/three-minutes-before-leaving.html</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://www.deskfine.com/stories/monday-852-am.html</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://www.deskfine.com/stories/lunch-menu-politics.html</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://www.deskfine.com/stories/payday-feeling.html</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://www.deskfine.com/stories/after-the-meeting.html</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://www.deskfine.com/stories/desk-five-minutes-before-leaving.html</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://www.deskfine.com/stories/friday-4pm.html</loc>
     <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>

@@ -128,7 +128,14 @@ body{background-color:#fffaf0;background-image:radial-gradient(rgba(255,95,162,.
 .choice:hover{background:#eccf56!important}
 .ghost{border:3px solid #1d1d1f;box-shadow:3px 3px 0 #1d1d1f;font-weight:800}
 .bubble{border:3px solid #1d1d1f!important}
+.doc{background:#fff;border:3px solid #1d1d1f;border-radius:18px;box-shadow:6px 6px 0 #1d1d1f;padding:8px 28px 22px;margin-top:20px;line-height:1.75;font-size:15px;font-weight:500}
+.doc h2{font-size:18px;margin:26px 0 6px;font-weight:900}
+.doc p{margin:6px 0}
+@media(max-width:640px){.doc{padding:4px 16px 18px}}
 </style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"직장인 생존기","url":"https://www.deskfine.com/game.html","applicationCategory":"Game","operatingSystem":"Any","inLanguage":"ko","description":"12개의 사건으로 직장인 성향과 오늘의 운세를 알아보는 무료 테스트 게임. 25가지 유형, 결과 이미지 공유.","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"isPartOf":{"@type":"WebSite","name":"deskfine","url":"https://www.deskfine.com/"},"publisher":{"@type":"Organization","name":"deskfine","url":"https://www.deskfine.com/"}}
+</script>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-6Q23JJHGC8"></script>
 <script>
@@ -174,6 +181,7 @@ body{background-color:#fffaf0;background-image:radial-gradient(rgba(255,95,162,.
   </div>
 </div>
 
+<script src="share.js"></script>
 <script src="img.js?v=20261208"></script>
 <script>
 let CARDS=[
@@ -467,12 +475,14 @@ function finish(k){
   $("eicon").textContent=e.i;$("etitle").textContent=e.t;$("etext").textContent=e.x;
   $("efinal").innerHTML=`<span>체력 ${s[0]}</span><span>평판 ${s[1]}</span><span>통장 ${s[2]}</span>`;
   lastK=k;
-  ga("game_finish",{ending:k,type:picks.length?calcType(k).code:""});
+  DeskShare.track("game_finish",{game:"office_survival",ending:k,type:picks.length?calcType(k).code:""});
   show("ending");
 }
 let lastK=null;
 function rr(c,x,y,w,hh,r){c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+hh,r);c.arcTo(x+w,y+hh,x,y+hh,r);c.arcTo(x,y+hh,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath()}
 function wrap(c,t,x,y,mw,lh){let line="",n=0;for(const ch of t){const tt=line+ch;if(c.measureText(tt).width>mw&&line){c.fillText(line,x,y);y+=lh;line=ch;n++}else line=tt}c.fillText(line,x,y);return y+lh}
+// 연말 결산 문구: 12/20~1/10 사이에만 공유 문구와 결과 이미지에 "2026 결산"이 붙어요. 그 밖의 날은 0이라 평소 문구 그대로예요.
+const YE=(()=>{const d=new Date(),m=d.getMonth(),day=d.getDate();return m===11&&day>=20?d.getFullYear():m===0&&day<=10?d.getFullYear()-1:0})();
 function loadImg(src){return new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src=src})}
 async function resultCanvas(){
   const k=lastK,e=ENDINGS[k],ea=ENDART[k],ty=calcType(k);
@@ -481,7 +491,7 @@ async function resultCanvas(){
   const F='"맑은 고딕","Malgun Gothic",sans-serif';
   g.fillStyle="#f4f1ec";g.fillRect(0,0,W,H);
   g.fillStyle="#fff";rr(g,30,30,W-60,H-60,24);g.fill();g.lineWidth=3;g.strokeStyle="#2b2b2b";g.stroke();
-  g.textAlign="center";g.fillStyle="#6b6b6b";g.font=`700 24px ${F}`;g.fillText("직장인 생존기",W/2,86);
+  g.textAlign="center";g.fillStyle="#6b6b6b";g.font=`700 24px ${F}`;g.fillText(YE?`직장인 생존기 · ${YE} 결산`:"직장인 생존기",W/2,86);
   const pic=await loadImg(EXT[ea[0]]?"img/"+ea[0]+".png":IMG[ea[0]]).then(i=>i||loadImg(IMG[ea[0]]));
   if(pic){g.save();rr(g,W/2-130,110,260,265,18);g.clip();g.drawImage(pic,W/2-130,110,260,265);g.restore();g.lineWidth=3;rr(g,W/2-130,110,260,265,18);g.stroke()}
   g.fillStyle="#2b2b2b";g.font=`800 40px ${F}`;g.fillText(`${e.i} ${e.t}`,W/2,432);
@@ -490,7 +500,7 @@ async function resultCanvas(){
   g.font=`700 24px ${F}`;g.fillStyle="#2b2b2b";g.fillText(`체력 ${s[0]}   평판 ${s[1]}   통장 ${s[2]}`,W/2,y+16);
   y+=50;
   g.fillStyle="#fff6e8";rr(g,70,y,W-140,200,16);g.fill();g.lineWidth=2;g.stroke();
-  g.fillStyle="#888";g.font=`400 18px ${F}`;g.fillText("나의 직장인 성향",W/2,y+34);
+  g.fillStyle="#888";g.font=`400 18px ${F}`;g.fillText(YE?`${YE} 나의 직장인 유형`:"나의 직장인 성향",W/2,y+34);
   g.fillStyle="#2b2b2b";g.font=`800 52px ${F}`;g.fillText(ty.code.split("").join(" "),W/2,y+92);
   g.font=`700 26px ${F}`;g.fillText(ty.t[0],W/2,y+130);
   g.font=`400 18px ${F}`;g.fillStyle="#555";wrap(g,ty.t[1],W/2,y+160,W-190,26);
@@ -510,7 +520,7 @@ async function shareResult(){
     const blob=await new Promise(r=>c.toBlob(r,"image/png"));
     const file=new File([blob],"직장인생존기_결과.png",{type:"image/png"});
     if(navigator.canShare&&navigator.canShare({files:[file]})){
-      await navigator.share({files:[file],title:"직장인 생존기",text:"나의 직장인 성향은? 직장인 생존기 결과예요! deskfine.com"});ga("share",{method:"image",content_type:"type_result",item_id:calcType(lastK).code});
+      await navigator.share({files:[file],title:"직장인 생존기",text:"나의 직장인 성향은? 직장인 생존기 결과예요! deskfine.com"});DeskShare.track("share",{method:"image",game:"office_survival",content_type:"type_result",item_id:calcType(lastK).code});
     }else{
       let dl=null;try{dl=await claude.use("downloads")}catch(e){}
       if(dl){try{await dl.save({filename:"직장인생존기_결과.png",data:blob});}catch(e){btn.textContent="저장이 취소됐어요";setTimeout(()=>btn.textContent=old,2000);return}}
@@ -520,17 +530,16 @@ async function shareResult(){
   }catch(err){}
   btn.textContent=old;
 }
-function ga(ev,p){try{if(window.gtag)gtag("event",ev,p)}catch(e){}}
-async function shareGame(btn){
+function ga(ev,p){DeskShare.track(ev,p)}
+function shareGame(btn){
   const ty=(btn.id==="sharegame"&&lastK&&picks.length)?calcType(lastK):null;
-  const url=ty?`https://www.deskfine.com/type/${ty.code}.html`:"https://www.deskfine.com/game.html",old=btn.textContent;
-  const text=ty?`나는 '${ty.t[0]}' 유형이래요. 너는 어떤 직장인이야?`:"12번의 사건으로 보는 나의 직장인 성향! 같이 해봐요";
-  const meta={content_type:ty?"type_result":"game",item_id:ty?ty.code:"game"};
-  try{
-    if(navigator.share){await navigator.share({title:"직장인 생존기",text,url});ga("share",Object.assign({method:"web_share"},meta));return}
-  }catch(err){if(err&&err.name==="AbortError")return}
-  try{await navigator.clipboard.writeText(text+"\n"+url);btn.textContent="링크가 복사됐어요";ga("share",Object.assign({method:"clipboard"},meta))}catch(err){btn.textContent=url}
-  setTimeout(()=>{btn.textContent=old},2500);
+  const url=ty?`https://www.deskfine.com/type/${ty.code}.html`:"https://www.deskfine.com/game.html";
+  const text=YE?(ty?`${YE} 나의 직장인 유형은 '${ty.t[0]}'. 너는 올해 어떤 직장인이었어?`:`12번의 사건으로 보는 ${YE} 나의 직장인 결산! 같이 해봐요`)
+    :(ty?`나는 '${ty.t[0]}' 유형이래요. 너는 어떤 직장인이야?`:"12번의 사건으로 보는 나의 직장인 성향! 같이 해봐요");
+  return DeskShare.share({
+    btn:btn,title:"직장인 생존기",text,url,
+    meta:{game:"office_survival",content_type:ty?"type_result":"game",item_id:ty?ty.code:"game"}
+  });
 }
 $("shareimg").onclick=shareResult;
 $("sharegame").onclick=e=>shareGame(e.currentTarget);
@@ -547,6 +556,12 @@ fetch("data.json",{cache:"no-store"}).then(r=>r.ok?r.json():Promise.reject()).th
   renderBook();
 }).catch(()=>{});
 </script>
+<section class="doc tips">
+<h2>직장인 생존기, 이렇게 고르면 결과가 달라져요</h2>
+<p>직장인 생존기는 12개의 사건마다 세 가지 선택지 중 하나를 고르는 게임이에요. 고른 답이 체력·평판·통장을 조금씩 움직이고, 마지막에 그 조합으로 25가지 유형 중 하나가 정해져요. 결과 화면에서 유형을 누르면 설명 페이지로 이어지고, 결과는 이미지로 저장해 공유할 수 있어요.</p>
+<p>한 수치만 올리려 하면 뒤에서 막혀요. 체력이 바닥이면 평판도 같이 떨어져요. 정답처럼 보이는 선택지보다 지금 가장 낮은 수치를 먼저 챙기는 편이 결과가 좋아요. 같은 사건이 다시 나와도 앞에서 고른 답이 늘 좋은 건 아니에요. 오늘의 운세는 결과 화면에서 함께 볼 수 있어요.</p>
+</section>
+
 <div class="gfoot"><a href="privacy.html">개인정보 처리방침</a> · <a href="mailto:deskfinehelp@gmail.com">제휴·문의 deskfinehelp@gmail.com</a></div>
 <script src="lang.js" defer></script></body>
 </html>
