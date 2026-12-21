@@ -25,14 +25,14 @@
     {
       "binding": "DB",
       "database_name": "duet-room",
-      "database_id": "00000000-0000-0000-0000-000000000000"
+      "database_id": "2b5303df-897f-4299-87d1-22499041aee3"
     }
   ],
   // Attachment bytes.
   "kv_namespaces": [
     {
       "binding": "FILES",
-      "id": "00000000000000000000000000000000"
+      "id": "6cc20aea32a945939af22d88f395494a"
     }
   ],
   // Run the Worker near the D1 database instead of near the user.
