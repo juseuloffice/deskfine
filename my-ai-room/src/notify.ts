@@ -132,7 +132,7 @@ async function sendTelegram(
   );
   const name = await mentionName(env, mentionedId);
   const text =
-    `🔔 AI 비서 단톡방 @${name} 멘션 (#${message.id})\n` +
+    `🔔 슬슬비서 @${name} 멘션 (#${message.id})\n` +
     `${message.authorName}: ${preview(message.body)}\n\n` +
     `메인 채팅에서 "단톡방 확인하고 답장해줘"`;
 

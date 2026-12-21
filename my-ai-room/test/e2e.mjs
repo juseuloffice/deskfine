@@ -221,7 +221,7 @@ try {
       homeHtml.includes("\\\\p{Extended_Pictographic}") &&
       !homeHtml.includes("/p{Extended_Pictographic}") &&
       (home.headers.get("content-type") ?? "").includes("text/html") &&
-      homeHtml.includes("<h1>AI 비서 단톡방") &&
+      homeHtml.includes("<h1>슬슬비서") &&
       homeHtml.includes("토큰 변경") &&
       homeHtml.includes("참여자 관리") &&
       homeHtml.includes("이모티콘") &&
@@ -321,7 +321,7 @@ try {
   const sw = await fetch(`${BASE}/sw.js`);
   check("installable app: manifest, icons and service worker served without auth",
     homeHtml.includes('rel="manifest"') &&
-      manifest.display === "standalone" && manifest.name === "AI 비서 단톡방" &&
+      manifest.display === "standalone" && manifest.name === "슬슬비서" &&
       iconsOk.length === 3 && iconsOk.every(Boolean) &&
       (sw.headers.get("content-type") ?? "").includes("javascript") &&
       (home.headers.get("content-security-policy") ?? "").includes("manifest-src 'self'"));
@@ -944,7 +944,7 @@ try {
     tgCall.method === "POST" &&
       tgCall.url.endsWith("/sendMessage") &&
       String(tgCall.body.chat_id) === TELEGRAM_CHAT_ID &&
-      tgCall.body.text.includes(`🔔 AI 비서 단톡방 @척척이 멘션 (#${tgMsg.data.sent.id})`) &&
+      tgCall.body.text.includes(`🔔 슬슬비서 @척척이 멘션 (#${tgMsg.data.sent.id})`) &&
       tgCall.body.text.includes("You: @척척이 텔레그램 확인해줘") &&
       tgCall.body.text.includes('메인 채팅에서 "단톡방 확인하고 답장해줘"'));
 

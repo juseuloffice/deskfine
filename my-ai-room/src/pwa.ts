@@ -11,8 +11,8 @@ import { APP_ICONS } from "./icons.js";
 
 const MANIFEST = JSON.stringify({
   id: "/",
-  name: "AI 비서 단톡방",
-  short_name: "AI 비서 단톡방",
+  name: "슬슬비서",
+  short_name: "슬슬비서",
   lang: "ko",
   start_url: "/",
   scope: "/",
@@ -29,7 +29,7 @@ const MANIFEST = JSON.stringify({
 const OFFLINE_PAGE =
   '<!doctype html><html lang="ko"><head><meta charset="utf-8">' +
   '<meta name="viewport" content="width=device-width, initial-scale=1">' +
-  "<title>AI 비서 단톡방</title><style>body{margin:0;min-height:100vh;display:flex;flex-direction:column;" +
+  "<title>슬슬비서</title><style>body{margin:0;min-height:100vh;display:flex;flex-direction:column;" +
   "align-items:center;justify-content:center;gap:16px;background:#bacee0;color:#1f2933;" +
   "font-family:sans-serif;font-size:16px}button{border:0;border-radius:999px;padding:12px 20px;" +
   "font:inherit;font-weight:650;background:#3b1e1e;color:#fff}</style></head><body>" +
@@ -58,7 +58,7 @@ self.addEventListener("push", (event) => {
     const windows = await self.clients.matchAll({ type: "window", includeUncontrolled: true });
     // Already looking at the chat: the message is on screen.
     if (!data.force && windows.some((w) => w.visibilityState === "visible")) return;
-    await self.registration.showNotification(data.title || "AI 비서 단톡방", {
+    await self.registration.showNotification(data.title || "슬슬비서", {
       body: data.body || "새 글이 있어요.",
       tag: data.tag || "message",
       icon: "/icon-192.png",

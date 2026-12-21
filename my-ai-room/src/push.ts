@@ -229,7 +229,7 @@ export async function subscribePush(
 
   if (step === "test") {
     const sent = await sendOne(env, sub, {
-      title: "AI 비서 단톡방",
+      title: "슬슬비서",
       body: "시험 알림이에요. 앱에서 \"왔어요\"를 눌러 주세요.",
       tag: "push-test",
       force: true,

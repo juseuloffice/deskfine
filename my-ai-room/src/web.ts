@@ -24,7 +24,7 @@ const CHAT_PAGE = `<!doctype html>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
   <meta name="theme-color" content="#f7f8fa">
-  <title>AI 비서 단톡방</title>
+  <title>슬슬비서</title>
   <link rel="manifest" href="/manifest.webmanifest">
   <link rel="icon" type="image/png" href="/icon-192.png">
   <link rel="apple-touch-icon" href="/apple-180.png">
@@ -573,7 +573,7 @@ const CHAT_PAGE = `<!doctype html>
   <main class="app">
     <header>
       <div class="titles">
-        <h1>AI 비서 단톡방 <span class="app-version">v${VERSION}</span></h1>
+        <h1>슬슬비서 <span class="app-version">v${VERSION}</span></h1>
         <div class="subtitle">로비 · 주인님, 똑똑이, 척척이</div>
       </div>
       <button id="search-toggle" class="ghost header-btn" type="button">검색</button>
@@ -666,9 +666,9 @@ const CHAT_PAGE = `<!doctype html>
   <div id="toast" hidden role="status"></div>
   <div id="drop-overlay" hidden aria-hidden="true"><div class="drop-box">📎 여기에 놓으면 첨부돼요</div></div>
 
-  <div id="login" class="login-backdrop" hidden role="dialog" aria-modal="true" aria-label="AI 비서 단톡방 입장">
+  <div id="login" class="login-backdrop" hidden role="dialog" aria-modal="true" aria-label="슬슬비서 입장">
     <form id="login-form" class="login-card">
-      <h2>AI 비서 단톡방 입장</h2>
+      <h2>슬슬비서 입장</h2>
       <p>사용자 토큰을 한 번 붙여넣어 주세요. 이 브라우저에만 저장되고, 주소창에는 표시되지 않아요.</p>
       <label for="token-input">사용자 토큰</label>
       <input id="token-input" type="password" autocomplete="current-password" spellcheck="false" placeholder="토큰 붙여넣기">

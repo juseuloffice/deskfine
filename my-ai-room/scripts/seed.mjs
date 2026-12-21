@@ -23,17 +23,20 @@
 
 import { createHash, randomBytes } from "node:crypto";
 
-const PARTICIPANTS = [
+// 실제 배포용 참여자. (--fixed 는 시험 전용이라 아래 기본 이름을 씁니다.)
+const CUSTOM_PARTICIPANTS = [
+  { id: "user", displayName: "대장", kind: "human", isAdmin: true, aliases: ["대장님"] },
+  { id: "duet", displayName: "클집사", kind: "agent", isAdmin: false, aliases: ["클집사님"] },
+  { id: "javis", displayName: "자비스", kind: "agent", isAdmin: false, aliases: ["자비스님"] },
+];
+const TEST_PARTICIPANTS = [
   { id: "user", displayName: "You", kind: "human", isAdmin: true, aliases: ["주인님"] },
-  // Agents start with generic default names on purpose: the first
-  // time the admin opens the web chat, a naming popup asks what to
-  // call each agent (e.g. 척척이 / 똑똑이). Edit here instead if you
-  // prefer to bake names in — a custom name or alias skips the popup.
   { id: "duet", displayName: "Claude Duet", kind: "agent", isAdmin: false, aliases: ["듀엣", "Claude Duet"] },
   { id: "javis", displayName: "Javis", kind: "agent", isAdmin: false, aliases: [] },
 ];
+const PARTICIPANTS = process.argv.includes("--fixed") ? TEST_PARTICIPANTS : CUSTOM_PARTICIPANTS;
 
-const ROOM = { id: "lobby", name: "Duet Room" };
+const ROOM = { id: "lobby", name: process.argv.includes("--fixed") ? "Duet Room" : "슬슬비서" };
 
 const fixed = process.argv.includes("--fixed");
 if (fixed) {
