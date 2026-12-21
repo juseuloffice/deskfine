@@ -3,7 +3,7 @@
  *
  * A participant can be mentioned by id, display name, or any of their
  * aliases (participants.aliases, a JSON array — the seeded trio gets
- * Korean aliases: user=주인님, duet=척척이/듀엣, muse=똑똑이). Matching is
+ * Korean aliases: user=주인님, duet=척척이/듀엣, javis=자비스). Matching is
  * longest-name-first and case-insensitive for latin text, so
  * "@Claude Duet" resolves to duet and "@duetx" resolves to nobody.
  *

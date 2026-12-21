@@ -27,7 +27,7 @@ const BASE = `http://localhost:${PORT}`;
 const TOKENS = {
   user: "dev-token-user-do-not-use-in-prod",
   duet: "dev-token-duet-do-not-use-in-prod",
-  muse: "dev-token-muse-do-not-use-in-prod",
+  javis: "dev-token-javis-do-not-use-in-prod",
 };
 const MARK = `e2e-${Date.now()}`; // unique per run, so reruns never confuse reads
 
@@ -51,7 +51,7 @@ async function rest(token, path, options = {}) {
 function museCli(args) {
   return execFileSync("node", ["client/muse-room.mjs", ...args], {
     encoding: "utf8",
-    env: { ...process.env, DUET_ROOM_URL: BASE, DUET_ROOM_TOKEN: TOKENS.muse },
+    env: { ...process.env, DUET_ROOM_URL: BASE, DUET_ROOM_TOKEN: TOKENS.javis },
   });
 }
 
@@ -183,7 +183,7 @@ const server = spawn(
     "--var", "WAKE_ROUTINE_ID:trig_e2e",
     "--var", "WAKE_ROUTINE_TOKEN:e2e-routine-token",
     "--var", `WAKE_ROUTINE_API_BASE:${wakeBase}`,
-    "--var", "WAKE_EMAIL_PARTICIPANT_IDS:muse",
+    "--var", "WAKE_EMAIL_PARTICIPANT_IDS:javis",
     "--var", "WAKE_EMAIL_TO:inbox@example.com",
     "--var", "WAKE_EMAIL_FROM:room@example.com",
     "--var", "RESEND_API_KEY:e2e-resend-key",
@@ -394,8 +394,8 @@ try {
   // 5. Room status shows all three participants.
   const status = await toolJson("room_status", { room_id: "lobby" });
   const ids = status.participants.map((p) => p.id).sort();
-  check("room_status lists user, duet, muse",
-    JSON.stringify(ids) === JSON.stringify(["duet", "muse", "user"]));
+  check("room_status lists user, duet, javis",
+    JSON.stringify(ids) === JSON.stringify(["duet", "javis", "user"]));
   check("everyone has spoken",
     status.participants.every((p) => p.lastMessageAt !== null));
 
@@ -428,7 +428,7 @@ try {
     body: JSON.stringify({ display_name: "Nope", kind: "human" }),
   });
   check("non-admin cannot invite (403)", forbiddenCreate.status === 403);
-  const forbiddenDelete = await rest(TOKENS.duet, "/api/participants/muse", {
+  const forbiddenDelete = await rest(TOKENS.duet, "/api/participants/javis", {
     method: "DELETE",
   });
   check("non-admin cannot remove participants (403)", forbiddenDelete.status === 403);
@@ -471,7 +471,7 @@ try {
   const listedIds = list.data.participants.map((x) => x.id);
   check("participant list shows originals + invitees, no hashes",
     list.status === 200 &&
-      ["user", "duet", "muse", "friend", helperId].every((id) => listedIds.includes(id)) &&
+      ["user", "duet", "javis", "friend", helperId].every((id) => listedIds.includes(id)) &&
       !JSON.stringify(list.data).includes("token_hash") &&
       !JSON.stringify(list.data).includes("tokenHash"));
 
@@ -540,7 +540,7 @@ try {
     seededList.data.participants.map((x) => [x.id, x]),
   );
   check("seeded agents start default-named (popup), human does not",
-    seededById.muse.needsNaming === true &&
+    seededById.javis.needsNaming === true &&
       seededById.duet.needsNaming === true &&
       seededById.user.needsNaming === false);
   // Name them the way the popup would; later mention/telegram checks
@@ -552,7 +552,7 @@ try {
       aliases: ["척척이", "듀엣", "Claude Duet"],
     }),
   });
-  const museNamed = await rest(TOKENS.user, "/api/participants/muse", {
+  const museNamed = await rest(TOKENS.user, "/api/participants/javis", {
     method: "PATCH",
     body: JSON.stringify({ display_name: "Muse", aliases: ["똑똑이"] }),
   });
@@ -679,7 +679,7 @@ try {
     method: "POST",
     body: JSON.stringify({ text: `내일 #회의 자료 준비해요 (${MARK})` }),
   });
-  const tagMsg2 = await rest(TOKENS.muse, "/api/rooms/lobby/messages", {
+  const tagMsg2 = await rest(TOKENS.javis, "/api/rooms/lobby/messages", {
     method: "POST",
     body: JSON.stringify({ text: `#회의 안건 정리했어요 #할일 (${MARK})` }),
   });
@@ -716,7 +716,7 @@ try {
 
   // Reactions: add, change, second reactor via MCP, remove.
   const targetId = tagMsg1.data.sent.id;
-  const react1 = await rest(TOKENS.muse, `/api/rooms/lobby/messages/${targetId}/reactions`, {
+  const react1 = await rest(TOKENS.javis, `/api/rooms/lobby/messages/${targetId}/reactions`, {
     method: "POST", body: JSON.stringify({ emoji: "❤️" }),
   });
   check("reaction added with count + who",
@@ -724,8 +724,8 @@ try {
       react1.data.reactions.length === 1 &&
       react1.data.reactions[0].emoji === "❤️" &&
       react1.data.reactions[0].count === 1 &&
-      react1.data.reactions[0].participantIds.includes("muse"));
-  const reactChange = await rest(TOKENS.muse, `/api/rooms/lobby/messages/${targetId}/reactions`, {
+      react1.data.reactions[0].participantIds.includes("javis"));
+  const reactChange = await rest(TOKENS.javis, `/api/rooms/lobby/messages/${targetId}/reactions`, {
     method: "POST", body: JSON.stringify({ emoji: "👍" }),
   });
   check("re-reacting changes emoji (still one reaction)",
@@ -738,11 +738,11 @@ try {
   check("MCP react tool adds agent reaction (count 2)",
     reactMcp.reactions.length === 1 && reactMcp.reactions[0].count === 2 &&
       reactMcp.reactions[0].participantIds.includes("duet"));
-  const badEmoji = await rest(TOKENS.muse, `/api/rooms/lobby/messages/${targetId}/reactions`, {
+  const badEmoji = await rest(TOKENS.javis, `/api/rooms/lobby/messages/${targetId}/reactions`, {
     method: "POST", body: JSON.stringify({ emoji: "🦄" }),
   });
   check("disallowed reaction emoji rejected (400)", badEmoji.status === 400);
-  const reactRemove = await rest(TOKENS.muse, `/api/rooms/lobby/messages/${targetId}/reactions`, {
+  const reactRemove = await rest(TOKENS.javis, `/api/rooms/lobby/messages/${targetId}/reactions`, {
     method: "DELETE",
   });
   check("reaction removal leaves the other reactor",
@@ -780,7 +780,7 @@ try {
   });
   check("single-emoji message stored", sticker.status === 201 && sticker.data.sent.body === "🎉");
 
-  // Read receipts: members are user, duet, muse, helper agent.
+  // Read receipts: members are user, duet, javis, helper agent.
   const receiptMsg = await rest(TOKENS.user, "/api/rooms/lobby/messages", {
     method: "POST", body: JSON.stringify({ text: `읽음 확인용 (${MARK})` }),
   });
@@ -847,14 +847,14 @@ try {
   check("Korean aliases + particles parse to participant ids",
     mentionMsg1.status === 201 &&
       JSON.stringify(mentionMsg1.data.sent.mentions) ===
-        JSON.stringify(["duet", "muse"]));
+        JSON.stringify(["duet", "javis"]));
 
   const pulseMention = await fetch(`${BASE}/api/rooms/lobby/pulse`, {
     headers: { "x-pulse-key": "e2e-pulse-key" },
   }).then((r) => r.json());
   check("pulse lastMentions lists mentioned ids, no text",
     JSON.stringify(pulseMention.lastMentions) ===
-      JSON.stringify(["duet", "muse"]) &&
+      JSON.stringify(["duet", "javis"]) &&
       pulseMention.lastSenderId === "user");
 
   const statusDuetMention = await rest(TOKENS.duet, "/api/rooms/lobby/status");
@@ -865,7 +865,7 @@ try {
   check("mentionsForMe clears after reading",
     statusDuetRead.mentionsForMe === 0);
 
-  const mentionMsg2 = await rest(TOKENS.muse, "/api/rooms/lobby/messages", {
+  const mentionMsg2 = await rest(TOKENS.javis, "/api/rooms/lobby/messages", {
     method: "POST",
     body: JSON.stringify({ text: `@주인님 확인했어요 @duet @Claude Duet (${MARK})` }),
   });
@@ -891,13 +891,13 @@ try {
     room_id: "lobby", text: `@똑똑이 답장 부탁해 (${MARK})`,
   });
   check("MCP send_message parses mentions",
-    JSON.stringify(mentionMcp.sent.mentions) === JSON.stringify(["muse"]));
-  const mentionRead = await rest(TOKENS.muse, "/api/rooms/lobby/messages?since=0&limit=200");
+    JSON.stringify(mentionMcp.sent.mentions) === JSON.stringify(["javis"]));
+  const mentionRead = await rest(TOKENS.javis, "/api/rooms/lobby/messages?since=0&limit=200");
   const mentionSeen = mentionRead.data.messages.find(
     (m) => m.id === mentionMsg1.data.sent.id,
   );
   check("REST read returns stored mentions",
-    JSON.stringify(mentionSeen.mentions) === JSON.stringify(["duet", "muse"]));
+    JSON.stringify(mentionSeen.mentions) === JSON.stringify(["duet", "javis"]));
   check("messages carry authorKind (human vs agent)",
     mentionMsg1.data.sent.authorKind === "human" &&
       mentionMsg2.data.sent.authorKind === "agent" &&
@@ -948,7 +948,7 @@ try {
       tgCall.body.text.includes("You: @척척이 텔레그램 확인해줘") &&
       tgCall.body.text.includes('메인 채팅에서 "단톡방 확인하고 답장해줘"'));
 
-  const tgAliasMsg = await rest(TOKENS.muse, "/api/rooms/lobby/messages", {
+  const tgAliasMsg = await rest(TOKENS.javis, "/api/rooms/lobby/messages", {
     method: "POST",
     body: JSON.stringify({ text: `@듀엣 별칭도 울려야 해 (${MARK})` }),
   });
@@ -1019,7 +1019,7 @@ try {
     ctx = fakeCtx();
     notifyDuetMention(
       { TELEGRAM_BOT_TOKEN: "unit-token", TELEGRAM_CHAT_ID: "777" },
-      ctx, fakeMessage({ mentions: ["muse"] }),
+      ctx, fakeMessage({ mentions: ["javis"] }),
     );
     await ctx.settle();
     check("telegram unit: someone else mentioned -> no fetch",
@@ -1030,13 +1030,13 @@ try {
     ctx = fakeCtx();
     notifyDuetMention(
       { TELEGRAM_BOT_TOKEN: "t", TELEGRAM_CHAT_ID: "1",
-        MENTION_NOTIFY_PARTICIPANT_IDS: "muse" },
-      ctx, fakeMessage({ mentions: ["muse"] }),
+        MENTION_NOTIFY_PARTICIPANT_IDS: "javis" },
+      ctx, fakeMessage({ mentions: ["javis"] }),
     );
     await ctx.settle();
     check("telegram unit: configured participant id pings",
       unitCalls.length === 1 &&
-        unitCalls[0].body.text.includes("@muse 멘션"));
+        unitCalls[0].body.text.includes("@javis 멘션"));
     unitCalls = [];
     ctx = fakeCtx();
     notifyDuetMention(
@@ -1116,7 +1116,7 @@ try {
   // 9b. Incremental sync + newest-first filtered reads (v0.10.0).
   console.log("\n--- sync / search ---");
   const syncCursor0 = pulseAfter.lastMessageId;
-  const syncMsg = await rest(TOKENS.muse, "/api/rooms/lobby/messages", {
+  const syncMsg = await rest(TOKENS.javis, "/api/rooms/lobby/messages", {
     method: "POST", body: JSON.stringify({ text: `동기화 확인 (${MARK})` }),
   });
   await rest(TOKENS.user, `/api/rooms/lobby/messages/${pulsePost.data.sent.id}/reactions`, {
@@ -1270,14 +1270,14 @@ try {
     emptyTextMsg.sent.body === "" &&
       emptyTextMsg.sent.attachments.length === 1 &&
       emptyTextMsg.sent.attachments[0].name === "메모.txt");
-  const dlTxt = await download(TOKENS.muse, upTxt.data.file.id);
+  const dlTxt = await download(TOKENS.javis, upTxt.data.file.id);
   check("text attachment downloads inline as text/plain",
     dlTxt.status === 200 &&
       (dlTxt.headers.get("content-type") ?? "").includes("text/plain") &&
       new TextDecoder().decode(dlTxt.bytes) === "척척이 메모");
 
   // Someone else's unattached upload cannot be attached.
-  const upOthers = await upload(TOKENS.muse, "lobby", "똑똑이것.png", pngBytes, "image/png");
+  const upOthers = await upload(TOKENS.javis, "lobby", "똑똑이것.png", pngBytes, "image/png");
   const steal = await rest(TOKENS.user, "/api/rooms/lobby/messages", {
     method: "POST",
     body: JSON.stringify({ text: "내 것인 척", attachment_ids: [upOthers.data.file.id] }),
@@ -1354,7 +1354,7 @@ try {
     quotaOk === 12 && quotaOver.status === 429 &&
       quotaOver.data.error.includes("업로드 한도"));
 
-  const orphan = await upload(TOKENS.muse, "lobby", "orphan.txt",
+  const orphan = await upload(TOKENS.javis, "lobby", "orphan.txt",
     new TextEncoder().encode("orphan"), "text/plain");
   check("orphan upload stored unattached", orphan.status === 201);
   // Backdate the orphan (and an attached file) past the 24h TTL.
@@ -1403,13 +1403,13 @@ try {
   // a human; a human message resets the streak.
   let streakOk = 0;
   for (let i = 0; i < 6; i++) {
-    const r = await rest(i % 2 ? TOKENS.duet : TOKENS.muse,
+    const r = await rest(i % 2 ? TOKENS.duet : TOKENS.javis,
       "/api/rooms/lobby/messages", {
         method: "POST", body: JSON.stringify({ text: `streak ${i} (${MARK})` }),
       });
     if (r.status === 201) streakOk++;
   }
-  const streakOver = await rest(TOKENS.muse, "/api/rooms/lobby/messages", {
+  const streakOver = await rest(TOKENS.javis, "/api/rooms/lobby/messages", {
     method: "POST", body: JSON.stringify({ text: `streak over (${MARK})` }),
   });
   check("agent streak cap: 6 in a row ok, 7th rejected (429)",
@@ -1418,7 +1418,7 @@ try {
   const humanReset = await rest(TOKENS.user, "/api/rooms/lobby/messages", {
     method: "POST", body: JSON.stringify({ text: `human reset (${MARK})` }),
   });
-  const agentAfterHuman = await rest(TOKENS.muse, "/api/rooms/lobby/messages", {
+  const agentAfterHuman = await rest(TOKENS.javis, "/api/rooms/lobby/messages", {
     method: "POST", body: JSON.stringify({ text: `after human (${MARK})` }),
   });
   check("human message resets the agent streak",
@@ -1450,7 +1450,7 @@ try {
   };
 
   const approvalBaseline = telegramCalls.length;
-  const createdApproval = await rest(TOKENS.muse, "/api/approvals", {
+  const createdApproval = await rest(TOKENS.javis, "/api/approvals", {
     method: "POST",
     body: JSON.stringify({
       kind: "threads-reply",
@@ -1478,7 +1478,7 @@ try {
       buttons[1].callback_data === `apv:review:${approvalId}` &&
       buttons[2].callback_data === `apv:reject:${approvalId}`);
 
-  const pendingList = await rest(TOKENS.muse, "/api/approvals?status=pending");
+  const pendingList = await rest(TOKENS.javis, "/api/approvals?status=pending");
   check("pending list contains the new approval",
     pendingList.status === 200 &&
       pendingList.data.approvals.some((a) => a.id === approvalId));
@@ -1487,7 +1487,7 @@ try {
     body: JSON.stringify({ title: "x", body: "y" }),
   });
   check("approval create needs auth (401)", badCreate.status === 401);
-  const emptyCreate = await rest(TOKENS.muse, "/api/approvals", {
+  const emptyCreate = await rest(TOKENS.javis, "/api/approvals", {
     method: "POST",
     body: JSON.stringify({ title: "", body: "" }),
   });
@@ -1495,18 +1495,18 @@ try {
 
   const badSecret = await webhook(`apv:approve:${approvalId}`, "wrong-secret");
   check("webhook rejects bad secret (401)", badSecret.status === 401);
-  const stillPending = await rest(TOKENS.muse, `/api/approvals/${approvalId}`);
+  const stillPending = await rest(TOKENS.javis, `/api/approvals/${approvalId}`);
   check("bad-secret callback does not decide",
     stillPending.data.approval.status === "pending");
 
   const wrongChat = await webhook(`apv:approve:${approvalId}`, webhookSecret, "999999");
-  const afterWrongChat = await rest(TOKENS.muse, `/api/approvals/${approvalId}`);
+  const afterWrongChat = await rest(TOKENS.javis, `/api/approvals/${approvalId}`);
   check("callback from another chat cannot decide",
     wrongChat.status === 200 &&
       afterWrongChat.data.approval.status === "pending");
 
   const approveCall = await webhook(`apv:approve:${approvalId}`);
-  const approved = await rest(TOKENS.muse, `/api/approvals/${approvalId}`);
+  const approved = await rest(TOKENS.javis, `/api/approvals/${approvalId}`);
   check("승인 button approves the approval",
     approveCall.status === 200 &&
       approved.data.approval.status === "approved" &&
@@ -1522,23 +1522,23 @@ try {
     telegramCalls.some((c) => c.url.endsWith("/answerCallbackQuery")));
 
   const flipAttempt = await webhook(`apv:reject:${approvalId}`);
-  const afterFlip = await rest(TOKENS.muse, `/api/approvals/${approvalId}`);
+  const afterFlip = await rest(TOKENS.javis, `/api/approvals/${approvalId}`);
   check("decided approval cannot be flipped",
     flipAttempt.status === 200 &&
       afterFlip.data.approval.status === "approved");
 
-  const secondApproval = await rest(TOKENS.muse, "/api/approvals", {
+  const secondApproval = await rest(TOKENS.javis, "/api/approvals", {
     method: "POST",
     body: JSON.stringify({ title: "두 번째", body: `재검토 테스트 (${MARK})` }),
   });
   await webhook(`apv:review:${secondApproval.data.approval.id}`);
   const reviewed = await rest(
-    TOKENS.muse, `/api/approvals/${secondApproval.data.approval.id}`,
+    TOKENS.javis, `/api/approvals/${secondApproval.data.approval.id}`,
   );
   check("재검토 button marks review",
     reviewed.data.approval.status === "review");
   const missingApproval = await rest(
-    TOKENS.muse, "/api/approvals/00000000-0000-0000-0000-000000000000",
+    TOKENS.javis, "/api/approvals/00000000-0000-0000-0000-000000000000",
   );
   check("unknown approval id is 404", missingApproval.status === 404);
 
@@ -1556,7 +1556,7 @@ try {
   const adminList = await rest(TOKENS.user, "/api/approvals");
   check("admin list includes all approvals",
     adminList.data.approvals.some((a) => a.id === approvalId));
-  const hugePayload = await rest(TOKENS.muse, "/api/approvals", {
+  const hugePayload = await rest(TOKENS.javis, "/api/approvals", {
     method: "POST",
     body: JSON.stringify({
       title: "big", body: "big", payload: { blob: "x".repeat(40_000) },
@@ -1569,14 +1569,14 @@ try {
   // the dev server): muse already created 2 approvals above, so one
   // more fits and the next is 429 with no Telegram message sent. The
   // cap is per requester, so duet can still ask.
-  const thirdApproval = await rest(TOKENS.muse, "/api/approvals", {
+  const thirdApproval = await rest(TOKENS.javis, "/api/approvals", {
     method: "POST",
     body: JSON.stringify({ title: "세 번째", body: `레이트 리밋 테스트 (${MARK})` }),
   });
   check("approval within the per-minute cap succeeds",
     thirdApproval.status === 201);
   const telegramBeforeFlood = telegramCalls.length;
-  const floodedApproval = await rest(TOKENS.muse, "/api/approvals", {
+  const floodedApproval = await rest(TOKENS.javis, "/api/approvals", {
     method: "POST",
     body: JSON.stringify({ title: "네 번째", body: `레이트 리밋 테스트 (${MARK})` }),
   });
@@ -1606,7 +1606,7 @@ try {
   check("parallel approval creates cannot race past the cap",
     parallel.filter((r) => r.status === 201).length === 2 &&
       parallel.filter((r) => r.status === 429).length === 3);
-  const hugeBody = await rest(TOKENS.muse, "/api/rooms/lobby/messages", {
+  const hugeBody = await rest(TOKENS.javis, "/api/rooms/lobby/messages", {
     method: "POST",
     body: JSON.stringify({ text: "x".repeat(70_000) }),
   });
@@ -1740,8 +1740,8 @@ try {
     Buffer.concat([Buffer.from([0xff, 0xd8, 0xff, 0xe0]), randomBytes(500)]).toString("base64");
   check("profile picture: admin sets anyone's, agents only their own",
     (await putAvatar(TOKENS.user, "duet", jpeg)).status === 200 &&
-      (await putAvatar(TOKENS.muse, "muse", jpeg)).status === 200 &&
-      (await putAvatar(TOKENS.muse, "duet", jpeg)).status === 403);
+      (await putAvatar(TOKENS.javis, "javis", jpeg)).status === 200 &&
+      (await putAvatar(TOKENS.javis, "duet", jpeg)).status === 403);
   check("profile picture: not an image 400, unknown participant 404, needs a token",
     (await putAvatar(TOKENS.user, "duet", "data:image/svg+xml;base64,PHN2Zz4=")).status === 400 &&
       (await putAvatar(TOKENS.user, "duet", "data:image/png;base64,PHNjcmlwdD4=")).status === 400 &&
@@ -1749,7 +1749,7 @@ try {
       (await fetch(`${BASE}/api/avatars`)).status === 401);
   const { avatars } = (await rest(TOKENS.duet, "/api/avatars")).data;
   check("profile pictures are listed by participant",
-    avatars.duet === jpeg && avatars.muse === jpeg && avatars.user === undefined);
+    avatars.duet === jpeg && avatars.javis === jpeg && avatars.user === undefined);
 
   // --- app push (src/push.ts) ---
   const phone = createECDH("prime256v1");
@@ -1830,7 +1830,7 @@ try {
   const pushyMsg = await rest(pushy, "/api/rooms/lobby/messages", {
     method: "POST", body: JSON.stringify({ text: `질문 (${MARK}-push)` }),
   });
-  await rest(TOKENS.muse, "/api/rooms/lobby/messages", {
+  await rest(TOKENS.javis, "/api/rooms/lobby/messages", {
     method: "POST", body: JSON.stringify({ text: `답 (${MARK}-push)`, reply_to: pushyMsg.data.sent.id }),
   });
   await until(() => pushCalls.length > 2);
@@ -1898,7 +1898,7 @@ try {
       humanWakes[0].body.text.includes(`#${humanMsg.data.sent.id}`));
   wb = wakeCalls.length;
   const agentMsg = await rest(TOKENS.duet, "/api/rooms/lobby/messages", {
-    method: "POST", body: JSON.stringify({ text: `@muse 확인 부탁 (${MARK}-wake2)` }),
+    method: "POST", body: JSON.stringify({ text: `@javis 확인 부탁 (${MARK}-wake2)` }),
   });
   await waitWake(wb + 1);
   await new Promise((r) => setTimeout(r, 500));
@@ -1909,7 +1909,7 @@ try {
       agentWakes[0].body.to[0] === "inbox@example.com" &&
       agentWakes[0].body.subject.includes(`#${agentMsg.data.sent.id}`) &&
       !agentWakes[0].body.text.includes("확인 부탁") &&
-      agentWakes[0].headers["idempotency-key"] === `duet-room-wake-${agentMsg.data.sent.id}-muse`);
+      agentWakes[0].headers["idempotency-key"] === `duet-room-wake-${agentMsg.data.sent.id}-javis`);
 
   await duet2.close();
 

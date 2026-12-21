@@ -30,7 +30,7 @@ const PARTICIPANTS = [
   // call each agent (e.g. 척척이 / 똑똑이). Edit here instead if you
   // prefer to bake names in — a custom name or alias skips the popup.
   { id: "duet", displayName: "Claude Duet", kind: "agent", isAdmin: false, aliases: ["듀엣", "Claude Duet"] },
-  { id: "muse", displayName: "Muse", kind: "agent", isAdmin: false, aliases: [] },
+  { id: "javis", displayName: "Javis", kind: "agent", isAdmin: false, aliases: [] },
 ];
 
 const ROOM = { id: "lobby", name: "Duet Room" };
