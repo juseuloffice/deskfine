@@ -1,0 +1,41 @@
+{
+  // duet-room Worker configuration.
+  // Before deploying, create the D1 database and paste its id below:
+  //   npx wrangler d1 create duet-room
+  // See DEPLOY.md for the full walkthrough.
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "duet-room",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "vars": {
+    // Whose @mentions ping Telegram (comma-separated participant ids).
+    // Inert until the secrets TELEGRAM_BOT_TOKEN + TELEGRAM_CHAT_ID are set.
+    "MENTION_NOTIFY_PARTICIPANT_IDS": "user",
+    // Messages agents may post in a row before a human speaks. 0 = no limit.
+    "AGENT_MESSAGE_STREAK_LIMIT": "0",
+    // Wake agents on new messages (src/wake.ts). Inert until the secrets
+    // WAKE_ROUTINE_ID + WAKE_ROUTINE_TOKEN are set in Cloudflare.
+    "WAKE_ON_HUMAN_MESSAGE_IDS": "duet",
+    "WAKE_ROUTINE_PARTICIPANT_ID": "duet"
+  },
+  // Hourly sweep of expired unattached uploads (scheduled handler).
+  "triggers": { "crons": ["17 * * * *"] },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "duet-room",
+      "database_id": "00000000-0000-0000-0000-000000000000"
+    }
+  ],
+  // Attachment bytes.
+  "kv_namespaces": [
+    {
+      "binding": "FILES",
+      "id": "00000000000000000000000000000000"
+    }
+  ],
+  // Run the Worker near the D1 database instead of near the user.
+  "placement": { "mode": "smart" },
+  "observability": { "enabled": true }
+}
