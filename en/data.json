@@ -285,7 +285,7 @@
    "t": "Gift Limit",
    "x": "A client sent you a nice bottle. Harper reminds everyone that gifts over $50 get reported.",
    "who": "hr",
-   "line": "Fifty dollars. I will look up the price.",
+   "line": "Fifty dollars. I'll look up the price.",
    "c": [
     [
      "Report it",
@@ -317,7 +317,7 @@
    ]
   },
   {
-   "t": "Coming In the 26th",
+   "t": "Coming In on the 26th",
    "x": "Yagun plans to come in on the 26th to catch up. He asks who's joining.",
    "who": "overtime",
    "line": "The office is so quiet then. Love it.",
