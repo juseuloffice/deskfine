@@ -200,6 +200,7 @@
       </div>
 
       <button class="btn-primary" id="btn-share" type="button">📣 내 기록 공유하기</button>
+      <button class="btn-secondary" id="btn-shareimg" type="button">기록 이미지 공유</button>
       <button class="btn-secondary" id="btn-replay" type="button">한 판 더 하기</button>
       <a class="btn-ghost" href="games.html">다른 미니게임 보러 가기</a>
     </div>
@@ -808,6 +809,27 @@ paintBest();
 initBoard();
 render();
 setView("intro");
+})();
+</script>
+<script src="share.js"></script>
+<script>
+/* 기록 이미지: 결과 화면의 글자를 그대로 카드에 담아 공유해요. */
+(function(){
+  var b = document.getElementById("btn-shareimg");
+  if (!b || !window.DeskShare) return;
+  b.addEventListener("click", function(){
+    var tx = function(id){ var e = document.getElementById(id); return e ? e.textContent.trim() : ""; };
+    DeskShare.shareImage({
+      btn: b, filename: "짝맞추기_기록.png", title: "오피스 짝맞추기 · deskfine",
+      text: "오피스 짝맞추기 " + tx("resScore") + ". 너는 몇 초 걸려? deskfine.com/match.html",
+      card: {
+        kicker: "오피스 짝맞추기 · " + tx("resStamp"), title: tx("resTitle"), sub: tx("resDesc"),
+        rows: [["최종 점수", tx("resScore")], ["정리한 짝", tx("resPairs")], ["걸린 시간", tx("resTime")], ["최고 기록", tx("resBestScore")]],
+        foot: "같은 판 도전: deskfine.com/match.html", bg: "#f4b8c8"
+      },
+      meta: { game: "office_match", content_type: "match_image", item_id: "office_match" }
+    });
+  });
 })();
 </script>
 <script src="lang.js" defer></script></body>
