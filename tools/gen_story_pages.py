@@ -11,6 +11,10 @@
 - 페이지 설명(desc)과 본문 뒤 한 줄(tip)은 아래 DESC / TIP 에서 읽는다.
   새 글을 넣을 때 여기에 한 줄씩 추가하면 된다.
 - 사이트맵(sitemap.xml)의 stories/<슬러그>.html 항목도 함께 맞춘다.
+- 글에 "picks": [{"name": 상품명, "line": 한 줄, "check": 고르는 기준}] 이 있으면
+  본문 뒤에 "이 글에 나온 물건" 상자를 붙인다. 상품명은 links.json 에 있는 것만 쓰고
+  (없으면 멈춘다), 링크는 쿠팡 파트너스 제휴 링크라는 안내를 제목 아래와 상자 안에 둔다.
+  picks 가 있는 글은 TIP 한 줄이 없어도 된다.
 """
 import html
 import json
@@ -23,6 +27,22 @@ TODAY = "2026-12-17"
 
 # 슬러그별 페이지 설명 (검색 결과에 보이는 한두 줄)
 DESC = {
+    "year-end-desk-reset":
+        "서랍 첫 칸을 쏟는 데서 시작하는 연말 책상 정리. 안 쓴 물건은 상자에 모으고, 키보드 틈을 비우고, 새 달력엔 아는 날짜부터 적는다.",
+    "winter-office-dry-eyes":
+        "히터 바람이 얼굴로 오면 눈도 입술도 금방 마른다. 의자를 옮기고, 텀블러를 두고, 점심시간엔 눈을 데운다. 겨울 사무실 건조함 챙기는 순서.",
+    "meeting-sleepy-defense":
+        "회의는 길고 조명은 밝고 커피는 이미 식었다. 졸음이 오는 건 의지 문제가 아니라 환경 문제라서, 자리에서 바꿀 수 있는 것부터.",
+    "cold-feet-office-order":
+        "손은 장갑으로 버틸 수 있지만 발은 다르다. 사무실에서 발이 시릴 때, 히터를 켜기 전에 확인할 세 가지 순서.",
+    "solo-lunch-without-awkward":
+        "같이 먹을 사람이 없어서가 아니라 오늘은 혼자 먹고 싶어서. 혼밥이 어색해지는 지점은 대개 식당 문 앞에서부터.",
+    "annual-leave-without-guilt":
+        "연차 사유는 짧게, 날짜는 구체적으로. 눈치가 커지는 이유는 사유가 아니라 갑작스러움입니다. 연차를 덜 눈치 보고 쓰는 순서.",
+    "skip-company-dinner-naturally":
+        "회식에서 빠지는 말은 두 문장을 넘기지 않는 게 좋아요. 1차만 참석하기부터 미리 말하는 타이밍까지, 자연스럽게 빠지는 법.",
+    "warm-winter-office-desk":
+        "히터 주변 30센티미터 비우기부터 무릎담요·머그워머 놓을 자리까지. 겨울 사무실 책상을 따뜻하고 안전하게 정리하는 순서.",
     "winter-desk-by-temperature":
         "히터 아래는 여름, 창가 자리는 한겨울. 온열매트부터 발토시까지, 손끝이 굳지 않는 12월 사무실 책상 세팅법.",
     "monitor-brightness-eye-distance":
@@ -51,6 +71,24 @@ DESC = {
 
 # 본문 뒤에 붙는 한 줄. (앞 문장, 링크 글자, 링크 주소, 뒤 문장)
 TIP = {
+    "meeting-sleepy-defense":
+        ("회의가 끝나고 머리를 식히고 싶다면 ",
+         "미니게임", "../games.html", "에서 삼 분만 놀고 돌아오세요."),
+    "cold-feet-office-order":
+        ("무릎담요나 발토시처럼 발을 데워 주는 물건은 ",
+         "데스크 상점", "../shop.html", "에서 모아 두었어요."),
+    "solo-lunch-without-awkward":
+        ("점심시간에 시간이 조금 남는다면 ",
+         "자리 맞추기", "../desk/", "에서 점심 책상 한 판을 해 보세요."),
+    "annual-leave-without-guilt":
+        ("연차 낸 날 회사 생각이 따라오면 ",
+         "직장인 생존기", "../game.html", "가 한 판 있어요."),
+    "skip-company-dinner-naturally":
+        ("회식 대신 집으로 가는 길이 조금 심심하다면 ",
+         "미니게임", "../games.html", " 한 판으로 하루를 마무리할 수 있어요."),
+    "warm-winter-office-desk":
+        ("무릎담요나 머그워머 같은 겨울 소품은 ",
+         "데스크 상점", "../shop.html", "에서 모아 두었어요."),
     "winter-desk-by-temperature":
         ("손이 시린 쪽에 둘 담요나 머그워머 같은 겨울 소품은 ",
          "데스크 상점", "../shop.html", "에 모여 있어요."),
@@ -135,6 +173,16 @@ HEAD = """<!DOCTYPE html><html lang="ko"><head>
 .pnav a{{flex:1 1 220px;text-decoration:none;background:#fff;border:3px solid var(--line);border-radius:14px;padding:10px 16px;box-shadow:4px 4px 0 var(--line);font-weight:900;font-size:14px;word-break:keep-all}}
 .pnav a small{{display:block;color:var(--sub);font-weight:700;font-size:11.5px;margin-bottom:2px}}
 .pnav a.next{{text-align:right}}
+.post .aff{{margin:-6px 0 14px;font-size:12.5px;font-weight:800;color:#54545c}}
+.picks{{margin-top:22px;padding:16px 18px 14px;background:#FFFBEA;border:2.5px solid var(--line);border-radius:14px}}
+.picks h2{{font-size:16px;margin:0 0 10px;font-weight:900}}
+.picks ul{{list-style:none;margin:0;padding:0}}
+.picks li{{padding:10px 0;border-top:2px dashed #d9d3bf;font-size:14.5px;line-height:1.65;word-break:keep-all}}
+.picks li:first-child{{border-top:0;padding-top:0}}
+.picks li b{{font-weight:900}}
+.picks li .ck{{display:block;font-size:13px;color:#4a4a52;font-weight:700}}
+.picks li a{{display:inline-block;margin-top:4px;font-size:12px;font-weight:900;background:var(--pk);color:#fff;border:2px solid var(--line);border-radius:6px;padding:0 8px;text-decoration:none}}
+.picks .disc{{margin:10px 0 0;font-size:12.5px}}
 .ix{{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}}
 .ix a{{display:block;text-decoration:none;color:var(--ink);border:3px solid var(--line);border-radius:16px;padding:14px 18px;box-shadow:5px 5px 0 var(--line);font-weight:900;word-break:keep-all}}
 .ix a span{{display:block;font-size:12.5px;font-weight:700;color:#3b3b42;margin-top:4px}}
@@ -200,6 +248,7 @@ def slugify(title):
 def main():
     path = os.path.join(ROOT, "stories.json")
     stories = json.load(open(path, encoding="utf-8"))
+    links = json.load(open(os.path.join(ROOT, "links.json"), encoding="utf-8"))
     out_dir = os.path.join(ROOT, "stories")
     os.makedirs(out_dir, exist_ok=True)
 
@@ -212,6 +261,7 @@ def main():
         slug = s.get("slug") or slugify(s["title"])
         url = "%s/stories/%s.html" % (SITE, slug)
         img = SITE + "/og-cover.png"
+        modified = max(TODAY, s["date"])
         date = s["date"]
         date_ko = "%s.%s.%s" % (date[0:4], date[5:7], date[8:10])
         section = s.get("tag") or "직장인 일기"
@@ -226,7 +276,7 @@ def main():
                     "headline": s["title"],
                     "description": desc,
                     "datePublished": date,
-                    "dateModified": TODAY,
+                    "dateModified": modified,
                     "inLanguage": "ko",
                     "articleSection": section,
                     "author": {"@type": "Organization", "name": s.get("sig", "deskfine")},
@@ -257,13 +307,27 @@ def main():
         meta_html = " · ".join(meta)
         body.append('<div class="pm"><b>%s</b><span>%s</span></div>' % (esc(section), esc(meta_html)))
         body.append("<h1>%s</h1>" % esc(s["title"]))
+        picks = s.get("picks") or []
+        if picks:
+            body.append('<p class="aff">이 글에는 쿠팡 파트너스 제휴 링크가 있어요.</p>')
         body.append('<div class="bd">')
         for p in paragraphs(s["body"]):
             body.append("<p>%s</p>" % esc(p))
         body.append("</div>")
         body.append('<p class="sig">- %s</p>' % esc(s.get("sig", "deskfine 직장인 일기")))
-        pre, label, href, post = TIP[slug]
-        body.append('<p class="tip">%s<a href="%s">%s</a>%s</p>' % (pre, href, esc(label), post))
+        if picks:
+            body.append('<section class="picks"><h2>이 글에 나온 물건</h2><ul>')
+            for pk in picks:
+                u = links.get(pk["name"])
+                if not (isinstance(u, str) and u.startswith("https://")):
+                    raise SystemExit("links.json 에 없는 상품: %s (%s)" % (pk["name"], slug))
+                body.append('<li><b>%s</b> %s<span class="ck">고르는 기준: %s</span>'
+                            '<a href="%s" target="_blank" rel="noopener nofollow sponsored">쿠팡에서 보기 →</a></li>'
+                            % (esc(pk["name"]), esc(pk["line"]), esc(pk["check"]), esc(u)))
+            body.append('</ul><p class="disc">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p></section>')
+        if slug in TIP:
+            pre, label, href, post = TIP[slug]
+            body.append('<p class="tip">%s<a href="%s">%s</a>%s</p>' % (pre, href, esc(label), post))
         body.append("</article>")
         # 이전 / 다음 글
         body.append('<nav class="pnav">')
@@ -283,18 +347,18 @@ def main():
         body.append("</div></div>")
         body.append(FOOT)
         open(os.path.join(out_dir, slug + ".html"), "w", encoding="utf-8").write("\n".join(body))
-        made.append((slug, s["title"], url))
+        made.append((slug, s["title"], url, modified))
 
     # sitemap.xml: 기존 stories/<슬러그>.html 항목을 지우고 새로 넣는다
     sp = os.path.join(ROOT, "sitemap.xml")
     xml = open(sp, encoding="utf-8").read()
     xml = re.sub(r'\n  <url>\n    <loc>%s/stories/[^<]+</loc>.*?</url>' % re.escape(SITE), "", xml, flags=re.S)
     block = []
-    for slug, title, url in made:
-        block.append("  <url>\n    <loc>%s</loc>\n    <lastmod>%s</lastmod>\n    <changefreq>monthly</changefreq>\n    <priority>0.6</priority>\n  </url>" % (url, TODAY))
+    for slug, title, url, modified in made:
+        block.append("  <url>\n    <loc>%s</loc>\n    <lastmod>%s</lastmod>\n    <changefreq>monthly</changefreq>\n    <priority>0.6</priority>\n  </url>" % (url, modified))
     xml = xml.replace("</urlset>", "\n".join(block) + "\n</urlset>")
     xml = re.sub(r'(<loc>%s/stories\.html</loc>\s*<lastmod>)[^<]+' % re.escape(SITE),
-                 r'\g<1>' + TODAY, xml)
+                 r'\g<1>' + max(m[3] for m in made), xml)
     open(sp, "w", encoding="utf-8").write(xml)
     print("이야기 정적 페이지 %d개 생성: %s" % (len(made), ", ".join(m[0] for m in made)))
 
