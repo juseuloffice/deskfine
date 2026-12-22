@@ -9,6 +9,10 @@
 <title>펭귄 대모험 · deskfine</title>
 <link rel="stylesheet" href="site.css">
 <link rel="canonical" href="https://www.deskfine.com/penguin.html">
+<link rel="alternate" hreflang="ko" href="https://www.deskfine.com/penguin.html">
+<link rel="alternate" hreflang="en" href="https://www.deskfine.com/en/penguin.html">
+<link rel="alternate" hreflang="ja" href="https://www.deskfine.com/ja/penguin.html">
+<link rel="alternate" hreflang="x-default" href="https://www.deskfine.com/penguin.html">
 <meta name="description" content="제한 시간 안에 얼음 구멍과 물범을 피해 남극 기지 1000m까지 달리는 펭귄 대모험. 물고기 +100점, 깃발 +200점과 가속. 60초 안에 완주하면 돼요.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="deskfine">
@@ -20,6 +24,7 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="펭귄 대모험, 얼음 구멍과 물범을 피해 남극 기지까지 · deskfine">
 <meta property="og:locale" content="ko_KR">
+<meta property="og:locale:alternate" content="en_US"><meta property="og:locale:alternate" content="ja_JP">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="펭귄 대모험 · deskfine">
 <meta name="twitter:description" content="제한 시간 안에 얼음 구멍과 물범을 피해 남극 기지 1000m까지 달리는 펭귄 대모험.">
@@ -46,12 +51,26 @@ body.pg{
   -webkit-tap-highlight-color:transparent;
 }
 .pg-shell{width:100%;max-width:560px;height:100%;min-height:0;display:flex;flex-direction:column;gap:8px}
-.pg-top{flex:none;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 10px;background:#fff;border:3px solid var(--line);border-radius:14px;box-shadow:4px 4px 0 var(--line)}
+.pg-top{position:relative;z-index:20;flex:none;display:flex;align-items:center;gap:8px;padding:6px 10px;background:#fff;border:3px solid var(--line);border-radius:14px;box-shadow:4px 4px 0 var(--line)}
 .pg-top .logo img{display:block;height:32px;width:auto}
-.pg-nav{display:flex;gap:6px;min-width:0}
+.pg-nav{display:flex;gap:6px;min-width:0;margin-left:auto}
 .pg-nav a{border:2.5px solid var(--line);border-radius:99px;padding:2px 12px;font-size:12.5px;font-weight:900;line-height:1.5;text-decoration:none;background:#fff;color:var(--ink);box-shadow:2px 2px 0 var(--line);white-space:nowrap}
 .pg-nav a:hover{transform:translate(-1px,-1px);box-shadow:3px 3px 0 var(--line)}
 .pg-nav a.on{background:var(--ink);color:#fff;box-shadow:2px 2px 0 var(--pk)}
+/* 언어 선택(지구본 드롭다운) — 사이트 공통 details.lang 양식을 미니게임 상단 바에 맞춰 축약 */
+.pg-lang{position:relative;flex:none;font-size:12.5px;font-weight:900;line-height:1.5}
+.pg-lang summary{display:inline-flex;align-items:center;gap:4px;padding:2px 9px;border:2.5px solid var(--line);border-radius:99px;background:#fff;box-shadow:2px 2px 0 var(--line);color:var(--ink);cursor:pointer;list-style:none;white-space:nowrap;-webkit-user-select:none;user-select:none}
+.pg-lang summary::-webkit-details-marker{display:none}
+.pg-lang summary:hover,.pg-lang[open] summary{background:#eccf56}
+.pg-lang summary:focus-visible{outline:3px solid #63c3e1;outline-offset:2px}
+.pg-lang svg{display:block;flex:none}
+.pg-lang .caret{transition:transform .15s}
+.pg-lang[open] .caret{transform:rotate(180deg)}
+.pg-lang .lang-menu{position:absolute;right:0;top:calc(100% + 8px);z-index:60;min-width:148px;padding:6px;background:#fff;border:3px solid var(--line);border-radius:14px;box-shadow:4px 4px 0 var(--line)}
+.pg-lang .lang-menu a{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:40px;padding:0 12px;border-radius:9px;color:var(--ink);text-decoration:none;font-size:14px;font-weight:800}
+.pg-lang .lang-menu a:hover{background:#fff1b8}
+.pg-lang .lang-menu a[aria-current]{background:var(--ink);color:#fff}
+.pg-lang .lang-menu a[aria-current]::after{content:"✓";font-weight:900}
 
 .pg-cab{
   position:relative;flex:1;min-height:0;width:100%;display:flex;flex-direction:column;overflow:hidden;
@@ -71,7 +90,7 @@ body.pg{
 }
 .hud-group{display:flex;align-items:center;gap:10px}
 .stat{display:flex;flex-direction:column;line-height:1.15}
-.stat small{font-size:10px;color:var(--muted);font-weight:600}
+.stat small{font-size:10px;color:var(--muted);font-weight:600;white-space:nowrap}
 .stat b{font-size:15px;font-variant-numeric:tabular-nums}
 .stat b.time{color:var(--accent)}
 .stat b.dist{color:var(--cyan)}
@@ -99,9 +118,10 @@ canvas#game{width:100%;height:100%;display:block;touch-action:none}
 .pg-card h1{margin:0 0 6px;font-size:22px;letter-spacing:-.3px;line-height:1.3}
 .pg-card .sub{margin:0 0 12px;font-size:13.5px;color:var(--muted);line-height:1.45}
 .legend-row{
-  display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:12px;
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px;margin-bottom:12px;
   font-size:12.5px;text-align:left;background:rgba(0,0,0,.18);padding:10px;border-radius:10px;
 }
+.legend-row>div{white-space:nowrap;word-break:keep-all;min-width:0}
 .best-box{
   display:flex;justify-content:space-around;gap:8px;margin-bottom:12px;
   padding:8px;border-radius:10px;background:rgba(255,183,3,.12);
@@ -153,9 +173,18 @@ canvas#game{width:100%;height:100%;display:block;touch-action:none}
   .pg-btn-main{min-height:42px}
   .pg-btn-sub{min-height:38px}
 }
+/* 좁은 화면: 안내 문구는 한 줄씩 세로로 쌓고, 상단 바는 로고·메뉴·언어 선택이 한 줄에 들어가게 줄인다 */
+@media (max-width:440px){
+  .legend-row{grid-template-columns:1fr;gap:5px}
+}
 @media (max-width:360px){
-  .pg-top .logo img{height:27px}
-  .pg-nav a{padding:2px 9px;font-size:12px}
+  .pg-top{gap:5px;padding:5px 8px}
+  .pg-top .logo img{height:26px}
+  .pg-nav{gap:4px}
+  .pg-nav a{padding:2px 8px;font-size:11.5px}
+  .pg-lang{font-size:11.5px}
+  .pg-lang summary{padding:2px 7px;gap:3px}
+  .pg-lang .lang-menu{min-width:132px}
 }
 </style>
 </head>
@@ -167,6 +196,7 @@ canvas#game{width:100%;height:100%;display:block;touch-action:none}
       <a href="index.html">홈</a>
       <a href="games.html" class="on">미니게임</a>
     </nav>
+    <details class="lang pg-lang"><summary aria-label="언어 선택: 한국어"><svg class="globe" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5c2.8 2.9 4.2 6 4.2 9.5s-1.4 6.6-4.2 9.5c-2.8-2.9-4.2-6-4.2-9.5s1.4-6.6 4.2-9.5z"/></svg><span>KO</span><svg class="caret" width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M2 4.2l4 4 4-4"/></svg></summary><div class="lang-menu"><a href="penguin.html" hreflang="ko" lang="ko" aria-current="true">한국어</a><a href="en/penguin.html" hreflang="en" lang="en">English</a><a href="ja/penguin.html" hreflang="ja" lang="ja">日本語</a></div></details>
   </header>
 
   <div class="pg-cab">
@@ -191,7 +221,7 @@ canvas#game{width:100%;height:100%;display:block;touch-action:none}
           <p class="sub">제한 시간 안에 얼음 구멍과 물범을 피해<br>남극 기지(1000m)까지 달려가세요!</p>
           <div class="legend-row">
             <div>🕳️ 얼음 구멍 · 점프</div>
-            <div>🦭 물범 · 피하거나 점프</div>
+            <div>🦭 물범 · 회피·점프</div>
             <div>🐟 물고기 · +100점</div>
             <div>🚩 깃발 · +200 · 가속</div>
           </div>
@@ -675,5 +705,6 @@ $('btnNext').addEventListener('click',()=>startStage(stage+1,true));
 $('btnRetry').addEventListener('click',()=>startStage(1,false));
 })();
 </script>
+<script src="lang.js" defer></script>
 </body>
 </html>
