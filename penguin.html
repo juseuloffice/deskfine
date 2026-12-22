@@ -139,6 +139,7 @@ canvas#game{width:100%;height:100%;display:block;touch-action:none}
 }
 .pg-more{display:inline-block;margin-top:12px;color:var(--muted);font-size:12.5px;font-weight:700;text-decoration:underline;text-underline-offset:2px}
 .pg-more:hover{color:var(--ink)}
+.gesture-hint{margin:-6px 0 12px;font-size:11.5px;line-height:1.4;color:var(--cyan);font-weight:600}
 .controls{
   flex:none;width:100%;padding:8px 10px 10px;
   display:grid;grid-template-columns:1fr 1fr 1.25fr;gap:8px;
@@ -170,6 +171,7 @@ canvas#game{width:100%;height:100%;display:block;touch-action:none}
   .pg-card .sub{font-size:12.5px;margin-bottom:8px}
   .legend-row{gap:4px 6px;padding:8px;margin-bottom:8px;font-size:11.5px}
   .best-box{margin-bottom:8px;padding:6px;font-size:11.5px}
+  .gesture-hint{margin:-4px 0 8px;font-size:11px}
   .pg-btn-main{min-height:42px}
   .pg-btn-sub{min-height:38px}
 }
@@ -225,6 +227,7 @@ canvas#game{width:100%;height:100%;display:block;touch-action:none}
             <div>🐟 물고기 · +100점</div>
             <div>🚩 깃발 · +200 · 가속</div>
           </div>
+          <p class="gesture-hint">📱 스와이프: 좌우 이동 · 더블탭: 점프</p>
           <div class="best-box">
             <span id="bestScoreTxt">최고 0점</span>
             <span id="bestTimeTxt">최단 --.-초</span>
@@ -699,6 +702,43 @@ window.addEventListener('keyup',e=>{
   if(e.code==='ArrowLeft'||e.code==='KeyA') keys.left=false;
   if(e.code==='ArrowRight'||e.code==='KeyD') keys.right=false;
 });
+
+// 모바일 캔버스 제스처: 좌우 드래그(스와이프) 이동 + 더블탭 점프
+let dragActive=false, dragMoved=false, dragStartX=0, dragLastX=0, dragStartY=0, dragStartT=0, lastTapT=0;
+cv.addEventListener('pointerdown',e=>{
+  if(state!=='play') return;
+  dragActive=true; dragMoved=false;
+  dragStartX=dragLastX=e.clientX; dragStartY=e.clientY;
+  dragStartT=performance.now();
+  try{ cv.setPointerCapture(e.pointerId); }catch(_){}
+});
+cv.addEventListener('pointermove',e=>{
+  if(!dragActive||state!=='play') return;
+  const dx=e.clientX-dragLastX;
+  const totalDist=Math.hypot(e.clientX-dragStartX,e.clientY-dragStartY);
+  if(totalDist>10) dragMoved=true;
+  if(dragMoved){
+    px=Math.max(-0.92,Math.min(0.92,px+(dx/Math.max(180,W*0.42))*1.15));
+    pv=(dx*0.08);
+    dragLastX=e.clientX;
+  }
+});
+function endCanvasDrag(e){
+  if(!dragActive) return;
+  dragActive=false;
+  const now=performance.now();
+  if(!dragMoved && now-dragStartT<260){
+    if(now-lastTapT<330){
+      doJump();
+      lastTapT=0;
+    }else{
+      lastTapT=now;
+    }
+  }
+  try{ cv.releasePointerCapture(e.pointerId); }catch(_){}
+}
+cv.addEventListener('pointerup',endCanvasDrag);
+cv.addEventListener('pointercancel',endCanvasDrag);
 
 $('btnStart').addEventListener('click',()=>startStage(1,false));
 $('btnNext').addEventListener('click',()=>startStage(stage+1,true));
