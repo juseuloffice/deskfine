@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="google-adsense-account" content="ca-pub-3280019622538809">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3280019622538809" crossorigin="anonymous"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<link rel="icon" href="../favicon.png?v=20261208">
+<title>Penguin Run · deskfine</title>
+<link rel="stylesheet" href="../site.css">
+<link rel="canonical" href="https://www.deskfine.com/en/penguin.html">
+<link rel="alternate" hreflang="ko" href="https://www.deskfine.com/penguin.html">
+<link rel="alternate" hreflang="en" href="https://www.deskfine.com/en/penguin.html">
+<link rel="alternate" hreflang="ja" href="https://www.deskfine.com/ja/penguin.html">
+<link rel="alternate" hreflang="x-default" href="https://www.deskfine.com/penguin.html">
+<meta name="description" content="Dodge ice holes and seals and race 1000m to the Antarctic base in Penguin Run. Fish for +100 points, flags for +200 and a speed boost. Finish within 60 seconds.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="deskfine">
+<meta property="og:title" content="Penguin Run · deskfine">
+<meta property="og:description" content="Dodge ice holes and seals and race 1000m to the Antarctic base in Penguin Run. Fish for +100 points, flags for +200 and a speed boost.">
+<meta property="og:url" content="https://www.deskfine.com/en/penguin.html">
+<meta property="og:image" content="https://www.deskfine.com/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Penguin Run — dodge ice holes and seals to reach the Antarctic base · deskfine">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="ko_KR"><meta property="og:locale:alternate" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Penguin Run · deskfine">
+<meta name="twitter:description" content="Dodge ice holes and seals and race 1000m to the Antarctic base in Penguin Run.">
+<meta name="twitter:image" content="https://www.deskfine.com/og-cover.png">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"VideoGame","name":"Penguin Run","url":"https://www.deskfine.com/en/penguin.html","description":"A running mini game: dodge ice holes and seals and race 1000m to the Antarctic base. Fish +100 points, flags +200 points and a speed boost.","image":"https://www.deskfine.com/og-cover.png","inLanguage":"en","genre":["Action","Casual"],"gamePlatform":"Web browser","applicationCategory":"Game","playMode":"SinglePlayer","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"isPartOf":{"@type":"WebSite","name":"deskfine","url":"https://www.deskfine.com/"},"publisher":{"@type":"Organization","name":"deskfine","url":"https://www.deskfine.com/"}}
+</script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-6Q23JJHGC8"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-6Q23JJHGC8');
+</script>
+<style>
+/* Penguin Run page style — layered over site.css and scoped so it does not clash with other pages */
+html{height:100%}
+body.pg{
+  margin:0;height:100vh;height:100dvh;overflow:hidden;overscroll-behavior:none;
+  padding:calc(10px + env(safe-area-inset-top)) 12px calc(10px + env(safe-area-inset-bottom));
+  display:flex;justify-content:center;
+  -webkit-tap-highlight-color:transparent;
+}
+.pg-shell{width:100%;max-width:560px;height:100%;min-height:0;display:flex;flex-direction:column;gap:8px}
+.pg-top{position:relative;z-index:20;flex:none;display:flex;align-items:center;gap:8px;padding:6px 10px;background:#fff;border:3px solid var(--line);border-radius:14px;box-shadow:4px 4px 0 var(--line)}
+.pg-top .logo img{display:block;height:32px;width:auto}
+.pg-nav{display:flex;gap:6px;min-width:0;margin-left:auto}
+.pg-nav a{border:2.5px solid var(--line);border-radius:99px;padding:2px 12px;font-size:12.5px;font-weight:900;line-height:1.5;text-decoration:none;background:#fff;color:var(--ink);box-shadow:2px 2px 0 var(--line);white-space:nowrap}
+.pg-nav a:hover{transform:translate(-1px,-1px);box-shadow:3px 3px 0 var(--line)}
+.pg-nav a.on{background:var(--ink);color:#fff;box-shadow:2px 2px 0 var(--pk)}
+/* Language picker (globe dropdown) — the shared details.lang pattern, sized for the mini game top bar */
+.pg-lang{position:relative;flex:none;font-size:12.5px;font-weight:900;line-height:1.5}
+.pg-lang summary{display:inline-flex;align-items:center;gap:4px;padding:2px 9px;border:2.5px solid var(--line);border-radius:99px;background:#fff;box-shadow:2px 2px 0 var(--line);color:var(--ink);cursor:pointer;list-style:none;white-space:nowrap;-webkit-user-select:none;user-select:none}
+.pg-lang summary::-webkit-details-marker{display:none}
+.pg-lang summary:hover,.pg-lang[open] summary{background:#eccf56}
+.pg-lang summary:focus-visible{outline:3px solid #63c3e1;outline-offset:2px}
+.pg-lang svg{display:block;flex:none}
+.pg-lang .caret{transition:transform .15s}
+.pg-lang[open] .caret{transform:rotate(180deg)}
+.pg-lang .lang-menu{position:absolute;right:0;top:calc(100% + 8px);z-index:60;min-width:148px;padding:6px;background:#fff;border:3px solid var(--line);border-radius:14px;box-shadow:4px 4px 0 var(--line)}
+.pg-lang .lang-menu a{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:40px;padding:0 12px;border-radius:9px;color:var(--ink);text-decoration:none;font-size:14px;font-weight:800}
+.pg-lang .lang-menu a:hover{background:#fff1b8}
+.pg-lang .lang-menu a[aria-current]{background:var(--ink);color:#fff}
+.pg-lang .lang-menu a[aria-current]::after{content:"✓";font-weight:900}
+
+.pg-cab{
+  position:relative;flex:1;min-height:0;width:100%;display:flex;flex-direction:column;overflow:hidden;
+  border:3px solid var(--line);border-radius:20px;box-shadow:6px 6px 0 var(--line);
+  background:#0d2238;color:#f4f9ff;line-height:1.35;
+  font-family:"Segoe UI","Helvetica Neue",Arial,"Malgun Gothic",sans-serif;
+  --bg:#0d2238;--panel:#13314f;--ink:#f4f9ff;--muted:#a9c8e5;
+  --accent:#ffb703;--cyan:#66d9ff;--red:#ff5d6c;--btn:#1b446c;
+  user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;
+}
+.pg-cab *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+.hud{
+  flex:none;width:100%;padding:7px 10px 6px;
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  background:rgba(10,27,45,.92);border-bottom:1px solid rgba(255,255,255,.12);
+  font-size:13px;font-weight:700;z-index:5;
+}
+.hud-group{display:flex;align-items:center;gap:10px}
+.stat{display:flex;flex-direction:column;line-height:1.15}
+.stat small{font-size:10px;color:var(--muted);font-weight:600;white-space:nowrap}
+.stat b{font-size:15px;font-variant-numeric:tabular-nums}
+.stat b.time{color:var(--accent)}
+.stat b.dist{color:var(--cyan)}
+.mute-btn{
+  min-width:38px;min-height:38px;padding:0;border-radius:10px;
+  border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.08);
+  color:var(--ink);font-size:17px;cursor:pointer;
+}
+.stage-wrap{
+  position:relative;flex:1;width:100%;min-height:0;
+  display:flex;align-items:center;justify-content:center;overflow:hidden;
+}
+canvas#game{width:100%;height:100%;display:block;touch-action:none}
+.pg-overlay{
+  position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;
+  background:rgba(9,24,40,.72);backdrop-filter:blur(3px);padding:14px;text-align:center;z-index:10;
+  overflow-y:auto;overscroll-behavior:contain;
+}
+.pg-overlay.hidden{display:none}
+.pg-card{
+  background:var(--panel);border:1px solid rgba(255,255,255,.18);border-radius:18px;
+  padding:18px 20px;width:min(92%,340px);box-shadow:0 12px 32px rgba(0,0,0,.4);
+  flex:none;margin:auto;
+}
+.pg-card h1{margin:0 0 6px;font-size:22px;letter-spacing:-.3px;line-height:1.3}
+.pg-card .sub{margin:0 0 12px;font-size:13.5px;color:var(--muted);line-height:1.45}
+.legend-row{
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px;margin-bottom:12px;
+  font-size:12.5px;text-align:left;background:rgba(0,0,0,.18);padding:10px;border-radius:10px;
+}
+.legend-row>div{white-space:nowrap;word-break:keep-all;min-width:0}
+.best-box{
+  display:flex;justify-content:space-around;gap:8px;margin-bottom:12px;
+  padding:8px;border-radius:10px;background:rgba(255,183,3,.12);
+  font-size:12.5px;color:var(--accent);font-weight:700;
+}
+.pg-btn-main{
+  width:100%;min-height:48px;border:none;border-radius:12px;
+  background:var(--accent);color:#1d1600;font-size:16px;font-weight:800;cursor:pointer;font-family:inherit;
+}
+.pg-btn-main:active{transform:scale(.97)}
+.pg-btn-sub{
+  width:100%;min-height:42px;margin-top:8px;border-radius:12px;
+  border:1px solid rgba(255,255,255,.22);background:transparent;
+  color:var(--ink);font-size:14px;font-weight:700;cursor:pointer;font-family:inherit;
+}
+.pg-more{display:inline-block;margin-top:12px;color:var(--muted);font-size:12.5px;font-weight:700;text-decoration:underline;text-underline-offset:2px}
+.pg-more:hover{color:var(--ink)}
+.controls{
+  flex:none;width:100%;padding:8px 10px 10px;
+  display:grid;grid-template-columns:1fr 1fr 1.25fr;gap:8px;
+  background:rgba(10,27,45,.95);border-top:1px solid rgba(255,255,255,.1);
+  z-index:5;
+}
+.ctrl{
+  min-height:56px;padding:4px 6px;border-radius:14px;border:1px solid rgba(255,255,255,.2);
+  background:var(--btn);color:var(--ink);font-size:20px;font-weight:800;font-family:inherit;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;
+  cursor:pointer;touch-action:none;
+}
+.ctrl small{font-size:11px;color:var(--muted);font-weight:600}
+.ctrl.jump{background:var(--accent);color:#1d1600;border-color:#ffd166}
+.ctrl.jump small{color:#4a3700}
+.ctrl.pressed{transform:scale(.95);filter:brightness(1.16)}
+
+/* Keep the card and buttons from clipping on short screens (landscape, small windows) */
+@media (max-height:560px){
+  .pg-top{padding:4px 8px}
+  .pg-top .logo img{height:26px}
+  .hud{padding:5px 8px 4px}
+  .mute-btn{min-width:34px;min-height:34px;font-size:15px}
+  .controls{padding:6px 8px 8px;gap:6px}
+  .ctrl{min-height:48px;font-size:18px}
+  .pg-overlay{padding:8px}
+  .pg-card{padding:14px 16px}
+  .pg-card h1{font-size:19px}
+  .pg-card .sub{font-size:12.5px;margin-bottom:8px}
+  .legend-row{gap:4px 6px;padding:8px;margin-bottom:8px;font-size:11.5px}
+  .best-box{margin-bottom:8px;padding:6px;font-size:11.5px}
+  .pg-btn-main{min-height:42px}
+  .pg-btn-sub{min-height:38px}
+}
+/* Narrow screens: stack the legend one item per line and compact the top bar so logo, menu and language fit in one row */
+@media (max-width:440px){
+  .legend-row{grid-template-columns:1fr;gap:5px}
+}
+@media (max-width:360px){
+  .pg-top{gap:5px;padding:5px 8px}
+  .pg-top .logo img{height:26px}
+  .pg-nav{gap:4px}
+  .pg-nav a{padding:2px 8px;font-size:11.5px}
+  .pg-lang{font-size:11.5px}
+  .pg-lang summary{padding:2px 7px;gap:3px}
+  .pg-lang .lang-menu{min-width:132px}
+}
+</style>
+</head>
+<body class="pg">
+<div class="pg-shell">
+  <header class="pg-top">
+    <a class="logo" href="index.html" aria-label="deskfine home"><img src="../logo.png" alt="deskfine" height="44"></a>
+    <nav class="pg-nav" aria-label="Site menu">
+      <a href="index.html">Home</a>
+      <a href="games.html" class="on">Mini Games</a>
+    </nav>
+    <details class="lang pg-lang"><summary aria-label="Language: English"><svg class="globe" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5c2.8 2.9 4.2 6 4.2 9.5s-1.4 6.6-4.2 9.5c-2.8-2.9-4.2-6-4.2-9.5s1.4-6.6 4.2-9.5z"/></svg><span>EN</span><svg class="caret" width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M2 4.2l4 4 4-4"/></svg></summary><div class="lang-menu"><a href="../penguin.html" hreflang="ko" lang="ko">한국어</a><a href="penguin.html" hreflang="en" lang="en" aria-current="true">English</a><a href="../ja/penguin.html" hreflang="ja" lang="ja">日本語</a></div></details>
+  </header>
+
+  <div class="pg-cab">
+    <div class="hud">
+      <div class="hud-group">
+        <div class="stat"><small>STAGE</small><b id="hStage">1</b></div>
+        <div class="stat"><small>SCORE</small><b id="hScore">0</b></div>
+        <div class="stat"><small>Distance left</small><b class="dist" id="hDist">1000m</b></div>
+      </div>
+      <div class="hud-group">
+        <div class="stat" style="text-align:right"><small>TIME</small><b class="time" id="hTime">60.0</b></div>
+        <button type="button" class="mute-btn" id="btnMute" aria-label="Toggle sound">🔊</button>
+      </div>
+    </div>
+
+    <main class="stage-wrap">
+      <canvas id="game" aria-label="Penguin Run game screen"></canvas>
+
+      <div class="pg-overlay" id="ovStart">
+        <div class="pg-card">
+          <h1>🐧 Penguin Run</h1>
+          <p class="sub">Dodge ice holes and seals and race to the<br>Antarctic base (1000m) before time runs out!</p>
+          <div class="legend-row">
+            <div>🕳️ Ice hole · Jump</div>
+            <div>🦭 Seal · Dodge / jump</div>
+            <div>🐟 Fish · +100 pts</div>
+            <div>🚩 Flag · +200 · Boost</div>
+          </div>
+          <div class="best-box">
+            <span id="bestScoreTxt">Best 0 pts</span>
+            <span id="bestTimeTxt">Best time --.-s</span>
+          </div>
+          <button type="button" class="pg-btn-main" id="btnStart">Start the run!</button>
+          <a class="pg-more" href="games.html">See other mini games</a>
+        </div>
+      </div>
+
+      <div class="pg-overlay hidden" id="ovEnd">
+        <div class="pg-card">
+          <h1 id="endTitle">🏁 Base reached!</h1>
+          <p class="sub" id="endSub"></p>
+          <div class="best-box">
+            <span id="endScoreTxt">0 pts</span>
+            <span id="endTimeTxt">--.-s</span>
+          </div>
+          <button type="button" class="pg-btn-main" id="btnNext">Next stage</button>
+          <button type="button" class="pg-btn-sub" id="btnRetry">Start over</button>
+          <a class="pg-more" href="games.html">See other mini games</a>
+        </div>
+      </div>
+    </main>
+
+    <div class="controls" role="group" aria-label="Controls">
+      <button type="button" class="ctrl" id="btnLeft" aria-label="Left">◀<small>Left</small></button>
+      <button type="button" class="ctrl" id="btnRight" aria-label="Right">▶<small>Right</small></button>
+      <button type="button" class="ctrl jump" id="btnJump" aria-label="Jump">▲<small>Jump (SPACE)</small></button>
+    </div>
+  </div>
+</div>
+
+<script>
+(()=>{
+'use strict';
+const $=id=>document.getElementById(id);
+const cv=$('game'), ctx=cv.getContext('2d');
+
+const GOAL_DIST=1000;
+const K_SCORE='penguin_best_score', K_TIME='penguin_best_time';
+const getNum=k=>{ try{ const v=localStorage.getItem(k); return v?Number(v):0; }catch(_){ return 0; } };
+const setNum=(k,v)=>{ try{ localStorage.setItem(k,String(v)); }catch(_){} };
+function track(event,params){
+  try{ if(typeof gtag==='function') gtag('event',event,params||{}); }catch(_){}
+}
+
+let bestScore=getNum(K_SCORE), bestTime=getNum(K_TIME);
+function refreshBestUI(){
+  $('bestScoreTxt').textContent=`Best ${bestScore.toLocaleString()} pts`;
+  $('bestTimeTxt').textContent=bestTime>0?`Best time ${bestTime.toFixed(1)}s`:'Best time --.-s';
+}
+refreshBestUI();
+
+// Audio (safe fallback where AudioContext is unavailable, e.g. iPhone)
+let audioCtx=null, muted=false;
+function beep(freq,dur=0.09,type='square',vol=0.06,slide=0){
+  if(muted) return;
+  try{
+    const AC=window.AudioContext||window.webkitAudioContext;
+    if(!AC) return;
+    if(!audioCtx) audioCtx=new AC();
+    if(audioCtx.state==='suspended') audioCtx.resume();
+    const o=audioCtx.createOscillator(), g=audioCtx.createGain();
+    o.type=type; o.frequency.setValueAtTime(freq,audioCtx.currentTime);
+    if(slide) o.frequency.exponentialRampToValueAtTime(Math.max(40,freq+slide),audioCtx.currentTime+dur);
+    g.gain.setValueAtTime(vol,audioCtx.currentTime);
+    g.gain.exponentialRampToValueAtTime(0.001,audioCtx.currentTime+dur);
+    o.connect(g); g.connect(audioCtx.destination);
+    o.start(); o.stop(audioCtx.currentTime+dur);
+  }catch(_){}
+}
+$('btnMute').addEventListener('click',()=>{
+  muted=!muted; $('btnMute').textContent=muted?'🔇':'🔊';
+});
+
+const SKIES=[
+  {top:'#1b6ca8',bot:'#9bd8ff',hill:'#d9f1ff',ice:'#e8f7ff',ice2:'#cde9fb',aurora:false},
+  {top:'#5c2d6e',bot:'#f4976c',hill:'#f7c5a8',ice:'#ffefe6',ice2:'#f1d3c8',aurora:false},
+  {top:'#07192f',bot:'#16425b',hill:'#78a2bf',ice:'#d5ecfa',ice2:'#a9cee6',aurora:true},
+];
+
+let state='menu'; // menu | play | end
+let stage=1, score=0, dist=0, timeLeft=60, elapsed=0;
+let px=0, pv=0, py=0, pvy=0; // px: -1..1, py: jump height >=0
+let speed=1, stumbleT=0, boostT=0, invulT=0;
+let items=[]; // {z: 0..1(0=near,1=horizon), x:-1..1, type:'hole'|'seal'|'fish'|'flag', hit:false, phase:0}
+let pops=[];  // {x,y,txt,color,t}
+let snow=[];  // drifting snowflakes
+let spawnT=0, curve=0, curveTarget=0, waddle=0, roadScroll=0;
+let keys={left:false,right:false};
+let W=360, H=520;
+
+function resize(){
+  const r=cv.parentElement.getBoundingClientRect();
+  const dpr=Math.min(2,window.devicePixelRatio||1);
+  W=Math.max(1,Math.floor(r.width));
+  H=Math.max(1,Math.floor(r.height));
+  cv.width=Math.round(W*dpr); cv.height=Math.round(H*dpr);
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+}
+window.addEventListener('resize',resize);
+window.addEventListener('orientationchange',()=>setTimeout(resize,120));
+if(window.ResizeObserver) new ResizeObserver(resize).observe(cv.parentElement);
+resize();
+
+for(let i=0;i<36;i++) snow.push({x:Math.random(),y:Math.random(),r:1+Math.random()*2,v:.12+Math.random()*.22});
+
+function startStage(st,keepScore=false){
+  stage=st;
+  if(!keepScore) score=0;
+  dist=0; elapsed=0;
+  timeLeft=Math.max(42,60-(stage-1)*5);
+  px=0; pv=0; py=0; pvy=0;
+  speed=0.92+(stage-1)*0.12;
+  stumbleT=0; boostT=0; invulT=0;
+  items=[]; pops=[]; spawnT=0.45; curve=0; curveTarget=0;
+  state='play';
+  $('ovStart').classList.add('hidden');
+  $('ovEnd').classList.add('hidden');
+  updateHUD();
+  beep(523,.08,'square',.05,140);
+  track('penguin_start',{game:'penguin_adventure',stage:st});
+}
+
+function updateHUD(){
+  $('hStage').textContent=stage;
+  $('hScore').textContent=score.toLocaleString();
+  $('hDist').textContent=Math.max(0,Math.ceil(GOAL_DIST-dist))+'m';
+  $('hTime').textContent=Math.max(0,timeLeft).toFixed(1);
+}
+
+function doJump(){
+  if(state!=='play') return;
+  if(py<=0.01 && stumbleT<=0){
+    pvy=2.55;
+    beep(360,.11,'triangle',.07,260);
+  }
+}
+
+function spawnItem(){
+  const roll=Math.random();
+  const lane=[-0.68,-0.25,0.25,0.68][Math.floor(Math.random()*4)];
+  if(roll<0.32){
+    items.push({z:1,x:lane,type:'hole',hit:false,phase:0});
+  }else if(roll<0.54){
+    items.push({z:1,x:lane,type:'seal',hit:false,phase:Math.random()*6.28});
+  }else if(roll<0.82){
+    items.push({z:1,x:lane,type:'fish',hit:false,phase:Math.random()*6.28});
+  }else{
+    items.push({z:1,x:lane,type:'flag',hit:false,phase:0});
+  }
+}
+
+function finishGame(win){
+  state='end';
+  $('ovEnd').classList.remove('hidden');
+  if(win){
+    const timeBonus=Math.round(Math.max(0,timeLeft)*25);
+    score+=timeBonus;
+    if(score>bestScore){ bestScore=score; setNum(K_SCORE,bestScore); }
+    if(bestTime<=0||elapsed<bestTime){ bestTime=elapsed; setNum(K_TIME,bestTime); }
+    $('endTitle').textContent=`🏁 STAGE ${stage} — Base reached!`;
+    $('endSub').textContent=`Time bonus +${timeBonus.toLocaleString()} pts! What a run! 🎉`;
+    $('endScoreTxt').textContent=`${score.toLocaleString()} pts`;
+    $('endTimeTxt').textContent=`${elapsed.toFixed(1)}s`;
+    $('btnNext').style.display='block';
+    $('btnNext').textContent=`Try STAGE ${stage+1} →`;
+    beep(523,.12,'triangle',.07); setTimeout(()=>beep(659,.12,'triangle',.07),110); setTimeout(()=>beep(784,.22,'triangle',.08),220);
+  }else{
+    if(score>bestScore){ bestScore=score; setNum(K_SCORE,bestScore); }
+    $('endTitle').textContent=`⏰ Time's up!`;
+    $('endSub').textContent=`You were ${Math.ceil(GOAL_DIST-dist)}m from the base. Up for another run?`;
+    $('endScoreTxt').textContent=`${score.toLocaleString()} pts`;
+    $('endTimeTxt').textContent=`${Math.floor(dist)}m run`;
+    $('btnNext').style.display='none';
+    beep(240,.22,'sawtooth',.06,-110);
+  }
+  refreshBestUI();
+  updateHUD();
+  track('game_finish',{game:'penguin_adventure',result:win?'win':'timeout',stage:stage,score:score,distance:Math.round(dist),seconds:Math.round(elapsed)});
+}
+
+function project(x,z){
+  const horizonY=H*0.33, bottomY=H*0.92;
+  const p=Math.pow(1-z,1.72); // 0=horizon, 1=player
+  const y=horizonY+(bottomY-horizonY)*p;
+  const roadHalf=(W*0.09)+(W*0.44)*p;
+  const cx=W/2+curve*W*0.20*(1-p)*(1-p);
+  return {sx:cx+x*roadHalf, sy:y, p, roadHalf, cx};
+}
+
+function update(dt){
+  for(const f of snow){
+    f.y+=f.v*dt*(state==='play'?1.2:0.5);
+    f.x+=Math.sin(f.y*8)*0.02*dt;
+    if(f.y>1){ f.y=-0.02; f.x=Math.random(); }
+  }
+  if(state!=='play'){ waddle+=dt*3; return; }
+
+  elapsed+=dt;
+  timeLeft-=dt;
+  if(timeLeft<=0){ timeLeft=0; finishGame(false); return; }
+
+  if(stumbleT>0) stumbleT-=dt;
+  if(boostT>0) boostT-=dt;
+  if(invulT>0) invulT-=dt;
+
+  const baseSpd=0.92+(stage-1)*0.12;
+  speed=stumbleT>0?0.34:(boostT>0?baseSpd*1.38:baseSpd);
+  const metersPerSec=26*speed;
+  dist+=metersPerSec*dt;
+  roadScroll=(roadScroll+speed*dt*2.4)%1;
+  waddle+=dt*(stumbleT>0?4:11*speed);
+
+  if(Math.random()<dt*0.45) curveTarget=(Math.random()-0.5)*0.9;
+  curve+=(curveTarget-curve)*Math.min(1,dt*0.6);
+
+  const steer=(keys.right?1:0)-(keys.left?1:0);
+  pv+=(steer*2.1-pv)*Math.min(1,dt*10);
+  px=Math.max(-0.92,Math.min(0.92,px+pv*dt));
+
+  if(py>0||pvy>0){
+    py+=pvy*dt; pvy-=7.2*dt;
+    if(py<=0){ py=0; pvy=0; }
+  }
+
+  spawnT-=dt*speed;
+  if(spawnT<=0 && dist<GOAL_DIST-80){
+    spawnItem();
+    spawnT=Math.max(0.32,0.72-(stage-1)*0.08)*(0.75+Math.random()*0.5);
+  }
+
+  for(let i=items.length-1;i>=0;i--){
+    const it=items[i];
+    it.z-=dt*speed*0.58;
+    it.phase+=dt*5;
+    if(!it.hit && it.z<=0.10 && it.z>=0.01){
+      const dx=Math.abs(it.x-px);
+      if(it.type==='hole' && dx<0.27 && py<0.18 && invulT<=0){
+        it.hit=true; stumbleT=0.65; invulT=1.1; timeLeft=Math.max(0.1,timeLeft-2.0);
+        pops.push({x:W/2+px*W*0.35,y:H*0.68,txt:'-2s 💦',color:'#ff5d6c',t:0.85});
+        beep(170,.16,'sawtooth',.07,-80);
+      }else if(it.type==='seal' && dx<0.25 && py<0.26 && invulT<=0){
+        it.hit=true; stumbleT=0.75; invulT=1.2; timeLeft=Math.max(0.1,timeLeft-2.5);
+        pops.push({x:W/2+px*W*0.35,y:H*0.66,txt:'Ouch! -2.5s',color:'#ff5d6c',t:0.9});
+        beep(140,.18,'square',.07,-60);
+      }else if(it.type==='fish' && dx<0.30){
+        it.hit=true; score+=100;
+        pops.push({x:W/2+px*W*0.35,y:H*0.66,txt:'+100 🐟',color:'#66d9ff',t:0.75});
+        beep(660,.08,'triangle',.06,240);
+      }else if(it.type==='flag' && dx<0.30){
+        it.hit=true; score+=200; boostT=2.0;
+        pops.push({x:W/2+px*W*0.35,y:H*0.64,txt:'+200 🚀',color:'#ffb703',t:0.85});
+        beep(784,.1,'triangle',.07,220);
+      }
+    }
+    if(it.z<-0.15|| (it.hit&&(it.type==='fish'||it.type==='flag'))) items.splice(i,1);
+  }
+
+  for(let i=pops.length-1;i>=0;i--){ pops[i].t-=dt; pops[i].y-=dt*46; if(pops[i].t<=0) pops.splice(i,1); }
+  if(dist>=GOAL_DIST){ dist=GOAL_DIST; finishGame(true); return; }
+  updateHUD();
+}
+
+function drawPenguin(cx,by,scale){
+  ctx.save();
+  ctx.translate(cx,by);
+  const hop=py*H*0.20;
+  // shadow
+  ctx.fillStyle='rgba(10,35,60,0.28)';
+  ctx.beginPath(); ctx.ellipse(0,2,22*scale*(1-Math.min(.45,py*.6)),7*scale,0,0,Math.PI*2); ctx.fill();
+
+  ctx.translate(0,-hop);
+  if(stumbleT>0 && Math.floor(stumbleT*16)%2===0) ctx.globalAlpha=0.55;
+  const tilt=Math.sin(waddle)*0.09+pv*0.08;
+  ctx.rotate(tilt);
+
+  // feet
+  const fl=Math.sin(waddle)*4*scale;
+  ctx.fillStyle='#ff9f1c';
+  ctx.beginPath(); ctx.ellipse(-10*scale,fl,8*scale,4.5*scale,0,0,Math.PI*2); ctx.fill();
+  ctx.beginPath(); ctx.ellipse(10*scale,-fl,8*scale,4.5*scale,0,0,Math.PI*2); ctx.fill();
+
+  // body (back)
+  ctx.fillStyle='#1f2d3d';
+  ctx.beginPath(); ctx.ellipse(0,-26*scale,21*scale,26*scale,0,0,Math.PI*2); ctx.fill();
+  // belly
+  ctx.fillStyle='#ffffff';
+  ctx.beginPath(); ctx.ellipse(0,-22*scale,13*scale,17*scale,0,0,Math.PI*2); ctx.fill();
+  // wings
+  ctx.fillStyle='#16212e';
+  ctx.beginPath(); ctx.ellipse(-21*scale,-25*scale,5.5*scale,12*scale,0.35+Math.sin(waddle)*0.18,0,Math.PI*2); ctx.fill();
+  ctx.beginPath(); ctx.ellipse(21*scale,-25*scale,5.5*scale,12*scale,-0.35-Math.sin(waddle)*0.18,0,Math.PI*2); ctx.fill();
+  // red muffler
+  ctx.fillStyle='#e63946';
+  ctx.beginPath(); ctx.roundRect(-14*scale,-40*scale,28*scale,7*scale,4*scale); ctx.fill();
+  ctx.beginPath(); ctx.roundRect(6*scale,-36*scale,7*scale,15*scale,3*scale); ctx.fill();
+  // head
+  ctx.fillStyle='#1f2d3d';
+  ctx.beginPath(); ctx.arc(0,-48*scale,15*scale,0,Math.PI*2); ctx.fill();
+  // beak (mostly rear view, a side accent)
+  ctx.fillStyle='#ff9f1c';
+  ctx.beginPath(); ctx.moveTo(-4*scale,-47*scale); ctx.lineTo(4*scale,-47*scale); ctx.lineTo(0,-41*scale); ctx.closePath(); ctx.fill();
+  // cute pom-pom
+  ctx.fillStyle='#ffbe0b';
+  ctx.beginPath(); ctx.arc(0,-64*scale,5.5*scale,0,Math.PI*2); ctx.fill();
+  ctx.restore();
+}
+
+function drawItem(it){
+  const pt=project(it.x,it.z);
+  const sc=0.22+pt.p*0.95;
+  ctx.save();
+  ctx.translate(pt.sx,pt.sy);
+  if(it.type==='hole'){
+    ctx.fillStyle='#0a2c4a';
+    ctx.beginPath(); ctx.ellipse(0,0,28*sc,10*sc,0,0,Math.PI*2); ctx.fill();
+    ctx.strokeStyle='#7cc4e8'; ctx.lineWidth=Math.max(1,2.5*sc); ctx.stroke();
+  }else if(it.type==='seal'){
+    const bob=Math.sin(it.phase)*4*sc;
+    ctx.fillStyle='#0a2c4a';
+    ctx.beginPath(); ctx.ellipse(0,2*sc,24*sc,8*sc,0,0,Math.PI*2); ctx.fill();
+    ctx.fillStyle='#7e8c9a';
+    ctx.beginPath(); ctx.ellipse(0,-10*sc+bob,18*sc,16*sc,0,0,Math.PI*2); ctx.fill();
+    ctx.fillStyle='#222';
+    ctx.beginPath(); ctx.arc(-6*sc,-14*sc+bob,2.6*sc,0,Math.PI*2); ctx.arc(6*sc,-14*sc+bob,2.6*sc,0,Math.PI*2); ctx.fill();
+    ctx.fillStyle='#ff99a8';
+    ctx.beginPath(); ctx.ellipse(0,-7*sc+bob,4*sc,2.5*sc,0,0,Math.PI*2); ctx.fill();
+  }else if(it.type==='fish'){
+    const bob=Math.abs(Math.sin(it.phase))*18*sc;
+    ctx.translate(0,-14*sc-bob);
+    ctx.fillStyle='#00b4d8';
+    ctx.beginPath(); ctx.ellipse(0,0,15*sc,9*sc,0,0,Math.PI*2); ctx.fill();
+    ctx.beginPath(); ctx.moveTo(12*sc,0); ctx.lineTo(22*sc,-8*sc); ctx.lineTo(22*sc,8*sc); ctx.closePath(); ctx.fill();
+    ctx.fillStyle='#fff'; ctx.beginPath(); ctx.arc(-7*sc,-2*sc,2.4*sc,0,Math.PI*2); ctx.fill();
+  }else if(it.type==='flag'){
+    ctx.strokeStyle='#5c4b3b'; ctx.lineWidth=Math.max(1.5,3*sc);
+    ctx.beginPath(); ctx.moveTo(0,2*sc); ctx.lineTo(0,-42*sc); ctx.stroke();
+    ctx.fillStyle='#ff5d6c';
+    ctx.beginPath(); ctx.moveTo(0,-42*sc); ctx.lineTo(26*sc,-34*sc); ctx.lineTo(0,-25*sc); ctx.closePath(); ctx.fill();
+  }
+  ctx.restore();
+}
+
+function draw(){
+  const sky=SKIES[(stage-1)%SKIES.length];
+  const horizonY=H*0.33;
+
+  // sky
+  const sg=ctx.createLinearGradient(0,0,0,horizonY);
+  sg.addColorStop(0,sky.top); sg.addColorStop(1,sky.bot);
+  ctx.fillStyle=sg; ctx.fillRect(0,0,W,horizonY+2);
+
+  // aurora
+  if(sky.aurora){
+    ctx.save();
+    ctx.globalAlpha=0.28;
+    const ag=ctx.createLinearGradient(0,horizonY*0.1,W,horizonY*0.7);
+    ag.addColorStop(0,'#4dffb8'); ag.addColorStop(0.5,'#56cfe1'); ag.addColorStop(1,'#c77dff');
+    ctx.fillStyle=ag;
+    ctx.beginPath();
+    ctx.moveTo(0,horizonY*0.45);
+    for(let x=0;x<=W;x+=20) ctx.lineTo(x,horizonY*(0.32+Math.sin(x*0.018+elapsed)*0.1));
+    ctx.lineTo(W,horizonY*0.65); ctx.lineTo(0,horizonY*0.65); ctx.closePath(); ctx.fill();
+    ctx.restore();
+  }
+
+  // distant icebergs
+  ctx.fillStyle=sky.hill;
+  ctx.beginPath(); ctx.moveTo(0,horizonY);
+  const pts=[[0,.9],[.16,.55],[.30,.82],[.48,.42],[.64,.78],[.82,.50],[1,.85]];
+  for(const [rx,ry] of pts) ctx.lineTo(rx*W,horizonY*ry);
+  ctx.lineTo(W,horizonY); ctx.closePath(); ctx.fill();
+
+  // ice horizon floor
+  ctx.fillStyle=sky.ice2;
+  ctx.fillRect(0,horizonY,W,H-horizonY);
+
+  // perspective ice track stripes
+  const strips=14;
+  for(let i=0;i<strips;i++){
+    const z1=1-((i+roadScroll)/strips);
+    const z0=1-((i+roadScroll+1)/strips);
+    if(z1<=0) continue;
+    const a=project(-1,Math.max(0,z1)), b=project(1,Math.max(0,z1));
+    const c=project(1,Math.max(0,z0)), d=project(-1,Math.max(0,z0));
+    ctx.fillStyle=(i%2===0)?sky.ice:'#d9f0fc';
+    ctx.beginPath();
+    ctx.moveTo(a.sx,a.sy); ctx.lineTo(b.sx,b.sy);
+    ctx.lineTo(c.sx,c.sy); ctx.lineTo(d.sx,d.sy);
+    ctx.closePath(); ctx.fill();
+  }
+
+  // track edges
+  const tl=project(-1,1), bl=project(-1,0), tr=project(1,1), br=project(1,0);
+  ctx.strokeStyle='#7cc4e8'; ctx.lineWidth=3;
+  ctx.beginPath(); ctx.moveTo(tl.sx,tl.sy); ctx.lineTo(bl.sx,bl.sy);
+  ctx.moveTo(tr.sx,tr.sy); ctx.lineTo(br.sx,br.sy); ctx.stroke();
+
+  // Antarctic base (visible from 120m to go)
+  const rem=GOAL_DIST-dist;
+  if(rem<160){
+    const z=Math.max(0.05,Math.min(1,rem/160));
+    const g=project(0,z);
+    const sc=0.25+g.p*1.1;
+    ctx.save(); ctx.translate(g.sx,g.sy);
+    ctx.fillStyle='#e63946'; ctx.fillRect(-38*sc,-34*sc,76*sc,34*sc);
+    ctx.fillStyle='#ffd166'; ctx.fillRect(-10*sc,-20*sc,20*sc,20*sc);
+    ctx.strokeStyle='#fff'; ctx.lineWidth=Math.max(1,3*sc);
+    ctx.beginPath(); ctx.moveTo(-42*sc,0); ctx.lineTo(-42*sc,-54*sc); ctx.moveTo(42*sc,0); ctx.lineTo(42*sc,-54*sc); ctx.stroke();
+    ctx.fillStyle='#ffb703'; ctx.fillRect(-42*sc,-54*sc,84*sc,12*sc);
+    ctx.restore();
+  }
+
+  // sort items and draw far to near
+  items.sort((a,b)=>b.z-a.z);
+  for(const it of items) drawItem(it);
+
+  // player penguin
+  const pPt=project(px,0.06);
+  drawPenguin(pPt.sx,pPt.sy,Math.min(1.15,Math.max(0.82,W/390)));
+
+  // snowflakes
+  ctx.fillStyle='rgba(255,255,255,0.75)';
+  for(const f of snow){
+    ctx.beginPath(); ctx.arc(f.x*W,f.y*H,f.r,0,Math.PI*2); ctx.fill();
+  }
+
+  // score popups
+  for(const p of pops){
+    ctx.save();
+    ctx.globalAlpha=Math.min(1,p.t*1.5);
+    ctx.font='800 18px sans-serif'; ctx.textAlign='center';
+    ctx.strokeStyle='rgba(0,0,0,.55)'; ctx.lineWidth=4; ctx.strokeText(p.txt,p.x,p.y);
+    ctx.fillStyle=p.color; ctx.fillText(p.txt,p.x,p.y);
+    ctx.restore();
+  }
+}
+
+let lastT=performance.now();
+function loop(now){
+  const dt=Math.min(0.05,(now-lastT)/1000); lastT=now;
+  update(dt); draw();
+  requestAnimationFrame(loop);
+}
+requestAnimationFrame(loop);
+
+// controls (touch buttons + keyboard)
+function bindHold(el,key){
+  const down=e=>{ e.preventDefault(); keys[key]=true; el.classList.add('pressed'); };
+  const up=e=>{ e.preventDefault(); keys[key]=false; el.classList.remove('pressed'); };
+  el.addEventListener('pointerdown',down);
+  el.addEventListener('pointerup',up);
+  el.addEventListener('pointercancel',up);
+  el.addEventListener('pointerleave',up);
+}
+bindHold($('btnLeft'),'left');
+bindHold($('btnRight'),'right');
+$('btnJump').addEventListener('pointerdown',e=>{
+  e.preventDefault(); $('btnJump').classList.add('pressed'); doJump();
+});
+const releaseJump=()=>$('btnJump').classList.remove('pressed');
+$('btnJump').addEventListener('pointerup',releaseJump);
+$('btnJump').addEventListener('pointercancel',releaseJump);
+
+window.addEventListener('keydown',e=>{
+  if(e.code==='ArrowLeft'||e.code==='KeyA') keys.left=true;
+  if(e.code==='ArrowRight'||e.code==='KeyD') keys.right=true;
+  if(e.code==='Space'||e.code==='ArrowUp'||e.code==='KeyW'){ e.preventDefault(); doJump(); }
+});
+window.addEventListener('keyup',e=>{
+  if(e.code==='ArrowLeft'||e.code==='KeyA') keys.left=false;
+  if(e.code==='ArrowRight'||e.code==='KeyD') keys.right=false;
+});
+
+$('btnStart').addEventListener('click',()=>startStage(1,false));
+$('btnNext').addEventListener('click',()=>startStage(stage+1,true));
+$('btnRetry').addEventListener('click',()=>startStage(1,false));
+})();
+</script>
+<script src="lang.js" defer></script>
+</body>
+</html>
