@@ -198,6 +198,7 @@
 
       <button class="btn-primary" id="btn-replay" type="button">다시 칼퇴 도전하기 🔄</button>
       <button class="btn-ghost" id="btn-share" type="button">결과 공유하기</button>
+      <button class="btn-ghost" id="btn-shareimg" type="button">결과 이미지 공유</button>
       <a class="btn-ghost" href="game.html">직장인 생존기 한 판 하고 가기</a>
     </div>
   </div>
@@ -656,6 +657,26 @@ updateIntroStreakBadge();
     DeskShare.share({
       btn: btn, title: '부장님 몰래 칼퇴하기', text: text, url: 'https://www.deskfine.com/escape.html',
       meta: { game: 'escape', content_type: 'escape_result', item_id: 'escape' }
+    });
+  });
+})();
+
+/* 결과 이미지: 결과 화면의 글자를 그대로 카드에 담아 공유해요. */
+(function(){
+  var b = $('btn-shareimg');
+  if (!b) return;
+  b.addEventListener('click', function(){
+    var tx = function(id){ var e = $(id); return e ? e.textContent.trim() : ''; };
+    var win = lastOutcome === 'win';
+    DeskShare.shareImage({
+      btn: b, filename: '칼퇴하기_결과.png', title: '부장님 몰래 칼퇴하기',
+      text: win ? '오늘 칼퇴 성공. 너는 몇 초에 나갈 수 있어? deskfine.com/escape.html' : '칼퇴 실패. 너는 몇 번 만에 성공해? deskfine.com/escape.html',
+      card: {
+        kicker: '부장님 몰래 칼퇴하기', title: tx('result-title'), sub: tx('result-desc'),
+        rows: [[tx('lbl-time') || '클리어 시간', tx('res-time')], ['부장님 뒤돌아본 횟수', tx('res-turns')], ['오늘의 저녁 메뉴', tx('res-dinner')], ['내일의 나에게', tx('res-quote')]],
+        foot: '너도 칼퇴 도전: deskfine.com/escape.html', bg: '#9fd8c8'
+      },
+      meta: { game: 'escape', content_type: 'escape_image', item_id: 'escape' }
     });
   });
 })();
