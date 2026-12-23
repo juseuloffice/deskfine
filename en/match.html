@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="icon" href="../favicon.png?v=20261208">
 <title>Office Match · deskfine</title>
-<link rel="stylesheet" href="../site.css">
+<link rel="stylesheet" href="../site.css?v=20261223">
 <link rel="canonical" href="https://www.deskfine.com/en/match.html">
 <link rel="alternate" hreflang="ko" href="https://www.deskfine.com/match.html">
 <link rel="alternate" hreflang="en" href="https://www.deskfine.com/en/match.html">
@@ -148,7 +148,7 @@
         • If no pair can be linked, the board <b>reshuffles itself</b>. You get 3 hints and 2 shuffles.
       </div>
       <button class="btn-primary" id="btn-start" type="button">Start matching (90s)</button>
-      <p class="note">You start with 3 hints and 2 shuffles. Your record stays in this browser only.</p>
+      <p class="note">You start with 3 hints and 2 shuffles. Your record stays in this browser; only the records you add to the leaderboard are sent to the server.</p>
     </div>
   </div>
 
@@ -203,6 +203,7 @@
       <button class="btn-secondary" id="btn-replay" type="button">Play again</button>
       <a class="btn-ghost" href="games.html">See the other mini games</a>
     </div>
+    <div id="lbCard"></div>
   </div>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -211,6 +212,8 @@
 <footer><span>© deskfine</span><span class="fl"><a href="privacy.html">Privacy Policy</a><a href="mailto:deskfinehelp@gmail.com">Contact: deskfinehelp@gmail.com</a></span><span>Made by one person, one desk at a time.</span></footer>
 </div>
 
+<script src="../config.js?v=20261223"></script>
+<script src="../leaderboard.js?v=20261223"></script>
 <script>
 (function(){
 "use strict";
@@ -251,6 +254,7 @@ var bestScore = 0;
 var bestTime = 0;
 var paused = false;
 var finished = false;
+var lbSeq = 0, lbRound = null;
 
 var $ = function(id){ return document.getElementById(id); };
 var gridEl = $("grid");
@@ -624,8 +628,37 @@ function startGame(){
   setView("game");
   beep(660, 0.1);
   track("match_start", { game: "office_match" });
+  startLbRound();
 
   startTimer();
+}
+
+/* ---------- leaderboard ---------- */
+function startLbRound(){
+  lbSeq++;
+  var my = lbSeq;
+  lbRound = null;
+  if (!(window.DeskLB && DeskLB.enabled)) return;
+  try {
+    DeskLB.start("match").then(function(id){
+      if (my === lbSeq && id) lbRound = id;
+    }, function(){});
+  } catch(e){}
+}
+
+function showLbCard(used, cleared){
+  var box = $("lbCard");
+  if (!box) return;
+  box.innerHTML = "";
+  if (!(window.DeskLB && DeskLB.enabled) || !DeskLB.card) return;
+  try {
+    /* Server check: ms must be used * 1000 (a multiple of 1,000) */
+    DeskLB.card(box, {
+      game: "match",
+      round: lbRound,
+      result: { score: score, ms: Math.round(used) * 1000, pairs: cleared }
+    });
+  } catch(e){ /* The result screen still works if the leaderboard fails */ }
 }
 
 function startTimer(){
@@ -694,6 +727,7 @@ function finishGame(won){
 
   setView("result");
   render();
+  showLbCard(used, cleared);
   try { $("resTitle").focus(); } catch(e){}
   track("game_finish", { game: "office_match", result: won ? "win" : "timeout", score: score, cleared: cleared, seconds: used });
 }
@@ -808,6 +842,7 @@ paintBest();
 initBoard();
 render();
 setView("intro");
+if (window.DeskLB && DeskLB.setTracker) DeskLB.setTracker(track);
 })();
 </script>
 <script src="../lang.js" defer></script></body>
