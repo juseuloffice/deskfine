@@ -8,6 +8,9 @@
  *     DeskLB.report(scoreId)                       닉네임 신고
  *     DeskLB.rename('desk', '2026-12-23', nick)    신고로 숨겨진 기록 닉네임 다시 등록
  *     DeskLB.card(el, { game:'desk', round, result:{ ms, hints } })   결과 화면 등록 카드 + 순위 목록
+ *     DeskLB.card(el, { game:'desk', viewOnly:true })                 등록 칸 없이 순위 목록만 (첫 화면 '순위 보기')
+ *     DeskLB.card(el, { ..., onLoad: fn })         목록을 불러올 때마다 fn(data, periodKey) 호출
+ *     DeskLB.setTracker(fn)                        GA4 연결: fn('lb_view'|'lb_submit'|'lb_report', params)
  *   짝맞추기는 result:{ score, ms, pairs }, round는 startGame에서 받아 둔 값.
  *   같은 round는 한 번만 쓰이고, 응답이 유실돼 같은 round로 다시 보내면 서버가 이미 저장된 결과를 그대로 돌려줘요.
  */
@@ -202,6 +205,14 @@
     });
   }
 
+  // GA4 이벤트 훅: 게임 화면의 기존 track 헬퍼를 setTracker로 넘겨받아 씁니다. (없으면 조용히 넘어감)
+  var tracker = null;
+  function trackEv(ev, p) {
+    if (!tracker) return;
+    try { tracker(ev, p); } catch (e) { /* 태그 없음 */ }
+  }
+  function setTracker(fn) { tracker = typeof fn === 'function' ? fn : null; }
+
   var ERR_CODES = ['bad_nick', 'too_fast', 'too_many', 'bad_record', 'already', 'bad_period', 'bad_game', 'not_found', 'not_hidden', 'self', 'bad_request'];
   function errCode(e) {
     var m = String((e && e.message) || '');
@@ -259,6 +270,13 @@
     var result = opts.result || {};
     var keys = periodKeys(game);
     var state = { keys: keys, period: keys[0], data: null, hiddenMine: false, busy: false };
+    var viewOnly = !!opts.viewOnly;
+    var onLoad = typeof opts.onLoad === 'function' ? opts.onLoad : null;
+    function periodName(key) {
+      var i = state.keys.indexOf(key);
+      if (game === 'desk') return i === 1 ? 'yesterday' : 'today';
+      return i === 1 ? 'last_week' : 'this_week';
+    }
 
     var root = el('section', 'lb');
     root.setAttribute('data-game', game);
@@ -280,7 +298,7 @@
     btn.type = 'button';
     form.appendChild(input);
     form.appendChild(btn);
-    root.appendChild(form);
+    if (!viewOnly) root.appendChild(form);
 
     var msg = el('p', 'lb-msg');
     msg.setAttribute('role', 'status');
@@ -310,7 +328,7 @@
           if (state.period === k) return;
           state.period = k;
           renderTabs();
-          load();
+          load(true);
         };
         tabs.appendChild(b);
       });
@@ -336,6 +354,7 @@
         }
         b.disabled = true;
         report(id).then(function () {
+          trackEv('lb_report', { game: game });
           b.textContent = t('reported');
           b.classList.add('done');
           b.classList.remove('armed');
@@ -391,12 +410,14 @@
       state.hiddenMine = hidden;
     }
 
-    function load() {
+    function load(isView) {
+      if (isView) trackEv('lb_view', { game: game, period: periodName(state.period) });
       listEl.textContent = '';
       listEl.appendChild(el('li', 'lb-empty', '…'));
       return list(game, state.period, 10).then(function (d) {
         state.data = d || {};
         renderList();
+        if (onLoad) { try { onLoad(state.data, state.period); } catch (e) { /* 결과 화면은 그대로 */ } }
       }).catch(function () {
         listEl.textContent = '';
         listEl.appendChild(el('li', 'lb-empty', t('load_fail')));
@@ -412,7 +433,7 @@
       if (state.hiddenMine) {
         p = rename(game, state.period, nick);
       } else {
-        if (!round) { showMsg(t('bad_record'), 'err'); return; }
+        if (!round) { trackEv('lb_submit', { game: game, result: 'rejected' }); showMsg(t('bad_record'), 'err'); return; }
         var o = { round: round, nick: nick, lang: L, score: 0, ms: 0, hints: 0, pairs: 0 };
         if (game === 'match') {
           o.score = Number(result.score) || 0;
@@ -429,6 +450,7 @@
       btn.disabled = true;
       showMsg(t('submitting'), '');
       p.then(function (d) {
+        trackEv('lb_submit', { game: game, result: (d && d.kept) ? 'kept' : 'ok' });
         try { localStorage.setItem(NICK_KEY, nick); } catch (e) { /* 저장 못 해도 등록은 됨 */ }
         state.hiddenMine = false;
         if (d && d.period_key && state.keys.indexOf(d.period_key) >= 0) {
@@ -447,6 +469,7 @@
         btn.textContent = t('submit');
         return load();
       }).catch(function (e) {
+        trackEv('lb_submit', { game: game, result: 'rejected' });
         var code = errCode(e);
         if (code === 'already') {
           showMsg(t('already'), 'warn');
@@ -465,13 +488,14 @@
     });
 
     renderTabs();
-    load();
+    load(true);
     return { load: load, el: root };
   }
 
   window.DeskLB = {
     enabled: ON,
     lang: L,
+    setTracker: setTracker,
     start: start,
     submit: submit,
     list: list,
