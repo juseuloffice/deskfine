@@ -24,6 +24,13 @@
   function track(ev, p) { try { if (window.gtag) window.gtag('event', ev, p); } catch (e) { /* 태그 없음 */ } }
   const DRAG_START = 8; // 손가락이 이만큼(px) 움직여야 끌기로 봐요. 그보다 적으면 그냥 누르기.
   const cleared = new Set();
+  // 닉네임 순위표는 오늘의 퍼즐을 이 기기에서 시작할 때만 써요.
+  // ?d=오늘(공유 주소)은 퍼즐 날짜가 오늘이라 허용, 지난 날짜(?d=어제)와 연습 책상(window.DESK_DATA)은 제외
+  let lbStarting = false, lbtopCard = null, lbtopOpen = false;
+  function lbOn() {
+    return !window.DESK_DATA && !!puzzle && puzzle.date === today() && !!(window.DeskLB && DeskLB.enabled);
+  }
+  if (window.DeskLB && DeskLB.setTracker) DeskLB.setTracker(track);
 
   // 받침에 따라 을/를, 이/가
   function josa(word, pair) {
@@ -116,6 +123,18 @@
     pauseClock();
     running = { key, since: Date.now() };
     if (!ticker) ticker = setInterval(showClock, 1000);
+    // 순위표 판 시작: 이 퍼즐의 첫 실제 단계를 시작할 때 한 번만 시작해요.
+    // 단계 탭을 옮기거나 돌아올 때도 startClock이 불리므로 rec.lbRound가 비어 있을 때만 불러요.
+    if (REAL(key) && !rec.done[key] && !rec.lbRound && !lbStarting && lbOn()) lbStartRound();
+  }
+  function lbStartRound() {
+    lbStarting = true;
+    try {
+      DeskLB.start('desk').then(id => {
+        lbStarting = false;
+        if (id && !rec.lbRound) { rec.lbRound = id; saveRec(); }
+      }, () => { lbStarting = false; });
+    } catch (e) { lbStarting = false; }
   }
   function showClock() {
     const key = stages[stageIdx] && stages[stageIdx].key;
@@ -132,6 +151,7 @@
     loadRec();
     $('intro').textContent = puzzle.intro;
     updateStreakBadge();
+    initLbTop();
     stages = [TUT].concat(puzzle.stages);
     const tabs = $('stages');
     tabs.textContent = '';
@@ -413,6 +433,53 @@
     }
   }
 
+  // ---- 순위표: 첫 화면 오늘의 1위 + 순위 보기 ----
+  function initLbTop() {
+    const bar = $('lbtop'), wrap = $('lbtopboard');
+    if (!bar || !wrap || !lbOn()) return;
+    loadLbTop();
+  }
+  function loadLbTop() {
+    const bar = $('lbtop');
+    if (!bar || !lbOn()) return;
+    DeskLB.list('desk', DeskLB.currentPeriod('desk'), 1).then(d => {
+      const top = d && d.rows && d.rows[0];
+      if (!top) { bar.hidden = true; return; }
+      bar.textContent = '';
+      bar.appendChild(el('span', 'lbtop-text', '오늘의 1위 ' + top.nick + ' · ' + DeskLB.fmtTime(top.ms)));
+      const b = el('button', 'lbtop-btn', lbtopOpen ? '순위 닫기' : '순위 보기');
+      b.type = 'button';
+      b.addEventListener('click', toggleLbTop);
+      bar.appendChild(b);
+      bar.hidden = false;
+    }).catch(() => { bar.hidden = true; }); // 못 불러와도 게임은 그대로
+  }
+  function toggleLbTop() {
+    const bar = $('lbtop'), wrap = $('lbtopboard');
+    if (!wrap) return;
+    lbtopOpen = !lbtopOpen;
+    if (lbtopOpen) {
+      if (!lbtopCard) lbtopCard = DeskLB.card(wrap, { game: 'desk', viewOnly: true });
+      else lbtopCard.load(true);
+      wrap.hidden = false;
+      if (lbtopCard && lbtopCard.el && lbtopCard.el.scrollIntoView) lbtopCard.el.scrollIntoView({ block: 'nearest' });
+    } else {
+      wrap.hidden = true;
+    }
+    const btn = bar && bar.querySelector ? bar.querySelector('.lbtop-btn') : null;
+    if (btn) btn.textContent = lbtopOpen ? '순위 닫기' : '순위 보기';
+  }
+  // 순위표를 불러올 때마다 오늘 탭의 내 기록을 rec에 기억해 공유 문구 '오늘 {r}위'에 써요.
+  function onLbLoad(d, periodKey) {
+    if (!d || !lbOn()) return;
+    if (periodKey !== DeskLB.currentPeriod('desk')) return;
+    if (d.my_row) {
+      const r = d.my_row.rank;
+      if (!rec.lb || rec.lb.rank !== r || rec.lb.total !== d.total) { rec.lb = { rank: r, total: d.total }; saveRec(); }
+    } else if (rec.lb) { delete rec.lb; saveRec(); }
+    loadLbTop();
+  }
+
   function dateLabel() {
     const [y, m, d] = puzzle.date.split('-').map(Number);
     const dow = '일월화수목금토'[new Date(Date.UTC(y, m - 1, d)).getUTCDay()];
@@ -510,6 +577,12 @@
     b2.addEventListener('click', () => shareText(b2));
     share.appendChild(b1); share.appendChild(b2);
     box.appendChild(share);
+    // 3단계를 다 끝냈고 오늘 퍼즐이면 순위표 등록 카드 + [오늘]/[어제] 순위
+    if (st.finished && lbOn()) {
+      try {
+        DeskLB.card(box, { game: 'desk', round: rec.lbRound || null, result: { ms: st.ms, hints: st.hints }, onLoad: onLbLoad });
+      } catch (e) { /* 순위표가 실패해도 결과 화면은 그대로 */ }
+    }
     // 오늘 퍼즐에 나온 물건 중 상점에 있는 것
     const seen = new Set();
     const shop = [];
@@ -546,7 +619,8 @@
 
   function shareText(btn) {
     const ty = DeskLogic.resultType(stats()), url = SITE + '?d=' + puzzle.date;
-    const text = 'deskfine 자리 맞추기 ' + dateLabel().short + '\n' + timesLine() + '\n' + ty.name + '\n같은 책상으로 도전해 봐요';
+    const rankLine = (lbOn() && rec.lb && rec.lb.rank) ? '\n오늘 ' + rec.lb.rank + '위' : '';
+    const text = 'deskfine 자리 맞추기 ' + dateLabel().short + '\n' + timesLine() + '\n' + ty.name + rankLine + '\n같은 책상으로 도전해 봐요';
     const old = btn.textContent;
     const done = t => { btn.textContent = t; setTimeout(() => { btn.textContent = old; }, 2500); };
     Promise.resolve().then(() => {

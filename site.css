@@ -131,6 +131,13 @@ html[lang="ja"] body{line-break:strict}
 .lb-empty{list-style:none;text-align:center;color:var(--sub);font-size:13.5px;font-weight:700;padding:14px 4px}
 .lb-sep{list-style:none;display:flex;align-items:center;gap:8px;margin:2px 0;color:var(--sub);font-size:11.5px;font-weight:800}
 .lb-sep::before,.lb-sep::after{content:"";flex:1;border-top:2px dashed var(--line)}
+/* 자리 맞추기 결과 카드 안의 순위표는 결과 카드 폭에 맞춰 조금 줄여요 */
+.result .lb{margin-top:16px;padding:14px;box-shadow:4px 4px 0 var(--line)}
+/* 자리 맞추기 첫 화면: 오늘의 1위 + 순위 보기 */
+.lbtop{display:flex;align-items:center;justify-content:space-between;gap:8px 10px;flex-wrap:wrap;margin:0 0 12px;padding:8px 12px;background:#fff;border:2.5px solid var(--line);border-radius:12px;box-shadow:3px 3px 0 var(--y);font-size:14px;font-weight:800}
+.lbtop[hidden],.lbtopboard[hidden]{display:none}
+.lbtop-text{min-width:0;flex:1 1 auto;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lbtop-btn{flex:none;font:inherit;font-size:12.5px;font-weight:900;border:2px solid var(--line);border-radius:99px;padding:3px 12px;background:var(--y);color:var(--ink);cursor:pointer;box-shadow:2px 2px 0 var(--line)}
 @media(max-width:480px){
  .lb{padding:14px 14px;box-shadow:4px 4px 0 var(--line)}
  .lb-title{font-size:18px}
