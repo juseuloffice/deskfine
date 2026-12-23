@@ -220,7 +220,7 @@ canvas#game{width:100%;height:100%;display:block;touch-action:none}
       <div class="pg-overlay" id="ovStart">
         <div class="pg-card">
           <h1>🐧 Penguin Run</h1>
-          <p class="sub">Dodge ice holes and seals and race to the<br>Antarctic base (1000m) before time runs out!</p>
+          <p class="sub">Dodge ice holes and seals and race to the<br>Antarctic base (1000m) before time runs out.</p>
           <div class="legend-row">
             <div>🕳️ Ice hole · Jump</div>
             <div>🦭 Seal · Dodge / jump</div>
@@ -390,7 +390,7 @@ function finishGame(win){
     if(score>bestScore){ bestScore=score; setNum(K_SCORE,bestScore); }
     if(bestTime<=0||elapsed<bestTime){ bestTime=elapsed; setNum(K_TIME,bestTime); }
     $('endTitle').textContent=`🏁 STAGE ${stage} — Base reached!`;
-    $('endSub').textContent=`Time bonus +${timeBonus.toLocaleString()} pts! What a run! 🎉`;
+    $('endSub').textContent=`Time bonus +${timeBonus.toLocaleString()} pts. Nice run.`;
     $('endScoreTxt').textContent=`${score.toLocaleString()} pts`;
     $('endTimeTxt').textContent=`${elapsed.toFixed(1)}s`;
     $('btnNext').style.display='block';
@@ -399,7 +399,7 @@ function finishGame(win){
   }else{
     if(score>bestScore){ bestScore=score; setNum(K_SCORE,bestScore); }
     $('endTitle').textContent=`⏰ Time's up!`;
-    $('endSub').textContent=`You were ${Math.ceil(GOAL_DIST-dist)}m from the base. Up for another run?`;
+    $('endSub').textContent=`You were ${Math.ceil(GOAL_DIST-dist)}m from the base.`;
     $('endScoreTxt').textContent=`${score.toLocaleString()} pts`;
     $('endTimeTxt').textContent=`${Math.floor(dist)}m run`;
     $('btnNext').style.display='none';
