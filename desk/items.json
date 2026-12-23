@@ -5,7 +5,7 @@
     { "id": "mug",       "name": "머그",           "en": "Mug",             "cells": [[0,0]],                         "color": "#EC9357", "link": null },
     { "id": "timer",     "name": "무소음 타이머",   "en": "Silent timer",    "cells": [[0,0]],                         "color": "#63C3E1", "link": "무소음 타이머" },
     { "id": "ball",      "name": "스트레스볼",      "en": "Stress ball",     "cells": [[0,0]],                         "color": "#F075A8", "link": "무소음 스트레스볼" },
-    { "id": "calendar",  "name": "탁상 달력",       "en": "Desk calendar",   "cells": [[0,0],[0,1]],                   "color": "#72DDCD", "link": "탁상 달력" },
+    { "id": "calendar",  "name": "탁상 달력",       "en": "Desk calendar",   "cells": [[0,0],[0,1]],                   "color": "#72DDCD", "link": null },
     { "id": "palmrest",  "name": "키보드 팜레스트", "en": "Palm rest",       "cells": [[0,0],[0,1],[0,2]],             "color": "#C3A6E0", "link": "키보드 팜레스트" },
     { "id": "keyboard",  "name": "무소음 키보드",   "en": "Quiet keyboard",  "cells": [[0,0],[0,1],[0,2],[0,3]],       "color": "#1D1D1F", "link": "무소음 키보드" },
     { "id": "postit",    "name": "포스트잇 묶음",   "en": "Sticky notes",    "cells": [[0,0],[0,1],[1,0],[1,1]],       "color": "#ECCF56", "link": null },
