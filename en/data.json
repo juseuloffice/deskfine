@@ -1,1201 +1,1201 @@
 {
- "date": "2026-12-23",
+ "date": "2026-12-24",
  "cards": [
   {
-   "t": "Last Day Before Break",
-   "x": "Half the floor is already gone. Mr. Kim walks past at 3:40 and looks at your coat.",
+   "t": "Christmas Eve Shift",
+   "x": "You're one of four people in the building. Mr. Kim is one of the other three.",
    "who": "boss",
-   "line": "Leaving already? I'm asking, not judging.",
+   "line": "Since we're all here, quick sync?",
    "c": [
     [
-     "Say you're on a call",
-     [
-      -2,
-      2,
-      0
-     ],
-     "You sit through a fake call until 5:05."
-    ],
-    [
-     "Grab the coat and go",
-     [
-      4,
-      -3,
-      0
-     ],
-     "You make the 4:10 train. He remembers."
-    ],
-    [
-     "Ask if he needs anything",
+     "Say yes",
      [
       -3,
       3,
-      1
-     ],
-     "He does. It takes until six."
-    ]
-   ]
-  },
-  {
-   "t": "The 4 PM Request",
-   "x": "At 4:02 a client sends a deck with one note: small tweaks before the holidays.",
-   "who": "sales",
-   "line": "They said small. They always say small.",
-   "c": [
-    [
-     "Do it tonight",
-     [
-      -5,
-      4,
       0
      ],
-     "Thirty slides. The tweaks were not small."
+     "The quick sync runs 50 minutes."
     ],
     [
-     "Reply: first thing on the 28th",
+     "Say you're mid-task",
      [
       2,
       -2,
       0
      ],
-     "They say fine. It doesn't sound fine."
+     "He nods slowly. He'll remember."
     ],
     [
-     "Fix just the cover",
-     [
-      0,
-      1,
-      0
-     ],
-     "They only looked at the cover anyway."
-    ]
-   ]
-  },
-  {
-   "t": "Fridge Purge",
-   "x": "Sue tapes a note to the fridge: anything left after today goes in the trash.",
-   "who": "accounting",
-   "line": "Three yogurts have no names. Three.",
-   "c": [
-    [
-     "Throw out your old soup",
+     "Suggest lunch instead",
      [
       1,
-      1,
-      0
-     ],
-     "It had been there since the reorg."
-    ],
-    [
-     "Label everything yours",
-     [
-      0,
-      -1,
-      1
-     ],
-     "You keep the good mustard. Someone notices."
-    ],
-    [
-     "Ignore it",
-     [
-      -1,
-      -2,
-      2
-     ],
-     "Your lunch survives. So does the smell."
-    ]
-   ]
-  },
-  {
-   "t": "Secret Santa Leftover",
-   "x": "One gift in the pile has no name tag. Everyone else already opened theirs.",
-   "who": "new",
-   "line": "Is it yours? It might be yours.",
-   "c": [
-    [
-     "Open it",
-     [
-      1,
-      -2,
-      0
-     ],
-     "It's a mug for someone named Sharon."
-    ],
-    [
-     "Hand it to HR",
-     [
-      -1,
       2,
-      0
+      -4
      ],
-     "Harper starts an investigation. Of a mug."
-    ],
-    [
-     "Leave it on the shelf",
-     [
-      0,
-      0,
-      0
-     ],
-     "It's still there in March."
+     "You pay. He talks about 1998."
     ]
    ]
   },
   {
-   "t": "Auto-Reply Tone",
-   "x": "Your out-of-office draft says you'll reply when you're back. Tina says it reads cold.",
-   "who": "marketer",
-   "line": "Add a warm line. Like a human.",
+   "t": "Who Covers Support",
+   "x": "Someone has to watch the support inbox until 5. The group chat goes very quiet.",
+   "who": "boss",
+   "line": "Any volunteers? Anyone?",
    "c": [
     [
-     "Add 'Happy holidays'",
-     [
-      0,
-      1,
-      0
-     ],
-     "Fine. Nobody reads past the first line."
-    ],
-    [
-     "Add a joke",
-     [
-      1,
-      -2,
-      0
-     ],
-     "A client replies with a longer joke."
-    ],
-    [
-     "Leave it as is",
-     [
-      1,
-      0,
-      0
-     ],
-     "Cold works. Nobody emails you."
-    ]
-   ]
-  },
-  {
-   "t": "Deploy Freeze",
-   "x": "Cody wants to push one tiny fix before the code freeze at noon.",
-   "who": "dev",
-   "line": "It's one line. What could happen.",
-   "c": [
-    [
-     "Approve it",
+     "Volunteer",
      [
       -4,
-      3,
-      0
-     ],
-     "It works. You still check your phone all night."
-    ],
-    [
-     "Say wait for January",
-     [
-      2,
-      -2,
-      0
-     ],
-     "The bug ships too. It waits with you."
-    ],
-    [
-     "Ask for a rollback plan",
-     [
-      -1,
-      2,
-      0
-     ],
-     "He writes one. It's mostly a prayer."
-    ]
-   ]
-  },
-  {
-   "t": "Half-Empty Meeting",
-   "x": "Three people show up to the 10 AM sync. Harry suggests just calling it.",
-   "who": "realist",
-   "line": "Nobody's deciding anything today.",
-   "c": [
-    [
-     "Cancel it",
-     [
-      3,
-      -1,
-      0
-     ],
-     "Everyone gets 45 minutes back."
-    ],
-    [
-     "Run it anyway",
-     [
-      -2,
-      2,
-      0
-     ],
-     "You take notes for people who won't read them."
-    ],
-    [
-     "Turn it into coffee",
-     [
-      2,
-      1,
-      -3
-     ],
-     "You pay for four lattes."
-    ]
-   ]
-  },
-  {
-   "t": "Holiday Banner",
-   "x": "Dana made a holiday banner for the homepage. Mr. Kim wants it bigger.",
-   "who": "design",
-   "line": "Bigger. He said bigger. Again.",
-   "c": [
-    [
-     "Make it bigger",
-     [
-      -1,
-      2,
-      0
-     ],
-     "It covers the Buy button now."
-    ],
-    [
-     "Push back gently",
-     [
-      0,
-      -1,
-      0
-     ],
-     "He says fine. He means bigger."
-    ],
-    [
-     "Add more snow instead",
-     [
-      1,
-      1,
-      0
-     ],
-     "He says it's bigger. It isn't."
-    ]
-   ]
-  },
-  {
-   "t": "Last Payroll Check",
-   "x": "Sue asks you to confirm your hours before payroll closes at 2.",
-   "who": "accounting",
-   "line": "Before two. Not two-fifteen.",
-   "c": [
-    [
-     "Check it now",
-     [
-      -1,
-      1,
+      4,
       2
      ],
-     "You find one missing day. Worth it."
+     "Three tickets. One is just 'merry xmas'."
     ],
     [
-     "Trust last month",
+     "Wait it out",
      [
       1,
-      0,
-      -2
-     ],
-     "Off by a day. Fixed in January."
-    ],
-    [
-     "Ask Yagun to check",
-     [
-      0,
-      -1,
+      -3,
       0
      ],
-     "He checks his own first. All of them."
+     "He picks you anyway, but now he's annoyed."
+    ],
+    [
+     "Offer to split it",
+     [
+      -1,
+      2,
+      0
+     ],
+     "You get noon to 2. Fair enough."
     ]
    ]
   },
   {
-   "t": "Gift Card Math",
-   "x": "Sal got a gift card from a client. Company policy caps gifts at $50. This one is $75.",
-   "who": "sales",
-   "line": "Technically the card is plastic. Plastic is cheap.",
+   "t": "The Early Release Email",
+   "x": "HR says the office closes at 2. Your calendar still has a 3 PM review on it.",
+   "who": "boss",
+   "line": "The 3 o'clock is still on, right?",
    "c": [
     [
-     "Tell him to report it",
+     "Keep the 3 PM",
      [
-      0,
+      -3,
       2,
       0
      ],
-     "He reports it. He looks at you like you took it."
+     "Just you and him in an empty building."
+    ],
+    [
+     "Move it to the 28th",
+     [
+      2,
+      -1,
+      0
+     ],
+     "He agrees, then sends a 'quick thought' at 3."
+    ],
+    [
+     "Point to the HR email",
+     [
+      3,
+      -3,
+      0
+     ],
+     "Technically right. Socially less so."
+    ]
+   ]
+  },
+  {
+   "t": "Derek's Year in Numbers",
+   "x": "Derek posts a slide of his 2026 stats in the team channel. Nobody asked.",
+   "who": "ace",
+   "line": "Just sharing in case it helps anyone.",
+   "c": [
+    [
+     "React with a thumbs-up",
+     [
+      -1,
+      1,
+      0
+     ],
+     "He replies 'thanks team' to your emoji."
+    ],
+    [
+     "Post your own stats",
+     [
+      -2,
+      3,
+      0
+     ],
+     "Yours are smaller. Everyone can count."
+    ],
+    [
+     "Mute the channel",
+     [
+      3,
+      -2,
+      0
+     ],
+     "Peace. You miss one actual question."
+    ]
+   ]
+  },
+  {
+   "t": "Derek Takes the Good Desk",
+   "x": "With the office empty, Derek moved to the corner desk with the window. Yours is next to the printer.",
+   "who": "ace",
+   "line": "Nobody's using it today, so.",
+   "c": [
+    [
+     "Move to the other window",
+     [
+      3,
+      -1,
+      0
+     ],
+     "Natural light. Slightly bad Wi-Fi."
+    ],
+    [
+     "Stay by the printer",
+     [
+      -2,
+      1,
+      0
+     ],
+     "It jams twice. You fix it twice."
+    ],
+    [
+     "Tell him it's Mr. Kim's",
+     [
+      1,
+      -2,
+      0
+     ],
+     "It isn't. He checks. Awkward."
+    ]
+   ]
+  },
+  {
+   "t": "Derek's Gift Upgrade",
+   "x": "Derek's gift to the team lead is a leather notebook with initials. Your gift was a mug.",
+   "who": "ace",
+   "line": "Mine's nothing. Seriously.",
+   "c": [
+    [
+     "Say the mug is ironic",
+     [
+      -1,
+      1,
+      0
+     ],
+     "Nobody believes this, including you."
+    ],
+    [
+     "Add a gift card",
+     [
+      0,
+      3,
+      -8
+     ],
+     "Now it's a mug with a 25 dollar card."
     ],
     [
      "Say nothing",
      [
       1,
-      -2,
-      0
-     ],
-     "Compliance finds it in February."
-    ],
-    [
-     "Suggest a team lunch with it",
-     [
-      1,
-      1,
-      -2
-     ],
-     "Everyone eats. You cover the tip."
-    ]
-   ]
-  },
-  {
-   "t": "Empty Parking Lot",
-   "x": "The lot is almost empty. You could park right by the door for once.",
-   "who": "freespirit",
-   "line": "Take the boss's spot. He's not coming.",
-   "c": [
-    [
-     "Take the boss's spot",
-     [
-      2,
-      -3,
-      0
-     ],
-     "He came in. For one hour."
-    ],
-    [
-     "Take the second-best spot",
-     [
-      1,
-      0,
-      0
-     ],
-     "Ten fewer steps. Nobody cares."
-    ],
-    [
-     "Park where you always do",
-     [
-      -1,
-      1,
-      0
-     ],
-     "You walk past twelve empty spaces."
-    ]
-   ]
-  },
-  {
-   "t": "Year-End Survey",
-   "x": "HR sent the engagement survey. It closes tonight and it's 40 questions.",
-   "who": "hr",
-   "line": "It's anonymous. Mostly.",
-   "c": [
-    [
-     "Answer honestly",
-     [
-      1,
-      -2,
-      0
-     ],
-     "Your team is three people. They know."
-    ],
-    [
-     "Click 'Agree' on everything",
-     [
-      1,
-      0,
-      0
-     ],
-     "You're the most engaged person on record."
-    ],
-    [
-     "Skip it",
-     [
-      2,
       -1,
       0
      ],
-     "Harper sends a reminder. Then another."
+     "The mug sits next to the notebook. It's fine."
     ]
    ]
   },
   {
-   "t": "Derek's Year Recap",
-   "x": "Derek posts a slide of everything he did this year. Two of the bullets were yours.",
-   "who": "ace",
-   "line": "Team effort. Mostly mine though.",
+   "t": "Code Freeze Exception",
+   "x": "Cody wants to push one small fix before the holiday freeze. It's 11:40 on the 24th.",
+   "who": "dev",
+   "line": "It's one line. One.",
    "c": [
     [
-     "Comment with a correction",
+     "Approve it",
      [
-      0,
-      2,
-      0
-     ],
-     "He edits it. Slowly."
-    ],
-    [
-     "Let it go",
-     [
-      2,
       -3,
-      0
-     ],
-     "You think about it over the break."
-    ],
-    [
-     "Post your own slide",
-     [
-      -2,
       3,
       0
      ],
-     "Now everyone has a slide. It's a war."
+     "It works. You check it four times anyway."
+    ],
+    [
+     "Say no",
+     [
+      2,
+      -2,
+      0
+     ],
+     "He sighs and adds a TODO for January."
+    ],
+    [
+     "Make him wait till 28th",
+     [
+      1,
+      -1,
+      0
+     ],
+     "The bug survives Christmas. So does the site."
     ]
    ]
   },
   {
-   "t": "Leftover Cookies",
-   "x": "A tray of cookies from the party sits in the kitchen. Day three.",
-   "who": "overtime",
-   "line": "Still good. I had six for dinner.",
+   "t": "Pager Handoff",
+   "x": "Cody is on call over the break and wants a backup. He's looking at you.",
+   "who": "dev",
+   "line": "You'd just need to answer if I don't.",
    "c": [
     [
-     "Take two",
+     "Agree to back up",
      [
-      -1,
-      0,
-      1
-     ],
-     "Hard, but sweet."
-    ],
-    [
-     "Take the tray home",
-     [
-      -2,
-      -1,
+      -4,
+      4,
       2
      ],
-     "You eat cookies until the 27th."
+     "Overtime pay. Phone stays on at dinner."
     ],
     [
-     "Throw them out",
-     [
-      1,
-      -1,
-      0
-     ],
-     "Yagun looks at the empty tray for a while."
-    ]
-   ]
-  },
-  {
-   "t": "Badge Stops Working",
-   "x": "Your key card fails at the front door. Security is off until January 2.",
-   "who": "new",
-   "line": "Mine works. Want me to buzz you in?",
-   "c": [
-    [
-     "Let Nina buzz you in",
-     [
-      1,
-      0,
-      0
-     ],
-     "It works. You owe her one."
-    ],
-    [
-     "Work from the lobby",
-     [
-      -2,
-      1,
-      0
-     ],
-     "The lobby Wi-Fi is a rumor."
-    ],
-    [
-     "Go home and work there",
+     "Say you'll be offline",
      [
       3,
       -2,
       0
      ],
-     "Nobody notices. That's the problem."
+     "True. He finds someone else."
+    ],
+    [
+     "Agree for two days",
+     [
+      -2,
+      2,
+      1
+     ],
+     "Only the 26th and 27th. Quiet both days."
     ]
    ]
   },
   {
-   "t": "Last Standup",
-   "x": "Cody asks what everyone's doing over the break, as the standup question.",
+   "t": "The Last Laptop Restart",
+   "x": "Your laptop wants to install 14 updates. You were about to log off for five days.",
    "who": "dev",
-   "line": "I'm reading API docs. For fun.",
+   "line": "Do it now or it'll do it Monday at 9.",
    "c": [
     [
-     "Say 'nothing'",
-     [
-      1,
-      0,
-      0
-     ],
-     "The best answer. Honest."
-    ],
-    [
-     "Make up a hobby",
-     [
-      0,
-      1,
-      0
-     ],
-     "Now you have to learn pottery."
-    ],
-    [
-     "Say you'll check Slack",
-     [
-      -3,
-      2,
-      0
-     ],
-     "You check Slack. Daily."
-    ]
-   ]
-  },
-  {
-   "t": "Shared Doc Edits",
-   "x": "A doc you finished is suddenly full of Mr. Kim's comments. All of them say 'hm'.",
-   "who": "boss",
-   "line": "Hm.",
-   "c": [
-    [
-     "Ask what 'hm' means",
+     "Restart now",
      [
       -1,
       1,
       0
      ],
-     "It means he hasn't read it."
+     "40 minutes of a spinning circle."
     ],
     [
-     "Resolve all of them",
+     "Postpone again",
      [
       1,
-      -2,
-      0
-     ],
-     "He reopens them. One by one."
-    ],
-    [
-     "Reply 'hm' back",
-     [
-      2,
-      -3,
-      0
-     ],
-     "He calls you. It's a long call."
-    ]
-   ]
-  },
-  {
-   "t": "Office Plant Duty",
-   "x": "Someone has to water the plants over the break. Fay already volunteered you.",
-   "who": "freespirit",
-   "line": "You live closest. I checked.",
-   "c": [
-    [
-     "Agree",
-     [
-      -2,
-      2,
-      0
-     ],
-     "You come in on the 29th for a ficus."
-    ],
-    [
-     "Take the plants home",
-     [
       -1,
-      1,
-      -1
+      0
      ],
-     "Your car smells like soil."
+     "Future you will deal with it."
     ],
     [
-     "Say no",
+     "Ask Cody to watch it",
      [
       2,
       -2,
       0
      ],
-     "The ficus does not make it."
+     "He watches. He also judges your desktop."
     ]
    ]
   },
   {
-   "t": "Campaign Timing",
-   "x": "Tina wants to schedule a New Year email for 12:01 AM on January 1.",
-   "who": "marketer",
-   "line": "Nobody else will be in the inbox. We win.",
-   "c": [
-    [
-     "Schedule it",
-     [
-      0,
-      2,
-      0
-     ],
-     "Open rate is decent. Unsubscribes too."
-    ],
-    [
-     "Push it to the 2nd",
-     [
-      1,
-      -1,
-      1
-     ],
-     "Quieter. Still fine."
-    ],
-    [
-     "Kill it",
-     [
-      2,
-      -2,
-      0
-     ],
-     "Tina writes it anyway. For next year."
-    ]
-   ]
-  },
-  {
-   "t": "Overtime Offer",
-   "x": "Yagun says the client needs someone on call on the 24th. Double pay.",
-   "who": "overtime",
-   "line": "Double pay. Double. Think about it.",
-   "c": [
-    [
-     "Take the shift",
-     [
-      -5,
-      2,
-      7
-     ],
-     "Nobody calls. You get paid to watch TV."
-    ],
-    [
-     "Split it with him",
-     [
-      -2,
-      1,
-      3
-     ],
-     "Half a day each. Fair."
-    ],
-    [
-     "Say no",
-     [
-      3,
-      -1,
-      -2
-     ],
-     "You spend the 24th like a person."
-    ]
-   ]
-  },
-  {
-   "t": "Font Size Fight",
-   "x": "Dana sends the final menu design. Harry wants the text bigger so people can read it.",
-   "who": "realist",
-   "line": "I'm 41. I can't see this.",
-   "c": [
-    [
-     "Side with Harry",
-     [
-      0,
-      1,
-      0
-     ],
-     "Bigger text. Dana sighs."
-    ],
-    [
-     "Side with Dana",
-     [
-      0,
-      -1,
-      0
-     ],
-     "It looks great. Nobody can read it."
-    ],
-    [
-     "Make one big, one small",
-     [
-      -1,
-      2,
-      0
-     ],
-     "Everyone is a little unhappy. Perfect."
-    ]
-   ]
-  },
-  {
-   "t": "Mug Exchange Rules",
-   "x": "Sue proposes a $10 mug exchange for tomorrow. Some people already bought $30 mugs.",
-   "who": "accounting",
-   "line": "Ten dollars. I have a spreadsheet.",
-   "c": [
-    [
-     "Bring a $10 mug",
-     [
-      0,
-      1,
-      0
-     ],
-     "Your mug is honest. It's small."
-    ],
-    [
-     "Bring the nice mug",
-     [
-      0,
-      2,
-      -4
-     ],
-     "Sue lowers her eyes at you."
-    ],
-    [
-     "Bring nothing",
-     [
-      1,
-      -2,
-      1
-     ],
-     "You get a mug anyway. Guilt."
-    ]
-   ]
-  },
-  {
-   "t": "Holiday Card List",
-   "x": "Sal wants you to sign 60 client cards before the mail truck at 3.",
-   "who": "sales",
-   "line": "Sign fast. Your name doesn't need a loop.",
-   "c": [
-    [
-     "Sign all 60",
-     [
-      -3,
-      2,
-      0
-     ],
-     "Your signature gets worse each time."
-    ],
-    [
-     "Sign 30, stamp the rest",
-     [
-      -1,
-      1,
-      0
-     ],
-     "Nobody can tell which are real."
-    ],
-    [
-     "Say you're slammed",
-     [
-      1,
-      -2,
-      0
-     ],
-     "Sal signs your name. It's better."
-    ]
-   ]
-  },
-  {
-   "t": "Rookie Asks Off",
-   "x": "Nina asks if she can leave early. Your manager is out.",
-   "who": "new",
-   "line": "Am I allowed? Who decides?",
-   "c": [
-    [
-     "Say yes",
-     [
-      1,
-      1,
-      -1
-     ],
-     "She leaves happy. You cover her last ticket."
-    ],
-    [
-     "Tell her to ask Mr. Kim",
-     [
-      0,
-      -1,
-      0
-     ],
-     "He doesn't answer. She stays."
-    ],
-    [
-     "Say no",
-     [
-      -1,
-      -2,
-      0
-     ],
-     "She stays and reorganizes the supply closet."
-    ]
-   ]
-  },
-  {
-   "t": "Big Redesign Idea",
-   "x": "Dana pitches a full website redesign for January. Kickoff on the 2nd.",
+   "t": "Holiday Card Font",
+   "x": "Dana says the company holiday card uses three fonts. Marketing approved it.",
    "who": "design",
-   "line": "New year, new site. Yes?",
+   "line": "Three fonts. On a card with eight words.",
    "c": [
     [
-     "Say yes",
+     "Back Dana up",
      [
-      -3,
-      3,
+      -1,
+      2,
       0
      ],
-     "January just got very full."
+     "Marketing replies with 'fair'. Then nothing."
+    ],
+    [
+     "Say it's festive",
+     [
+      1,
+      -1,
+      0
+     ],
+     "Dana goes quiet. Not a good quiet."
+    ],
+    [
+     "Stay out of it",
+     [
+      1,
+      -1,
+      0
+     ],
+     "The card goes out. Nobody reads it."
+    ]
+   ]
+  },
+  {
+   "t": "Slides Over the Break",
+   "x": "Dana asks if you can send the January deck content before you leave. It's 1:15.",
+   "who": "design",
+   "line": "Rough is fine. I mean it.",
+   "c": [
+    [
+     "Send it rough",
+     [
+      -2,
+      2,
+      0
+     ],
+     "She says thanks. She clearly means 'oh no'."
+    ],
+    [
+     "Promise it by the 29th",
+     [
+      2,
+      -1,
+      0
+     ],
+     "She'll ask on the 28th."
+    ],
+    [
+     "Send last year's deck",
+     [
+      1,
+      -2,
+      0
+     ],
+     "Same slides. Different year in the footer."
+    ]
+   ]
+  },
+  {
+   "t": "Snow on the Logo",
+   "x": "Dana is adding snow to the website logo for one day only. Someone has to approve it.",
+   "who": "design",
+   "line": "It comes off on the 26th. Promise.",
+   "c": [
+    [
+     "Approve it",
+     [
+      -1,
+      2,
+      0
+     ],
+     "It looks nice. Two people notice."
     ],
     [
      "Ask for a smaller version",
      [
-      0,
+      -1,
       1,
       0
      ],
-     "New buttons. It's a start."
+     "Smaller snow. Same 40 minutes."
     ],
     [
-     "Say let's talk in Q2",
+     "Say ask Mr. Kim",
      [
-      2,
+      1,
       -2,
       0
      ],
-     "She makes a moodboard over the break anyway."
+     "He's at lunch. The snow waits."
     ]
    ]
   },
   {
-   "t": "Laptop Updates",
-   "x": "Cody warns that IT pushes updates tonight. Leave your laptop plugged in.",
-   "who": "dev",
-   "line": "If it's off, it'll update on January 2. For an hour.",
+   "t": "Year-End Number",
+   "x": "Sal is three thousand short of his annual target. A client might sign today if someone calls.",
+   "who": "sales",
+   "line": "They like you. You call.",
    "c": [
     [
-     "Leave it plugged in",
-     [
-      0,
-      1,
-      0
-     ],
-     "You come back to a clean laptop."
-    ],
-    [
-     "Take it home",
+     "Make the call",
      [
       -2,
-      1,
-      0
-     ],
-     "It updates during your nephew's recital."
-    ],
-    [
-     "Ignore it",
-     [
-      1,
-      -1,
-      0
-     ],
-     "January 2. An hour. As promised."
-    ]
-   ]
-  },
-  {
-   "t": "Derek's Coffee Run",
-   "x": "Derek offers to grab coffee for the team. He wants you to Venmo him first.",
-   "who": "ace",
-   "line": "I'll round it up. Easier that way.",
-   "c": [
-    [
-     "Venmo him",
-     [
-      1,
-      0,
-      -3
-     ],
-     "He rounds up a lot."
-    ],
-    [
-     "Pay in cash later",
-     [
-      1,
-      0,
-      -1
-     ],
-     "He reminds you of it in January."
-    ],
-    [
-     "Skip coffee",
-     [
-      -1,
-      -1,
+      3,
       1
      ],
-     "You drink the office brew. It's warm."
+     "They sign. Sal sends a gif of a turkey."
+    ],
+    [
+     "Say it's his account",
+     [
+      1,
+      -2,
+      0
+     ],
+     "Fair. He calls. They don't pick up."
+    ],
+    [
+     "Email them instead",
+     [
+      1,
+      1,
+      -1
+     ],
+     "They reply on January 4th."
     ]
    ]
   },
   {
-   "t": "Unread Count",
-   "x": "You have 214 unread emails. The break starts in six hours.",
-   "who": "realist",
-   "line": "Mark all as read. It's a lifestyle.",
+   "t": "Client Gift Basket",
+   "x": "A client sent a huge gift basket. Sal wants to split it. There's one bottle of wine.",
+   "who": "sales",
+   "line": "Whoever helped on the account gets first pick.",
    "c": [
     [
-     "Mark all as read",
+     "Take the wine",
      [
+      0,
+      -1,
+      2
+     ],
+     "Sal says 'great pick'. He wanted it."
+    ],
+    [
+     "Take the chocolate",
+     [
+      -1,
+      1,
+      1
+     ],
+     "It's the fancy kind. Good call."
+    ],
+    [
+     "Pass to the rookie",
+     [
+      1,
+      2,
+      -2
+     ],
+     "Nina is thrilled. Everyone sees."
+    ]
+   ]
+  },
+  {
+   "t": "Out-of-Office Reply",
+   "x": "Sal says your auto-reply sounds like you're quitting.",
+   "who": "sales",
+   "line": "'I will be away' sounds very final.",
+   "c": [
+    [
+     "Rewrite it",
+     [
+      -1,
+      1,
+      0
+     ],
+     "Version four mentions the 28th twice."
+    ],
+    [
+     "Leave it",
+     [
+      1,
+      -1,
+      0
+     ],
+     "Two clients ask if you're okay."
+    ],
+    [
+     "Copy Sal's",
+     [
+      1,
+      -1,
+      0
+     ],
+     "His has a snowman. Now yours does too."
+    ]
+   ]
+  },
+  {
+   "t": "Countdown Post",
+   "x": "Tina wants a 'days until 2027' post scheduled for every day this week. Copy is due today.",
+   "who": "marketer",
+   "line": "Just seven short lines. Easy.",
+   "c": [
+    [
+     "Write all seven",
+     [
+      -3,
       3,
+      0
+     ],
+     "Line five is 'Almost there'. It counts."
+    ],
+    [
+     "Write two",
+     [
+      1,
+      -1,
+      0
+     ],
+     "She writes the rest. Hers are better."
+    ],
+    [
+     "Use one line seven times",
+     [
+      2,
       -3,
       0
      ],
-     "Three were important. You find out on the 28th."
-    ],
-    [
-     "Read the newest 20",
-     [
-      1,
-      0,
-      0
-     ],
-     "Good enough. Nothing's on fire."
-    ],
-    [
-     "Read them all",
-     [
-      -5,
-      3,
-      0
-     ],
-     "You finish at 7. You feel strangely clean."
+     "She notices by line two."
     ]
    ]
   },
   {
-   "t": "Mandatory Fun",
-   "x": "HR planned an online trivia game for 2 PM. Cameras on.",
-   "who": "hr",
-   "line": "It's optional. But we take attendance.",
+   "t": "Campaign Results",
+   "x": "Tina asks for the December numbers before break. Half the data comes in on the 31st.",
+   "who": "marketer",
+   "line": "Directionally is fine.",
    "c": [
     [
-     "Join with camera on",
+     "Send partial numbers",
      [
       -1,
       2,
       0
      ],
-     "You win a $10 card. You lose an hour."
+     "She calls them final in a meeting."
     ],
     [
-     "Join, camera off",
+     "Wait for full data",
      [
-      0,
-      0,
+      1,
+      -2,
       0
      ],
-     "You answer two questions. Fine."
+     "She sends hers without yours."
     ],
     [
-     "Skip it",
+     "Send a range",
+     [
+      -1,
+      1,
+      0
+     ],
+     "'Somewhere between fine and great.' She likes it."
+    ]
+   ]
+  },
+  {
+   "t": "Holiday Photo",
+   "x": "Tina wants a team photo for social media. Four people are here. Two are in hoodies.",
+   "who": "marketer",
+   "line": "Stand closer. Look like a team.",
+   "c": [
+    [
+     "Join the photo",
+     [
+      -1,
+      2,
+      0
+     ],
+     "You look tired. It gets 31 likes."
+    ],
+    [
+     "Offer to take it",
+     [
+      1,
+      1,
+      -1
+     ],
+     "You're not in it. Ideal."
+    ],
+    [
+     "Say you're on a call",
      [
       2,
       -2,
       0
      ],
-     "Harper notes it. Kindly."
+     "They take it without you. Fine by you."
+    ]
+   ]
+  },
+  {
+   "t": "Rookie's First Break",
+   "x": "Nina asks if it's okay to leave at 2 when the office closes. She looks worried.",
+   "who": "new",
+   "line": "Do people actually leave at 2?",
+   "c": [
+    [
+     "Say yes, go",
+     [
+      1,
+      1,
+      -1
+     ],
+     "She leaves at 2:01. Good for her."
+    ],
+    [
+     "Say stay till 3",
+     [
+      -1,
+      -2,
+      2
+     ],
+     "She stays till 4. That's on you."
+    ],
+    [
+     "Leave with her",
+     [
+      3,
+      -1,
+      0
+     ],
+     "Two people gone. Nobody minds."
+    ]
+   ]
+  },
+  {
+   "t": "Rookie Gift Panic",
+   "x": "Nina didn't know about the gift exchange. Hers is a pack of gum she found in her bag.",
+   "who": "new",
+   "line": "Is gum a gift? It's spearmint.",
+   "c": [
+    [
+     "Give her your spare",
+     [
+      0,
+      2,
+      -3
+     ],
+     "She gives your candle away. Crisis avoided."
+    ],
+    [
+     "Say gum is fine",
+     [
+      1,
+      -1,
+      0
+     ],
+     "Gum is not fine. She knows."
+    ],
+    [
+     "Run to the store",
+     [
+      -2,
+      2,
+      -2
+     ],
+     "You find a candle in 12 minutes."
+    ]
+   ]
+  },
+  {
+   "t": "Shadowing Request",
+   "x": "Nina wants to shadow you for the afternoon. You were planning to clean your inbox and leave.",
+   "who": "new",
+   "line": "I'll just sit and watch.",
+   "c": [
+    [
+     "Let her",
+     [
+      -2,
+      2,
+      0
+     ],
+     "You actually work. It's weird."
+    ],
+    [
+     "Give her a reading list",
+     [
+      1,
+      -1,
+      0
+     ],
+     "She reads all of it. Then asks questions."
+    ],
+    [
+     "Say not today",
+     [
+      2,
+      -2,
+      0
+     ],
+     "She asks Derek. He loves this."
+    ]
+   ]
+  },
+  {
+   "t": "Long Week Realism",
+   "x": "Harry says nothing important happens between Christmas and New Year's. He's been here twelve years.",
+   "who": "realist",
+   "line": "Answer emails on the 2nd. They'll wait.",
+   "c": [
+    [
+     "Take his advice",
+     [
+      3,
+      -1,
+      0
+     ],
+     "Nobody emails. He was right."
+    ],
+    [
+     "Check email anyway",
+     [
+      -2,
+      1,
+      0
+     ],
+     "Three newsletters and a calendar invite."
+    ],
+    [
+     "Set one check-in day",
+     [
+      2,
+      1,
+      -1
+     ],
+     "The 29th. Quick, then back to the couch."
+    ]
+   ]
+  },
+  {
+   "t": "Snack Drawer Inventory",
+   "x": "Harry is dividing the snack drawer before break. There are crackers, mints, and one fancy cookie.",
+   "who": "realist",
+   "line": "Food doesn't keep. Take it or bin it.",
+   "c": [
+    [
+     "Take the cookie",
+     [
+      1,
+      -1,
+      0
+     ],
+     "Harry looks at you for a long second."
+    ],
+    [
+     "Take the crackers",
+     [
+      1,
+      1,
+      -1
+     ],
+     "Sensible. Harry approves."
+    ],
+    [
+     "Leave it all",
+     [
+      -1,
+      1,
+      0
+     ],
+     "It will be there in January. Unopened."
+    ]
+   ]
+  },
+  {
+   "t": "Final Commit",
+   "x": "Harry tells you he's logging off at noon. He's still logged in at 2.",
+   "who": "realist",
+   "line": "Just closing tabs. Ignore me.",
+   "c": [
+    [
+     "Close yours too",
+     [
+      3,
+      -1,
+      0
+     ],
+     "You leave at 2:05. Nothing explodes."
+    ],
+    [
+     "Wait until he goes",
+     [
+      -2,
+      1,
+      0
+     ],
+     "He leaves at 3:30. You leave at 3:31."
+    ],
+    [
+     "Ask what's up",
+     [
+      -1,
+      2,
+      0
+     ],
+     "A broken report. You fix it together."
+    ]
+   ]
+  },
+  {
+   "t": "Expense Deadline",
+   "x": "Sue says unsubmitted receipts will be reimbursed in February. You have six in your wallet.",
+   "who": "accounting",
+   "line": "Today at 1, or it waits.",
+   "c": [
+    [
+     "Submit them now",
+     [
+      -1,
+      1,
+      4
+     ],
+     "Five pass. One is a parking stub."
+    ],
+    [
+     "Wait until January",
+     [
+      1,
+      0,
+      -4
+     ],
+     "February money. February you."
+    ],
+    [
+     "Submit the big ones",
+     [
+      -1,
+      1,
+      2
+     ],
+     "Two receipts. The coffees stay crumpled."
     ]
    ]
   },
   {
    "t": "Budget Leftover",
-   "x": "Mr. Kim says the team has $400 left in the budget. Spend it or lose it.",
-   "who": "boss",
-   "line": "Buy something we need. Or want. Today.",
+   "x": "Sue says the team has 300 left in the budget. It disappears on the 31st.",
+   "who": "accounting",
+   "line": "Spend it or lose it. Your call.",
    "c": [
     [
-     "Buy a coffee machine",
+     "Buy a new monitor",
      [
-      3,
+      1,
+      2,
+      -3
+     ],
+     "It arrives in January. You'll take it."
+    ],
+    [
+     "Team lunch now",
+     [
+      2,
       1,
       -2
      ],
-     "Best decision of the year. You buy the beans."
+     "Pizza for four. Leftovers for one."
     ],
     [
-     "Buy new chairs",
+     "Return it",
      [
       1,
-      2,
+      -1,
       0
      ],
-     "Delivery in March. Still counts."
-    ],
-    [
-     "Return it to finance",
-     [
-      0,
-      -2,
-      0
-     ],
-     "Sue thanks you. Nobody else does."
+     "Sue says 'noted'. Nobody else knows."
     ]
    ]
   },
   {
-   "t": "Holiday Post Copy",
-   "x": "Tina asks you to write the company's holiday post. Twenty minutes to post time.",
-   "who": "marketer",
-   "line": "Short. Warm. No puns.",
+   "t": "Holiday Schedule Form",
+   "x": "Harper sends a form to confirm your days off. You already sent it. Twice.",
+   "who": "hr",
+   "line": "Just one more time, for the system.",
    "c": [
     [
-     "Write it fast",
+     "Fill it in again",
      [
       -1,
-      2,
-      0
-     ],
-     "It's fine. Three likes."
-    ],
-    [
-     "Use last year's post",
-     [
-      1,
-      -2,
-      0
-     ],
-     "Someone notices the year is wrong."
-    ],
-    [
-     "Write it with a pun",
-     [
-      0,
       1,
       0
      ],
-     "Tina deletes the pun. It got a laugh."
+     "Form version three. It saves."
+    ],
+    [
+     "Reply 'already done'",
+     [
+      1,
+      -1,
+      0
+     ],
+     "She replies with a screenshot of nothing."
+    ],
+    [
+     "Call her",
+     [
+      -1,
+      1,
+      0
+     ],
+     "It's fixed in 40 seconds. Calling works."
     ]
    ]
   },
   {
-   "t": "Last Client Call",
-   "x": "Sal's client wants a quick call at 5 PM on the 23rd to 'close out the year'.",
-   "who": "sales",
-   "line": "They want to talk about next year. Today.",
+   "t": "Party Attendance Note",
+   "x": "Harper noted who skipped the holiday party. Your name is on the list.",
+   "who": "hr",
+   "line": "No pressure. It's just for planning.",
    "c": [
     [
-     "Take the call",
+     "Explain you were sick",
+     [
+      -1,
+      1,
+      0
+     ],
+     "She says 'feel better' in December."
+    ],
+    [
+     "Say nothing",
+     [
+      1,
+      -1,
+      0
+     ],
+     "The list quietly stays a list."
+    ],
+    [
+     "Offer to plan next year",
      [
       -3,
       3,
       0
      ],
-     "It's 50 minutes about January."
-    ],
+     "Congrats. You're the party person now."
+    ]
+   ]
+  },
+  {
+   "t": "Working Through Break",
+   "x": "Yagun says he'll be in the office on the 26th. He asks if you want anything done.",
+   "who": "overtime",
+   "line": "I'll be here anyway. No family stuff.",
+   "c": [
     [
-     "Send a summary email",
-     [
-      1,
-      0,
-      0
-     ],
-     "They reply 'thanks'. Done."
-    ],
-    [
-     "Move it to the 5th",
+     "Give him a task",
      [
       2,
       -1,
       0
      ],
-     "They say great. You dread the 5th."
+     "He finishes it. You feel bad."
+    ],
+    [
+     "Say no, rest",
+     [
+      -1,
+      1,
+      0
+     ],
+     "He comes in anyway. He sends a selfie."
+    ],
+    [
+     "Join him for a day",
+     [
+      -4,
+      3,
+      2
+     ],
+     "Silent office. Strangely productive."
+    ]
+   ]
+  },
+  {
+   "t": "Ninth Hour",
+   "x": "It's 4 PM on Christmas Eve. Yagun is still on his second spreadsheet.",
+   "who": "overtime",
+   "line": "Just finishing one thing.",
+   "c": [
+    [
+     "Leave without a word",
+     [
+      3,
+      -1,
+      0
+     ],
+     "You hear typing as the door shuts."
+    ],
+    [
+     "Stay and help",
+     [
+      -3,
+      2,
+      1
+     ],
+     "Done by 5:30. He thanks you twice."
+    ],
+    [
+     "Tell him to go home",
+     [
+      -1,
+      1,
+      0
+     ],
+     "He nods. He doesn't move."
+    ]
+   ]
+  },
+  {
+   "t": "Walk Before Five",
+   "x": "Fay wants to walk to the holiday market at 3. 'For culture.' The office closed at 2 anyway.",
+   "who": "freespirit",
+   "line": "We're technically free. Come on.",
+   "c": [
+    [
+     "Go with her",
+     [
+      3,
+      0,
+      -5
+     ],
+     "Mulled cider and a mug you didn't need."
+    ],
+    [
+     "Say you need to finish",
+     [
+      -1,
+      1,
+      0
+     ],
+     "You finish. She sends a photo of churros."
+    ],
+    [
+     "Go but skip shopping",
+     [
+      2,
+      0,
+      -1
+     ],
+     "One cider. You stick to the plan."
+    ]
+   ]
+  },
+  {
+   "t": "Secret Message",
+   "x": "Fay leaves a sticky note on every monitor: 'Go home.' Mr. Kim gets one too.",
+   "who": "freespirit",
+   "line": "Someone had to say it.",
+   "c": [
+    [
+     "Leave the note up",
+     [
+      2,
+      -1,
+      0
+     ],
+     "Mr. Kim reads it. He goes home."
+    ],
+    [
+     "Take yours down",
+     [
+      -1,
+      1,
+      0
+     ],
+     "Neat desk. Note in the bin."
+    ],
+    [
+     "Write one back",
+     [
+      1,
+      -1,
+      0
+     ],
+     "'You first.' She leaves at 2:01."
     ]
    ]
   }
  ],
  "endings": {
   "burnout": {
-   "i": "🛌",
-   "t": "Out Before the Break",
-   "x": "You made it to the 23rd and then slept through the 24th. And the 25th.",
-   "who": "overtime",
-   "line": "Same thing happened to me. Every year.",
+   "i": "🛋️",
+   "t": "Asleep by Seven",
+   "x": "You got home and fell asleep on the couch with your coat on. You woke up on the 26th.",
+   "who": "realist",
+   "line": "Happens to everyone the first time.",
    "mark": "",
    "fortune": {
-    "t": "Rest comes in slower than you planned. It still comes.",
-    "tip": "Keep one day of the break with nothing in it.",
-    "item": "Thick socks",
-    "color": "Gray",
-    "num": 12
+    "t": "Your body wants a slow week. Let it have one.",
+    "tip": "Keep tomorrow's plans small.",
+    "item": "Big blanket",
+    "color": "Forest green",
+    "num": 7
    }
   },
   "fired": {
    "i": "📦",
-   "t": "Box by the Door",
-   "x": "Your last day before the break was your last day. The plant goes with you.",
-   "who": "realist",
-   "line": "Take the good stapler. Nobody'll miss it.",
+   "t": "Box Before Break",
+   "x": "Your badge stopped working at 1:58. The box was already by your desk.",
+   "who": "boss",
+   "line": "Bad timing. I know. Happy holidays.",
    "mark": "",
    "fortune": {
-    "t": "A door closed in December. January has others.",
-    "tip": "Update your resume while the year's still fresh in your head.",
-    "item": "Cardboard box",
+    "t": "A clean slate shows up early this year.",
+    "tip": "Update one line on your resume tonight.",
+    "item": "Fresh notebook",
     "color": "Navy",
-    "num": 31
+    "num": 41
    }
   },
   "broke": {
    "i": "🧾",
-   "t": "The Gifts Won",
-   "x": "Every mug, card and coffee run added up. Your account noticed before you did.",
+   "t": "Gift Debt",
+   "x": "The gifts, the cider, the extra lunch. Your card says no at the train station.",
    "who": "accounting",
-   "line": "I ran the numbers. Don't ask.",
+   "line": "Receipts are due in January. All of them.",
    "mark": "",
    "fortune": {
-    "t": "Money is tight for a bit. That's fine. It's a bit.",
-    "tip": "Write down what you spent this month, just once.",
-    "item": "Pocket notebook",
-    "color": "Forest green",
-    "num": 8
+    "t": "Money comes back slower than it leaves. It still comes back.",
+    "tip": "Write down what you spent this week. Just once.",
+    "item": "Pocket calendar",
+    "color": "Gray",
+    "num": 12
    }
   },
   "promo": {
-   "i": "🏅",
-   "t": "Quietly Promoted",
-   "x": "Mr. Kim says it on the way out, coat already on: you're a lead in January.",
+   "i": "🎁",
+   "t": "Unexpected Bonus",
+   "x": "Mr. Kim calls at 1:55. You're leading the new project in January.",
    "who": "boss",
-   "line": "Don't tell anyone yet. Except your mother.",
-   "mark": "",
+   "line": "Start fresh on the 4th. Think about it over the break.",
+   "mark": "⭐",
    "fortune": {
-    "t": "Somebody was paying attention. More than you thought.",
-    "tip": "Write down three wins before you forget them over the break.",
+    "t": "People noticed this year, even if they didn't say it.",
+    "tip": "Rest first. Plan on the 3rd.",
     "item": "Good pen",
-    "color": "Burgundy",
-    "num": 64
+    "color": "Gold",
+    "num": 88
    }
   },
   "calm": {
-   "i": "🕯️",
-   "t": "Logged Off at Five",
-   "x": "No promotion, no disaster. You closed the laptop at five and nobody called.",
+   "i": "🎄",
+   "t": "Out by Two",
+   "x": "No drama. You left at 2, caught an early train, and nobody needed you.",
    "who": "freespirit",
-   "line": "Best day of the year, honestly.",
+   "line": "That's the dream, right there.",
    "mark": "",
    "fortune": {
-    "t": "A quiet week ahead. Let it stay quiet.",
-    "tip": "Turn off work notifications until the 28th.",
-    "item": "Paperback novel",
-    "color": "Cream",
-    "num": 23
+    "t": "A quiet holiday with nothing urgent in it.",
+    "tip": "Leave your laptop at the office if you can.",
+    "item": "Warm socks",
+    "color": "Burgundy",
+    "num": 24
    }
   }
  },
