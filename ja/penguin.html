@@ -220,7 +220,7 @@ canvas#game{width:100%;height:100%;display:block;touch-action:none}
       <div class="pg-overlay" id="ovStart">
         <div class="pg-card">
           <h1>🐧 ペンギン大冒険</h1>
-          <p class="sub">制限時間内に氷の穴とアザラシをかわして<br>南極基地（1000m）まで走ろう！</p>
+          <p class="sub">制限時間内に氷の穴とアザラシをかわして<br>南極基地（1000m）まで走ります。</p>
           <div class="legend-row">
             <div>🕳️ 氷の穴 · ジャンプ</div>
             <div>🦭 アザラシ · よけるかジャンプ</div>
@@ -390,7 +390,7 @@ function finishGame(win){
     if(score>bestScore){ bestScore=score; setNum(K_SCORE,bestScore); }
     if(bestTime<=0||elapsed<bestTime){ bestTime=elapsed; setNum(K_TIME,bestTime); }
     $('endTitle').textContent=`🏁 STAGE ${stage} 基地に到着！`;
-    $('endSub').textContent=`タイムボーナス +${timeBonus.toLocaleString()}点！見事に完走！🎉`;
+    $('endSub').textContent=`タイムボーナス +${timeBonus.toLocaleString()}点。完走しました。`;
     $('endScoreTxt').textContent=`${score.toLocaleString()}点`;
     $('endTimeTxt').textContent=`${elapsed.toFixed(1)}秒`;
     $('btnNext').style.display='block';
@@ -399,7 +399,7 @@ function finishGame(win){
   }else{
     if(score>bestScore){ bestScore=score; setNum(K_SCORE,bestScore); }
     $('endTitle').textContent='⏰ タイムアップ！';
-    $('endSub').textContent=`基地まであと ${Math.ceil(GOAL_DIST-dist)}m。もう一度走ってみる？`;
+    $('endSub').textContent=`基地まであと ${Math.ceil(GOAL_DIST-dist)}m。`;
     $('endScoreTxt').textContent=`${score.toLocaleString()}点`;
     $('endTimeTxt').textContent=`${Math.floor(dist)}m 走った`;
     $('btnNext').style.display='none';

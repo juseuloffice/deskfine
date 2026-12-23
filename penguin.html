@@ -220,7 +220,7 @@ canvas#game{width:100%;height:100%;display:block;touch-action:none}
       <div class="pg-overlay" id="ovStart">
         <div class="pg-card">
           <h1>🐧 펭귄 대모험</h1>
-          <p class="sub">제한 시간 안에 얼음 구멍과 물범을 피해<br>남극 기지(1000m)까지 달려가세요!</p>
+          <p class="sub">제한 시간 안에 얼음 구멍과 물범을 피해<br>남극 기지(1000m)까지 달려요.</p>
           <div class="legend-row">
             <div>🕳️ 얼음 구멍 · 점프</div>
             <div>🦭 물범 · 회피·점프</div>
@@ -390,7 +390,7 @@ function finishGame(win){
     if(score>bestScore){ bestScore=score; setNum(K_SCORE,bestScore); }
     if(bestTime<=0||elapsed<bestTime){ bestTime=elapsed; setNum(K_TIME,bestTime); }
     $('endTitle').textContent=`🏁 STAGE ${stage} 기지 도착!`;
-    $('endSub').textContent=`시간 보너스 +${timeBonus.toLocaleString()}점! 멋지게 완주했어요 🎉`;
+    $('endSub').textContent=`시간 보너스 +${timeBonus.toLocaleString()}점. 완주했어요.`;
     $('endScoreTxt').textContent=`${score.toLocaleString()}점`;
     $('endTimeTxt').textContent=`${elapsed.toFixed(1)}초`;
     $('btnNext').style.display='block';
@@ -399,7 +399,7 @@ function finishGame(win){
   }else{
     if(score>bestScore){ bestScore=score; setNum(K_SCORE,bestScore); }
     $('endTitle').textContent='⏰ 시간 초과!';
-    $('endSub').textContent=`기지까지 ${Math.ceil(GOAL_DIST-dist)}m 남았어요. 한 번 더 달려 볼까요?`;
+    $('endSub').textContent=`기지까지 ${Math.ceil(GOAL_DIST-dist)}m 남았어요.`;
     $('endScoreTxt').textContent=`${score.toLocaleString()}점`;
     $('endTimeTxt').textContent=`${Math.floor(dist)}m 달림`;
     $('btnNext').style.display='none';
