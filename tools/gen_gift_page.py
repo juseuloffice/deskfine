@@ -60,12 +60,12 @@ HEAD = """<!DOCTYPE html><html lang="ko"><head>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}gtag('js',new Date());gtag('config','G-6Q23JJHGC8');</script>
 <style>
 .gq{{margin:28px 0 10px}}.gq h2{{margin:0 0 4px;font-size:22px;font-weight:900}}.gq p{{margin:0;color:var(--sub);font-weight:700;font-size:14px}}
-.grid.g3{{grid-template-columns:repeat(3,1fr)}}
+.grid.g2{{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.grid.g3{{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .item .ck{{display:block;font-size:12px;color:#4a4a52;font-weight:700;margin:-2px 0 8px}}
 .item a.buy{{margin-left:0}}
 .tipbox{{margin:30px 0 0;padding:14px 16px;background:#F1FFFB;border:2.5px solid var(--line);border-radius:12px;font-size:14.5px;font-weight:700;line-height:1.7}}
-@media(max-width:900px){{.grid.g3{{grid-template-columns:repeat(2,1fr)}}}}
-@media(max-width:560px){{.grid.g3{{grid-template-columns:1fr}}}}
+@media(max-width:640px){{.grid.g2,.grid.g3{{grid-template-columns:1fr}}}}
 </style>
 </head><body><div class="wrap">
 <header class="top"><a class="logo" href="index.html"><img src="logo.png" alt="deskfine" height="44"></a><nav class="menu"><a href="index.html">홈</a><a href="game.html">직장인 생존기</a><a href="games.html">미니게임</a><a href="shop.html" class=on>데스크 상점</a><a href="stories.html">살아가는 이야기</a></nav></header>
@@ -85,7 +85,7 @@ def main():
                '<p>상점에 있는 책상 소품을 받는 사람에 맞춰 묶었어요. 상품 링크는 네이버 쇼핑 커넥트 제휴 링크이고, 가격은 네이버쇼핑에서 확인할 수 있어요.</p></div>')
     for title, line, items in GROUPS:
         out.append('<div class="gq"><h2>%s</h2><p>%s</p></div>' % (esc(title), esc(line)))
-        out.append('<div class="grid g3">')
+        out.append('<div class="%s">' % ("grid g2" if len(items) == 2 else "grid g3"))
         for name, emo, one, check in items:
             u = links.get(name)
             if isinstance(u, str) and u.startswith("https://"):
