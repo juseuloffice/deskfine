@@ -602,7 +602,7 @@
         li.appendChild(a); ul.appendChild(li);
       });
       box.appendChild(ul);
-      box.appendChild(el('p', 'disc', '이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.'));
+      box.appendChild(el('p', 'disc', '이 포스팅은 네이버 쇼핑 커넥트 활동의 일환으로 판매 발생 시 수수료를 제공받습니다.'));
     }
     const more = el('div', 'tools rmore');
     const g = el('a', 'btn', '직장인 생존기도 해보기'); g.href = '../game.html';
