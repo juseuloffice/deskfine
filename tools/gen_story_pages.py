@@ -12,8 +12,8 @@
   새 글을 넣을 때 여기에 한 줄씩 추가하면 된다.
 - 사이트맵(sitemap.xml)의 stories/<슬러그>.html 항목도 함께 맞춘다.
 - 글에 "picks": [{"name": 상품명, "line": 한 줄, "check": 고르는 기준}] 이 있으면
-  본문 뒤에 "이 글에 나온 물건" 상자를 붙인다. 상품명은 links.json 에 있는 것만 쓰고
-  (없으면 멈춘다), 링크는 쿠팡 파트너스 제휴 링크라는 안내를 제목 아래와 상자 안에 둔다.
+  본문 뒤에 "이 글에 나온 물건" 상자를 붙인다. 상품명이 links.json 에 있으면 그 제휴 링크(네이버
+  쇼핑 커넥트)로, 없으면 상점(../shop.html)으로 연결하고, 제휴 링크 안내를 제목 아래와 상자 안에 둔다.
   picks 가 있는 글은 TIP 한 줄이 없어도 된다.
 """
 import html
@@ -309,7 +309,7 @@ def main():
         body.append("<h1>%s</h1>" % esc(s["title"]))
         picks = s.get("picks") or []
         if picks:
-            body.append('<p class="aff">이 글에는 쿠팡 파트너스 제휴 링크가 있어요.</p>')
+            body.append('<p class="aff">이 글에는 네이버 쇼핑 커넥트 제휴 링크가 있어요.</p>')
         body.append('<div class="bd">')
         for p in paragraphs(s["body"]):
             body.append("<p>%s</p>" % esc(p))
@@ -319,12 +319,13 @@ def main():
             body.append('<section class="picks"><h2>이 글에 나온 물건</h2><ul>')
             for pk in picks:
                 u = links.get(pk["name"])
-                if not (isinstance(u, str) and u.startswith("https://")):
-                    raise SystemExit("links.json 에 없는 상품: %s (%s)" % (pk["name"], slug))
-                body.append('<li><b>%s</b> %s<span class="ck">고르는 기준: %s</span>'
-                            '<a href="%s" target="_blank" rel="noopener nofollow sponsored">쿠팡에서 보기 →</a></li>'
-                            % (esc(pk["name"]), esc(pk["line"]), esc(pk["check"]), esc(u)))
-            body.append('</ul><p class="disc">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p></section>')
+                if isinstance(u, str) and u.startswith("https://"):
+                    buy = '<a href="%s" target="_blank" rel="noopener nofollow sponsored">네이버에서 보기 →</a>' % esc(u)
+                else:
+                    buy = '<a href="../shop.html">상점에서 보기 →</a>'
+                body.append('<li><b>%s</b> %s<span class="ck">고르는 기준: %s</span>%s</li>'
+                            % (esc(pk["name"]), esc(pk["line"]), esc(pk["check"]), buy))
+            body.append('</ul><p class="disc">이 포스팅은 네이버 쇼핑 커넥트 활동의 일환으로 판매 발생 시 수수료를 제공받습니다.</p></section>')
         if slug in TIP:
             pre, label, href, post = TIP[slug]
             body.append('<p class="tip">%s<a href="%s">%s</a>%s</p>' % (pre, href, esc(label), post))
