@@ -149,7 +149,7 @@ setTimeout(() => {
   ok(!els.result.hidden && els.play.hidden, '결과 화면이 열림');
   ok(texts.some(t => /형$|칼정리러/.test(t)), '정리 유형 표시');
   ok(texts.includes('합계') && texts.includes('오늘 책상에 올라간 물건'), '합계와 상점 물건');
-  ok(texts.some(t => t.includes('쿠팡 파트너스')), '제휴 안내 문구');
+  ok(texts.some(t => t.includes('네이버 쇼핑 커넥트')), '제휴 안내 문구');
   ok(!els.resbtn.hidden && els.quit.hidden, '다 끝내면 결과 보기 버튼');
   ok(texts.includes('부장님 몰래 칼퇴하기'), '칼퇴 게임 바로가기');
   const ad = els.result.children.find(n => n.className === 'adslot');
