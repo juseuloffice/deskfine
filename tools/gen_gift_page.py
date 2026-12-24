@@ -38,6 +38,19 @@ GROUPS = [
     ]),
 ]
 
+# 상품명 -> assets/products/{slug}.webp 파일 이름
+SLUG = {
+    "무릎 담요": "knee-blanket",
+    "충전식 손난로": "hand-warmer",
+    "어깨 찜질팩": "shoulder-pack",
+    "키보드 팜레스트": "wrist-rest",
+    "메모 패드": "memo-pad",
+    "무소음 타이머": "silent-timer",
+    "무소음 스트레스볼": "stress-ball",
+    "미니 농구대": "mini-hoop",
+    "토스트 무드등": "toast-lamp",
+}
+
 HEAD = """<!DOCTYPE html><html lang="ko"><head>
 <meta name="google-adsense-account" content="ca-pub-3280019622538809"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>연말 동료 선물 고르기 · deskfine</title><link rel="icon" href="favicon.png?v=20261208"><link rel="stylesheet" href="site.css">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3280019622538809" crossorigin="anonymous"></script>
@@ -92,9 +105,9 @@ def main():
                 buy = '<a class="buy" href="%s" target="_blank" rel="noopener nofollow sponsored">네이버에서 보기 →</a>' % esc(u)
             else:
                 buy = '<a class="buy" href="shop.html">상점에서 보기 →</a>'
-            out.append('<div class="item"><div class="em"><span>%s</span></div><b>%s</b><p>%s</p>'
+            out.append('<div class="item"><div class="em has-img"><img src="assets/products/%s.webp" alt="%s" loading="lazy"></div><b>%s</b><p>%s</p>'
                        '<span class="ck">고를 때: %s</span>%s</div>'
-                       % (emo, esc(name), esc(one), esc(check), buy))
+                       % (SLUG[name], esc(name), esc(name), esc(one), esc(check), buy))
         out.append('</div>')
     out.append('<p class="tipbox">공공기관이나 선물 금액 규정이 있는 회사라면 규정부터 확인해요. '
                '책상이 좁은 동료한테는 담요나 찜질팩처럼 서랍에 들어가는 쪽이 받기 편해요. '
