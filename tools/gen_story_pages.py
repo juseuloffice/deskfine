@@ -322,7 +322,7 @@ def main():
                 if isinstance(u, str) and u.startswith("https://"):
                     buy = '<a href="%s" target="_blank" rel="noopener nofollow sponsored">네이버에서 보기 →</a>' % esc(u)
                 else:
-                    buy = '<a href="../shop.html">상점에서 보기 →</a>'
+                    buy = ''  # 링크가 없는 상품은 버튼을 숨긴다(상점에도 없을 수 있음)
                 body.append('<li><b>%s</b> %s<span class="ck">고르는 기준: %s</span>%s</li>'
                             % (esc(pk["name"]), esc(pk["line"]), esc(pk["check"]), buy))
             body.append('</ul><p class="disc">이 포스팅은 네이버 쇼핑 커넥트 활동의 일환으로 판매 발생 시 수수료를 제공받습니다.</p></section>')
