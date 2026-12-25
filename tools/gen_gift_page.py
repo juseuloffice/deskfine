@@ -4,7 +4,7 @@
     python3 tools/gen_gift_page.py
 
 - 상품은 상점(shop.html)에 이미 있는 것만 쓰고, 링크는 links.json 에서 읽는다.
-  links.json 에 없는 상품은 상점(shop.html)으로 연결한다(‘상점에서 보기 →’).
+  links.json 에 없는 상품은 버튼을 달지 않는다(상점에도 없을 수 있어서).
 - 가격은 네이버쇼핑에서 바뀌므로 적지 않는다. 금액대 제목을 붙이려면 네이버쇼핑 가격을 확인한 뒤에 한다.
 - 사이트맵(sitemap.xml)에 gift.html 항목이 없으면 넣는다.
 """
@@ -20,7 +20,7 @@ TODAY = "2026-12-22"
 # (묶음 제목, 한 줄, [(상품명, 이모지, 한 줄, 고를 때)])
 GROUPS = [
     ("추위 많이 타는 동료", "창가 자리, 히터 바람이 안 닿는 자리에 앉은 사람.", [
-        ("무릎 담요", "🛏️", "춥다는 사무실, 무릎만 챙겨요.", "의자에 걸어 둘 수 있게 너무 크지 않은 것"),
+        ("무릎 담요", "🛏️", "춥다는 사무실, 무릎만 챙겨요.", "의자에 걸어 둘 만한 크기인지"),
         ("충전식 손난로", "🔥", "출근길부터 퇴근까지 손을 데워요.", "USB 충전인지, 겉면이 뜨거워지지 않는지"),
     ]),
     ("모니터를 오래 보는 동료", "오후만 되면 목을 돌리고 손목을 터는 사람.", [
@@ -95,7 +95,7 @@ def main():
     desc = "연말에 동료한테 건넬 책상 소품을 받는 사람에 맞춰 묶었어요. 추위 타는 동료, 모니터 오래 보는 동료, 새해 계획 세우는 동료, 마니또까지."
     out = [HEAD.format(url=url, desc=esc(desc), site=SITE)]
     out.append('<div class="hero sm pk"><h1>연말 동료 선물 고르기</h1>'
-               '<p>상점에 있는 책상 소품을 받는 사람에 맞춰 묶었어요. 상품 링크는 네이버 쇼핑 커넥트 제휴 링크이고, 가격은 네이버쇼핑에서 확인할 수 있어요.</p></div>')
+               '<p>상점에 있는 책상 소품을 받는 사람에 맞춰 묶었어요. 상품 링크는 네이버 쇼핑 커넥트 제휴 링크예요. 가격은 네이버쇼핑에서 볼 수 있어요.</p></div>')
     for title, line, items in GROUPS:
         out.append('<div class="gq"><h2>%s</h2><p>%s</p></div>' % (esc(title), esc(line)))
         out.append('<div class="%s">' % ("grid g2" if len(items) == 2 else "grid g3"))
@@ -104,7 +104,7 @@ def main():
             if isinstance(u, str) and u.startswith("https://"):
                 buy = '<a class="buy" href="%s" target="_blank" rel="noopener nofollow sponsored">네이버에서 보기 →</a>' % esc(u)
             else:
-                buy = '<a class="buy" href="shop.html">상점에서 보기 →</a>'
+                buy = ''  # 링크가 없는 상품은 버튼을 숨긴다(상점에도 없을 수 있음)
             out.append('<div class="item"><div class="em has-img"><img src="assets/products/%s.webp" alt="%s" loading="lazy"></div><b>%s</b><p>%s</p>'
                        '<span class="ck">고를 때: %s</span>%s</div>'
                        % (SLUG[name], esc(name), esc(name), esc(one), esc(check), buy))
