@@ -12,6 +12,12 @@
        결과 카드 이미지를 만들어 공유 시트로 보내고, 파일 공유가 안 되는 화면은 이미지를 저장해요.
 */
 (function (w, d) {
+  // 안내 문구는 페이지 언어(ko / en / ja)에 맞춰요.
+  var dlang = ((d.documentElement && d.documentElement.lang) || '').toLowerCase();
+  var isEn = dlang.indexOf('en') === 0;
+  var isJa = dlang.indexOf('ja') === 0;
+  function pick(ko, en, ja) { return isEn ? en : (isJa ? ja : ko); }
+
   function track(event, params) {
     try { if (typeof w.gtag === 'function') w.gtag('event', event, params || {}); } catch (e) { /* 태그가 없어도 게임은 그대로 */ }
   }
@@ -53,9 +59,8 @@
     var text = opts.text || '';
     var url = opts.url || location.href;
     var meta = opts.meta || {};
-    var isEn = (((d.documentElement && d.documentElement.lang) || '').toLowerCase().indexOf('en') === 0);
-    var copiedMsg = opts.copied || (isEn ? 'Link copied' : '링크가 복사됐어요');
-    var failMsg = opts.failed || (isEn ? "Couldn't copy. Press and hold the address to copy." : '복사가 안 돼요. 주소를 길게 눌러 복사해 주세요');
+    var copiedMsg = opts.copied || pick('링크가 복사됐어요', 'Link copied', 'リンクをコピーしました');
+    var failMsg = opts.failed || pick('복사가 안 돼요. 주소를 길게 눌러 복사해 주세요', "Couldn't copy. Press and hold the address to copy.", 'コピーできません。アドレスを長押しでコピーしてください');
 
     function done(method) {
       var p = { method: method };
@@ -147,7 +152,7 @@
     var btn = opts.btn || null, old = btn ? btn.textContent : '';
     var name = opts.filename || 'deskfine_결과.png';
     function back(t) { if (!btn) return; btn.textContent = t; setTimeout(function () { btn.textContent = old; }, 2500); }
-    if (btn) btn.textContent = '이미지 만드는 중...';
+    if (btn) btn.textContent = pick('이미지 만드는 중...', 'Making the image...', '画像を作っています…');
     var meta = opts.meta || {};
     function done(method) {
       var p = { method: method };
@@ -164,13 +169,13 @@
       }
       var cl = (w.claude && w.claude.use) ? Promise.resolve().then(function () { return w.claude.use('downloads'); }).catch(function () { return null; }) : Promise.resolve(null);
       return cl.then(function (dl) {
-        if (dl) return dl.save({ filename: name, data: blob }).then(function () { done('image_save'); back('이미지를 저장했어요'); }, function () { back('저장이 취소됐어요'); });
+        if (dl) return dl.save({ filename: name, data: blob }).then(function () { done('image_save'); back(pick('이미지를 저장했어요', 'Image saved', '画像を保存しました')); }, function () { back(pick('저장이 취소됐어요', 'Save cancelled', '保存をやめました')); });
         var a = d.createElement('a');
         a.href = URL.createObjectURL(blob); a.download = name;
         d.body.appendChild(a); a.click(); a.remove();
-        done('image_save'); back('이미지를 저장했어요');
+        done('image_save'); back(pick('이미지를 저장했어요', 'Image saved', '画像を保存しました'));
       });
-    }).catch(function () { back('이미지를 못 만들었어요. 화면을 캡처해 주세요'); });
+    }).catch(function () { back(pick('이미지를 못 만들었어요. 화면을 캡처해 주세요', "Couldn't make the image. Please take a screenshot instead.", '画像を作れませんでした。スクリーンショットでシェアしてください')); });
   }
 
   w.DeskShare = { share: share, shareImage: shareImage, copy: copy, track: track, flash: flash };
