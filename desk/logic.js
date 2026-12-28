@@ -114,6 +114,9 @@
       while (pos < w * h && filled[pos]) pos++;
       if (pos === w * h) return met;
       const r = (pos / w) | 0, c = pos % w;
+      // 조건이 아직 안 지켜졌는데 지킬 방법이 없으면 더 찾지 않아요.
+      // 조건 물건이 서랍에 안 남았거나, 맨 윗줄 조건인데 이미 둘째 줄부터 채우는 중이면(이제 놓는 물건은 이 줄 아래에만 놓여요) 불가능.
+      if (!met && rule && (!groups[rule.item] || used[rule.item] >= groups[rule.item].length || (rule.edge === 'top' && r > 0))) return false;
       for (const id of ids) {
         if (used[id] >= groups[id].length) continue;
         for (const s of shapes[id]) {

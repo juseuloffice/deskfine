@@ -10,7 +10,7 @@
 //   풀이가 여러 개인 책상일수록 쉬워서, 후보를 여러 개 만든 뒤 요일에 맞는 풀이 개수의 책상을 골라요.
 const fs = require('fs');
 const path = require('path');
-const { rotate } = require('../desk/logic.js');
+const { rotate, Desk } = require('../desk/logic.js');
 const { countSolutions, edgeOk } = require('./desk_solver.js');
 
 const ROOT = path.join(__dirname, '..');
@@ -117,6 +117,17 @@ function pickRule(st, rand) {
   return scored[Math.floor(rand() * scored.length)];
 }
 
+// 힌트 검사: 빈 책상에서도, 정답 첫 물건을 놓은 뒤에도 게임의 풀이 찾기(desk/logic.js solve)가 답을 내야 해요.
+// tools/test_desk_logic.js가 같은 것을 검사해요.
+function hintOk(st) {
+  const d = new Desk(st, items);
+  if (!d.solve(st.rule)) return false;
+  const a = st.solution[0], ua = d.pieces.find(p => p.id === a.id).uid;
+  d.pieces[ua].rot = a.rot;
+  if (!d.place(ua, a.r, a.c)) return false;
+  return !!d.solve(st.rule);
+}
+
 function makeStage(key, level, rand) {
   const cands = [];
   while (cands.length < CANDIDATES) {
@@ -131,7 +142,12 @@ function makeStage(key, level, rand) {
   }
   // 풀이 많은 순으로 줄 세우고, 쉬운 날은 앞쪽(풀이 많음), 어려운 날은 뒤쪽(풀이 적음)에서 골라요.
   cands.sort((a, b) => b.ways - a.ways || a.pieces.length - b.pieces.length);
-  const st = cands[Math.round((level - 1) / 4 * (cands.length - 1))];
+  // 게임의 힌트 버튼이 풀이를 못 찾는 책상은 빼요. 요일에 맞는 자리부터 가까운 후보 순으로 봐요.
+  const at = Math.round((level - 1) / 4 * (cands.length - 1));
+  const order = cands.map((_, i) => i).sort((a, b) => Math.abs(a - at) - Math.abs(b - at) || a - b);
+  const pick = order.find(i => hintOk(cands[i]));
+  if (pick === undefined) return makeStage(key, level, rand);
+  const st = cands[pick];
   const out = { key, w: st.w, h: st.h, blocked: st.blocked, pieces: st.pieces,
     solution: st.solution.map(x => ({ id: x.id, rot: x.rot, r: x.r, c: x.c })), ways: Math.min(st.ways, CAP) };
   if (st.rule) out.rule = st.rule;
