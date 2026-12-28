@@ -194,6 +194,8 @@
       </div>
 
       <button class="btn-primary" id="btn-replay" type="button">もう一度脱出する</button>
+      <button class="btn-ghost" id="btn-share" type="button">結果をシェア</button>
+      <button class="btn-ghost" id="btn-shareimg" type="button">結果画像をシェア</button>
       <a class="btn-ghost" href="game.html">会社員サバイバルで遊ぶ</a>
     </div>
   </div>
@@ -203,6 +205,7 @@
 <footer><span>© deskfine</span><span class="fl"><a href="privacy.html">プライバシーポリシー</a><a href="mailto:deskfinehelp@gmail.com">お問い合わせ: deskfinehelp@gmail.com</a></span><span>ひとりで、ひとつのデスクからつくっています。</span></footer>
 </div>
 
+<script src="../share.js"></script>
 <script>
 (function(){
 "use strict";
@@ -627,6 +630,46 @@ document.addEventListener('contextmenu', function(e){
 });
 
 updateIntroStreakBadge();
+
+/* 結果シェア：プレイ結果から文面を組み立てて、共通スクリプトで送ります。 */
+(function(){
+  var btn = $('btn-share');
+  if (!btn) return;
+  btn.addEventListener('click', function(){
+    var d = lastResultData || {};
+    var text;
+    if (lastOutcome === 'win') {
+      text = '今日は定時ダッシュ成功。' + (d.elapsed || '?') + '秒で荷物をまとめて18:00ちょうどに退社しました。'
+           + (d.streak > 1 ? d.streak + '連勝中。' : '') + 'あなたは何秒で出られますか？';
+    } else {
+      text = '定時ダッシュ失敗。' + (d.turns || '?') + '回目のふり向きで見つかりました。あなたは何回で成功しますか？';
+    }
+    DeskShare.share({
+      btn: btn, title: '部長にバレずに定時ダッシュ', text: text, url: 'https://www.deskfine.com/ja/escape.html',
+      meta: { game: 'escape', content_type: 'escape_result', item_id: 'escape' }
+    });
+  });
+})();
+
+/* 結果画像：結果画面の文字をそのままカードに入れてシェアします。 */
+(function(){
+  var b = $('btn-shareimg');
+  if (!b) return;
+  b.addEventListener('click', function(){
+    var tx = function(id){ var e = $(id); return e ? e.textContent.trim() : ''; };
+    var win = lastOutcome === 'win';
+    DeskShare.shareImage({
+      btn: b, filename: '定時ダッシュ_結果.png', title: '部長にバレずに定時ダッシュ',
+      text: win ? '今日は定時ダッシュ成功。あなたは何秒で出られますか？ deskfine.com/ja/escape.html' : '定時ダッシュ失敗。あなたは何回で成功しますか？ deskfine.com/ja/escape.html',
+      card: {
+        kicker: '部長にバレずに定時ダッシュ', title: tx('result-title'), sub: tx('result-desc'),
+        rows: [[tx('lbl-time') || 'クリアタイム', tx('res-time')], ['部長のふり向き', tx('res-turns')], ['今夜のごはん', tx('res-dinner')], ['明日の自分へ', tx('res-quote')]],
+        foot: 'あなたも定時ダッシュに挑戦: deskfine.com/ja/escape.html', bg: '#9fd8c8'
+      },
+      meta: { game: 'escape', content_type: 'escape_image', item_id: 'escape' }
+    });
+  });
+})();
 })();
 </script>
 <script src="../lang.js" defer></script></body>

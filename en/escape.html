@@ -195,6 +195,7 @@
 
       <button class="btn-primary" id="btn-replay" type="button">Try another escape</button>
       <button class="btn-ghost" id="btn-share" type="button">Share my result</button>
+      <button class="btn-ghost" id="btn-shareimg" type="button">Share result image</button>
       <a class="btn-ghost" href="game.html">Play a round of Office Survival</a>
     </div>
   </div>
@@ -647,6 +648,26 @@ updateIntroStreakBadge();
     DeskShare.share({
       btn: btn, title: 'Sneak Out Before Boss Sees', text: text, url: 'https://www.deskfine.com/en/escape.html',
       meta: { game: 'escape', content_type: 'escape_result', item_id: 'escape' }
+    });
+  });
+})();
+
+/* Result image: the result screen text goes straight into the share card. */
+(function(){
+  var b = $('btn-shareimg');
+  if (!b) return;
+  b.addEventListener('click', function(){
+    var tx = function(id){ var e = $(id); return e ? e.textContent.trim() : ''; };
+    var win = lastOutcome === 'win';
+    DeskShare.shareImage({
+      btn: b, filename: 'escape_result.png', title: 'Sneak Out Before Boss Sees',
+      text: win ? 'Clocked out at 6 sharp. How fast can you get out? deskfine.com/en/escape.html' : 'Caught by the boss. How many tries do you need? deskfine.com/en/escape.html',
+      card: {
+        kicker: 'Sneak Out Before Boss Sees', title: tx('result-title'), sub: tx('result-desc'),
+        rows: [[tx('lbl-time') || 'Clear Time', tx('res-time')], ['Boss Glances', tx('res-turns')], ["Tonight's Dinner", tx('res-dinner')], ['Note to Tomorrow', tx('res-quote')]],
+        foot: 'Try your own escape: deskfine.com/en/escape.html', bg: '#9fd8c8'
+      },
+      meta: { game: 'escape', content_type: 'escape_image', item_id: 'escape' }
     });
   });
 })();
