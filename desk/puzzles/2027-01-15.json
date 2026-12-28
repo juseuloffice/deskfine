@@ -1,0 +1,275 @@
+{
+ "date": "2027-01-15",
+ "level": 5,
+ "intro": "금요일 아침. 강트렌 자리 정리하는 날. 상자는 못 치운다.",
+ "stages": [
+  {
+   "key": "am",
+   "w": 5,
+   "h": 5,
+   "blocked": [
+    [
+     1,
+     0
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     4,
+     4
+    ]
+   ],
+   "pieces": [
+    "keyboard",
+    "keyboard",
+    "laptop",
+    "postit",
+    "postit"
+   ],
+   "solution": [
+    {
+     "id": "keyboard",
+     "rot": 2,
+     "r": 0,
+     "c": 0
+    },
+    {
+     "id": "keyboard",
+     "rot": 1,
+     "r": 0,
+     "c": 4
+    },
+    {
+     "id": "postit",
+     "rot": 1,
+     "r": 1,
+     "c": 2
+    },
+    {
+     "id": "laptop",
+     "rot": 1,
+     "r": 2,
+     "c": 0
+    },
+    {
+     "id": "postit",
+     "rot": 2,
+     "r": 3,
+     "c": 2
+    }
+   ],
+   "ways": 1
+  },
+  {
+   "key": "lunch",
+   "w": 6,
+   "h": 6,
+   "blocked": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     4
+    ],
+    [
+     0,
+     5
+    ],
+    [
+     4,
+     5
+    ],
+    [
+     5,
+     0
+    ],
+    [
+     5,
+     3
+    ]
+   ],
+   "pieces": [
+    "binder",
+    "calendar",
+    "keyboard",
+    "laptop",
+    "laptop",
+    "postit",
+    "postit"
+   ],
+   "solution": [
+    {
+     "id": "laptop",
+     "rot": 2,
+     "r": 0,
+     "c": 1
+    },
+    {
+     "id": "keyboard",
+     "rot": 1,
+     "r": 1,
+     "c": 0
+    },
+    {
+     "id": "laptop",
+     "rot": 1,
+     "r": 1,
+     "c": 4
+    },
+    {
+     "id": "postit",
+     "rot": 2,
+     "r": 2,
+     "c": 1
+    },
+    {
+     "id": "binder",
+     "rot": 0,
+     "r": 2,
+     "c": 3
+    },
+    {
+     "id": "postit",
+     "rot": 3,
+     "r": 4,
+     "c": 1
+    },
+    {
+     "id": "calendar",
+     "rot": 2,
+     "r": 5,
+     "c": 4
+    }
+   ],
+   "ways": 2
+  },
+  {
+   "key": "pm",
+   "w": 7,
+   "h": 7,
+   "blocked": [
+    [
+     0,
+     2
+    ],
+    [
+     0,
+     6
+    ],
+    [
+     1,
+     6
+    ],
+    [
+     3,
+     1
+    ],
+    [
+     4,
+     1
+    ],
+    [
+     4,
+     2
+    ],
+    [
+     4,
+     3
+    ],
+    [
+     4,
+     5
+    ],
+    [
+     6,
+     3
+    ]
+   ],
+   "pieces": [
+    "binder",
+    "binder",
+    "calendar",
+    "keyboard",
+    "laptop",
+    "laptop",
+    "palmrest",
+    "palmrest",
+    "postit",
+    "postit"
+   ],
+   "solution": [
+    {
+     "id": "laptop",
+     "rot": 3,
+     "r": 0,
+     "c": 0
+    },
+    {
+     "id": "laptop",
+     "rot": 2,
+     "r": 0,
+     "c": 3
+    },
+    {
+     "id": "binder",
+     "rot": 0,
+     "r": 1,
+     "c": 2
+    },
+    {
+     "id": "binder",
+     "rot": 2,
+     "r": 2,
+     "c": 3
+    },
+    {
+     "id": "postit",
+     "rot": 1,
+     "r": 2,
+     "c": 5
+    },
+    {
+     "id": "keyboard",
+     "rot": 1,
+     "r": 3,
+     "c": 0
+    },
+    {
+     "id": "palmrest",
+     "rot": 1,
+     "r": 4,
+     "c": 6
+    },
+    {
+     "id": "postit",
+     "rot": 0,
+     "r": 5,
+     "c": 1
+    },
+    {
+     "id": "palmrest",
+     "rot": 0,
+     "r": 5,
+     "c": 3
+    },
+    {
+     "id": "calendar",
+     "rot": 0,
+     "r": 6,
+     "c": 4
+    }
+   ],
+   "ways": 3,
+   "rule": {
+    "item": "keyboard",
+    "edge": "bottom",
+    "who": "dev",
+    "line": "키보드는 맨 아랫줄. 손목 각도 중요해."
+   }
+  }
+ ]
+}
