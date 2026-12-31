@@ -971,7 +971,7 @@
      "Mr. Kim didn't get the joke."
     ],
     [
-     "Say just send 'Go home'",
+     "Tell her to just say 'Go home'",
      [
       2,
       -1,
@@ -983,7 +983,7 @@
   },
   {
    "t": "First Email of 2027",
-   "x": "Yagun plans to ring in the new year at his desk to start 2027 ahead. He asks you to stay.",
+   "x": "Yagun plans to ring in 2027 at his desk for a head start. He asks you to stay.",
    "who": "overtime",
    "line": "First email of the year. Imagine that.",
    "c": [
