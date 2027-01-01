@@ -215,7 +215,7 @@
    "t": "The Date Bug",
    "x": "The order page says it's 1927. Cody is calm. Too calm.",
    "who": "dev",
-   "line": "Two-digit years. Someone, years ago, said it's fine.",
+   "line": "Two-digit years. Someone said it was fine, years ago.",
    "c": [
     [
      "Hotfix it now",
@@ -775,7 +775,7 @@
    "t": "The Reorg Rumor",
    "x": "Harry says the January reorg email lands next week. He's never wrong about that.",
    "who": "realist",
-   "line": "Update your résumé. Not because. Just because.",
+   "line": "Update your résumé. No reason. Just because.",
    "c": [
     [
      "Update it today",
