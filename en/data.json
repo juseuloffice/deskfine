@@ -73,7 +73,7 @@
   },
   {
    "t": "Year-End Thank-You Card",
-   "x": "A handwritten card from Mr. Kim shows up at your desk drop-off. It says 'Keep it up' and nothing else.",
+   "x": "A handwritten card from Mr. Kim is waiting on your desk. It says 'Keep it up' and nothing else.",
    "who": "boss",
    "line": "I don't write many of these.",
    "c": [
@@ -207,7 +207,7 @@
       3,
       0
      ],
-     "Fair again. Derek noticed who told."
+     "Fair enough. Derek noticed who told."
     ]
    ]
   },
@@ -215,7 +215,7 @@
    "t": "The Dark Mode Debate",
    "x": "Cody DMs on Saturday: the new dashboard should be dark mode by default. He wants backup.",
    "who": "dev",
-   "line": "Light mode is a human rights issue.",
+   "line": "Light mode should be illegal.",
    "c": [
     [
      "Back him up",
